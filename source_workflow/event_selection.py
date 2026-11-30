@@ -132,7 +132,7 @@ def preweather_cohort(raw_dir, metadata, read_rows, output=None):
             cohort.append(event)
     runners = sorted({e["runner"] for e in cohort})
     if (len(cohort), len(runners)) != (115036, 862):
-        raise ValueError(f"Table S1 cohort differs: {len(cohort)} runs, {len(runners)} runners")
+        raise ValueError(f"Cohort differs: {len(cohort)} runs, {len(runners)} runners")
     if output:
         # Write to this clone's ignored data directory only. The weather input
         # contains positions and event times and must remain on this machine.

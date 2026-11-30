@@ -1,41 +1,66 @@
-# Behavioural and heart-rate responses to heat in recreational runners: evidence from wearable data
+# Adapting exercise to heat: timing, participation and activity choice among recreational runners
 
 Christian García-Witulski
 
-I used FitRec records to study how recreational runners changed their training on hotter days and whether the average heart rate for a whole run captured the rise during steady running. This repository contains the R scripts and aggregate data for the paper.
+The paper links GPS-recorded runs from FitRec, a collection of Endomondo workouts, to hourly ERA5-Land weather and compares each runner's training on days with a maximum of 30 °C or more with days of 15 to 20 °C: when runners start, the temperature they meet, how fast and how far they run, whether they run on the hot day and the days around it, and which other workouts they log. The main specification uses indicators for 5 °C bins of the daily maximum with runner and calendar-year fixed effects, two pairs of seasonal terms, day-of-week indicators and daily precipitation, with standard errors clustered by runner.
 
-## Reproduce the tables and figures
+The repository contains the aggregate data and the R and Stata code that reproduce every table, figure and number of the paper, and the code that fits the models from the individual records.
 
-With R installed, you can reproduce the tables and figures in one run. [run.R](run.R) calls the scripts in order and uses the aggregate data included here.
+## Reproduce the paper from the aggregate data
 
-1. On GitHub, choose **Code → Download ZIP** and extract the ZIP, or clone the repository.
-2. Open a terminal in the folder that contains `run.R` and run this command once. It installs `data.table` if needed. If the package is already installed, the same command works offline.
+### R
+
+[run.R](run.R) recomputes from the moments of 271 models the 2,232 contrasts behind the tables, figures and text of the paper, writes the tables, draws the figures and checks every printed value. You need R 4.0 or later with the packages `data.table`, `ggplot2` and `patchwork`.
+
+1. On GitHub, choose **Code → Download ZIP** and extract it, or clone the repository.
+2. Open a terminal in the folder that contains `run.R` and run the command below. With `--install` the script installs the three packages into `.R-library/` if they are missing; if they are installed, the same command works offline.
 
    ```sh
    Rscript --vanilla run.R --install
    ```
 
-3. When the terminal prints `Completed.`, open `outputs/reproduced/`. The folders below follow the numbering in the paper.
+3. When the terminal prints `Completed.`, open `outputs/reproduced/`. The run takes about a minute.
 
-| Where to look | Tables (HTML and CSV) | Figures (PDF or PNG) |
-|---|---|---|
-| Main paper | `tables/manuscript/` · Tables 1 and 2 | `figures/manuscript/` · Figures 1–6 |
-| Supplement | `tables/supplementary/` · Tables S1–S29 | `figures/supplementary/` · Figures S1–S6 |
+### Stata
 
-For example, open `tables/manuscript/table_2.html` to read Table 2 or `figures/manuscript/figure_6_participation.pdf` to see Figure 6. The [output guide](outputs/README.md) also lists the model estimates and checks.
+[run.do](run.do) reproduces the tables and the numbers of the text in Stata 15 or later, with no user-written packages. Open Stata, change to the folder that contains `run.do` and type `do run.do`. The results go to `outputs/reproduced_stata/`. The figures are drawn only in R.
+
+### What you get
+
+| Where to look | Contents |
+|---|---|
+| `tables/` | Tables 1–4, A1 and A2 as HTML and CSV, with the layout of the paper. `table_cells.csv` holds every cell of the regression tables. |
+| `figures/` | Figures 1–3 and A1–A3 as PDF and PNG (R only). |
+| `estimates/contrasts.csv` | Each contrast with its estimate, clustered standard error, 95% confidence interval and p value, on the raw and the displayed scale. |
+| `text/text_numbers.csv` | The 218 numbers quoted in the text that come from the models, the bins or the bounds, formatted as printed. |
+| `validation/` | The comparison of every table cell (675) and every number (218) with the paper. Both the R and the Stata runs reproduce all of them. |
+
+The run stops with an error if any reproduced value differs from the paper. [Guide to the outputs](outputs/README.md).
 
 ### What runs, in order
 
-| Step | Script called by `run.R` | What it produces |
-|---|---|---|
-| 1 | [temperature_models.R](scripts/temperature_models.R) | Contrasts at the 90th and 95th percentiles of daily maximum temperature relative to the median for the 11 outcomes in Table 2. It writes the estimates to `tables/manuscript/table2.csv` and checks all 81 reported values. |
-| 2 | [paired_heart_rate.R](scripts/paired_heart_rate.R) | Three models comparing the heart rate response during steady running with the whole-run response in the same 18,626 runs. |
-| 3 | [heart_rate_decomposition.R](scripts/heart_rate_decomposition.R) | Estimates of how much of the heart rate response is associated with changes in start time and speed. |
-| 4 | [activity_models.R](scripts/activity_models.R) | Seven models of daily and weekly activity, including running around an isolated hot day. This script draws Figure 6. Panel b combines two recalculated estimates with nine reported in the paper. |
-| 5 | [tables.R](scripts/tables.R) | HTML and CSV versions of Tables 1–2 and S1–S29, using the reported table values included in the repository. |
-| 6 | [figures.R](scripts/figures.R) | Figures 2–5 and S2–S6, redrawn from aggregate data. It also copies the study diagram (Figure 1) and the map (Figure S1) into the figure folders. |
-| 7 | [check_core_results.R](scripts/check_core_results.R) | Checks the paired heart rate estimates against Table S13 and the decomposition against Figure 3. The results are in `validation/`. |
+| Step | R script | Stata do-file | What it does |
+|---|---|---|---|
+| 1 | [estimates.R](scripts/R/estimates.R) | [estimates.do](scripts/stata/estimates.do) | Rebuilds each model from its moments and computes the contrasts listed in [contrasts.csv](scripts/spec/contrasts.csv). |
+| 2 | [tables.R](scripts/R/tables.R) | [tables.do](scripts/stata/tables.do) | Fills Tables 2–4, A1 and A2 following [tables.csv](scripts/spec/tables.csv) and renders Table 1 from its printed values. |
+| 3 | [figures.R](scripts/R/figures.R) | | Draws Figures 1–3 and A1–A3 with ggplot2. |
+| 4 | [text_numbers.R](scripts/R/text_numbers.R) | [text_numbers.do](scripts/stata/text_numbers.do) | Evaluates the numbers of the text defined in [text_numbers.csv](scripts/spec/text_numbers.csv). |
+| 5 | [checks.R](scripts/R/checks.R) | [checks.do](scripts/stata/checks.do) | Compares every table cell and number with the printed values in [data/published](data/published/README.md). |
 
-## Optional analyses with individual records
+Both languages read the same specification files, so the two runs compute the same contrasts. [How the specifications work](scripts/spec/README.md).
 
-Changing the sample or predictors, or resampling individual runners, requires the underlying records. The [source scripts](source_workflow/README.md) reconstruct the running cohort from the original FitRec files and prepare the initial weather requests. The [record-level scripts](record_level/README.md) start from linked session and runner-day data and also cover the subgroup and sensitivity analyses. The steps that link weather to individual sessions and build the analysis panels are outside the source scripts. [Guide to the data](data/README.md).
+## How the estimates are rebuilt
+
+For each model, the aggregate files hold three matrices for the temperature terms after the fixed effects and the other covariates have been partialled out: $A = \tilde X^\top\tilde X/n$, $b = \tilde X^\top\tilde y/n$ and the runner-clustered score covariance $M = f\sum_g s_g s_g^\top/n^2$, with $f = [G/(G-1)][(n-1)/(n-k)]$. The coefficients are $\hat\beta = A^{-1}b$ and their covariance is $V = A^{-1}MA^{-1}$, which gives the same estimates and clustered standard errors as the full regression. For the two-way clustered checks the files give $V$ directly. The start-hour component of the gap uses the covariance of the scores of the two gap models, and the spline contrasts weight the two spline coefficients by the basis evaluated at the temperatures being compared. [Guide to the data](data/README.md).
+
+Counts of runs, runner-days and runners are released as lower bounds rounded down to a multiple of ten. Because the $t$ distribution depends on the number of runners, the scripts compute p values and confidence limits at both ends of the interval of runner counts consistent with each bound. No printed value depends on where in that interval the true count lies.
+
+## Analyses with individual records
+
+The [record-level scripts](record_level/README.md) fit the 271 models from the prepared panels of runs, runner-days, runner-weeks and recorded runs, in R ([record_level/R](record_level/R)) and in Stata with `reghdfe` ([record_level/stata](record_level/stata)). They also compute the Lee-type bounds and the descriptive rates by bin. The R estimates match those of the paper to within $2\times10^{-12}$ for the coefficients and $4\times10^{-10}$ in relative terms for the standard errors ([validation/record_level_vs_paper.csv](validation/record_level_vs_paper.csv)). The Stata coefficients match to within $10^{-10}$ standard errors and the standard errors clustered by runner to within $10^{-4}$ in relative terms; two-way clustered standard errors differ by up to 0.4% because `reghdfe` implements two-way clustering differently ([validation/record_level_stata_vs_paper.csv](validation/record_level_stata_vs_paper.csv)). The panels derive from the licensed FitRec records and are not distributed. The [source scripts](source_workflow/README.md) rebuild the running cohort from the original FitRec files and prepare the weather requests.
+
+Table 1, the sample counts and the clock-change estimates quoted in Section 4 come from the descriptive analysis of the earlier version of this project, which also studied heart rate. Its code and aggregate data remain available at the tag [`v1.0`](https://github.com/garciawitulski/fitrec-heat-running/tree/v1.0).
+
+## Data sources
+
+The workout records come from [FitRec](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html) at UC San Diego ([Ni, Muhlstein and McAuley, 2019](https://doi.org/10.1145/3308558.3313643)), under the provider's academic-use conditions. Hourly weather comes from the Copernicus [ERA5-Land](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) reanalysis. The aggregate files in this repository contain sums and means over many runners and no individual runs, runner identifiers, routes or timestamps.

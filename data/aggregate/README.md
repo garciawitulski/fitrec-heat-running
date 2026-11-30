@@ -1,0 +1,36 @@
+# Aggregate model inputs
+
+The record-level scripts ([record_level/R/01_models.R](../../record_level/R/01_models.R)) write these files, and [maintainer/assemble_aggregate.py](../../maintainer/assemble_aggregate.py) applies the disclosure rule described in the [data guide](../README.md). The standalone scripts rebuild every estimate of the paper from them.
+
+## Models
+
+`models.csv` has one row per model. `model_id` reads `family/outcome/specification`, for example `session/start_minutes/c4`, with `spline/family/outcome` for the spline models and `lags/run/specification` for the distributed-lag models.
+
+| Column | Meaning |
+|---|---|
+| `family` | `session` (runs), `daily` (runs on each runner-day), `sports` (workout types on each runner-day), `lags` (runs on days around a hot day), `weekly` (runner-weeks) or `selection` (recorded runs with or without heart-rate data). |
+| `specification` | `column 1` to `column 4` for the ladder of Tables 2 to 4, or the name of the check (see below). |
+| `scale` | Scale of the displayed estimates: `level` (outcome units), `x100` (percentage points) or `pct` (percent change of a log outcome, $100[\exp(\beta)-1]$). |
+| `terms` | Names of the temperature terms, in the order used by the matrices. |
+| `observations_at_least` | Observations, rounded down to a multiple of ten. |
+| `runners_at_least`, `runners_at_most` | Interval that contains the number of runners (clusters). |
+| `second_clusters` | Number of calendar dates (or weeks) for the two-way clustered models. |
+| `outcome_mean` | Mean outcome on the displayed scale. |
+
+The specifications are the four ladder columns (`c1` to `c4`; `c4` is the main specification), `noprecip` (column 4 without precipitation), `weather3` (with the day's mean wind speed and total solar radiation), `dew` (with the daily maximum dew point), `sun` (with the times of sunrise and sunset), `ym` (runner-by-year-month fixed effects), `twoway` (clustered by runner and date, or runner and week), `cell` (runner-by-grid-cell fixed effects), `usual` (runs at the usual grid cell, or runners with at least 80% of their sessions there), `equal` (equal weight per runner), `weekend` (bins interacted with a weekend indicator), `plags` (precipitation on days $t-7$ to $t+3$) and `c4_precipitation` (column 4, reporting the precipitation coefficient).
+
+## Moments
+
+`moments.csv` holds, for each model, the upper triangle of $A=\tilde X^\top\tilde X/n$ and $M=f\sum_g s_g s_g^\top/n^2$ and the vector $b=\tilde X^\top\tilde y/n$ (rows `matrix` = `A`, `M` and `b`; `row` and `col` name the terms). Here $\tilde X$ and $\tilde y$ are the temperature terms and the outcome after the fixed effects and the other covariates have been partialled out (Frisch–Waugh–Lovell), $s_g=\tilde X_g^\top\hat e_g$ is the score of runner $g$, and $f=[G/(G-1)][(n-1)/(n-k)]$ with $k$ the rank of the within design. The coefficients are $\hat\beta=A^{-1}b$ and their covariance $V=A^{-1}MA^{-1}$. For the two-way clustered models the file also gives `V`, the sum of the runner and date components minus their intersection, computed on the full within design and made positive semidefinite as in the paper.
+
+`cross_moments.csv` gives $C=\sqrt{f_1f_2}\sum_g s_{1g}s_{2g}^\top/n^2$ for pairs of models fitted on the same runs: the gap below the daily maximum (`model_1`) and the same gap with indicators of the local start hour (`model_2`). The covariance of the two coefficient vectors is $A_1^{-1}CA_2^{-1}$, which gives the standard error of the start-hour component.
+
+## Other files
+
+| File | Contents |
+|---|---|
+| `spline_bins.csv` | For each spline model and 5 °C bin, the mean of the two spline basis columns (`mean_S1`, `mean_S2`) and of the daily maximum over the observations of the bin. The difference between a bin and the reference bin gives the weights of the spline averaged over the bins (Table A2), and the mean daily maximum places the bins in Figure A1. |
+| `descriptives.csv` | Rates by bin used in the text: the share of runner-days with a run and of all runner-days (`runner_days`), and the shares of runs starting before 09:00 and at or after 19:00, the share of runs and the mean daily maximum (`sessions`). |
+| `lee_bounds.csv` | Lee-type bounds on the start time, the gap and the speed when the runs lost on hot days are trimmed from the reference bin, with the trimming share from the point estimate or the lower 95% limit of the same-day estimate, and bootstrap percentiles from 199 resamples of runners. |
+
+The spline is the restricted cubic spline of the paper: with $x=(t-20)/10$ and knots at the 10th, 50th and 90th percentiles of the daily maximum (4.06, 15.40 and 27.64 °C), the basis is $x$ and one natural cubic term divided by $(k_3-k_1)^2$, both centred at 20 °C. The median and the 95th percentile are 15.40 and 30.51 °C.

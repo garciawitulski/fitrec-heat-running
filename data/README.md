@@ -1,17 +1,11 @@
 # Data for the replication
 
-The estimates are calculated from the model statistics in `processed/`. The tables and figures also use the reported values in `published/`.
-
-| Directory | Contents and purpose |
+| Directory | Contents |
 |---|---|
-| [processed/model_statistics](processed/model_statistics/README.md) | Whole-cohort cross-products for the eleven Table 2 models, clustered score products and the temperature percentiles used for comparison. |
-| [processed/paired_model](processed/paired_model/README.md) | Cross-products for three models fit on the same sessions, including covariance between their scores. |
-| [processed/decomposition_model](processed/decomposition_model/README.md) | Cross-products for the fixed-hour temperature gap and physiological model, covariance and cohort-level reference values. |
-| [processed/activity_model](processed/activity_model/README.md) | Pooled matrices for the participation and activity models, together with the comparison values used for the published figure. |
-| [published](published/README.md) | The reported table entries, titles and notes, and the data series plotted in the figures. |
+| [aggregate](aggregate/README.md) | Moments of the 271 models, cross-moments of the paired gap models, spline averages by bin, descriptive rates by bin and the Lee-type bounds. The scripts recompute every estimate of the paper from these files. |
+| [published](published/README.md) | The printed values of the paper (table cells, Table 1 and the numbers of the text) used to check the reproduction, and the aggregate series plotted in Figure 1. |
+| `record_level/` | Not distributed. Place the prepared panels here to run the [record-level scripts](../record_level/README.md). |
 
-The model files contain sums across the analysis cohort. Individual runs, runner identifiers, routes and timestamps are excluded. Where the paper gives a lower bound on the number of runners, the scripts calculate the range of confidence limits and p values consistent with that bound and the size of the parent cohort. The scripts in `scripts/prepare/` document how a researcher with access to the prepared records can construct the model inputs.
+The files contain sums, means and cross-products over many runners. They hold no individual runs, runner identifiers, routes or timestamps. Every temperature term of every model is supported by at least 134 runners. Counts of observations are lower bounds rounded down to a multiple of ten, and runner counts are given as the interval between that bound and the smaller of the bound plus nine and the size of the parent cohort (820 runners with runs, 729 runners in the daily panel).
 
-In the Table S12 reference data, `registered` identifies session models with additional calendar-year indicators. The participation model uses runner-by-year-month fixed effects in both specifications.
-
-The original wearable records come from FitRec at UC San Diego, with academic-use and redistribution conditions set by the provider. Weather exposures were linked using Copernicus ERA5-Land and ERA5. [FitRec](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html) · [ERA5-Land](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) · [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries).
+The original workout records come from [FitRec](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html) at UC San Diego under the provider's academic-use conditions, and the weather from the Copernicus [ERA5-Land](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) reanalysis.

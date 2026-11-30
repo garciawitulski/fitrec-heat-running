@@ -6,26 +6,26 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out the repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install R and data.table
+      - name: Install R and the packages
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends r-base-core r-cran-data.table
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-data.table r-cran-ggplot2 r-cran-patchwork
       - name: Run the analysis from outside the checkout
         working-directory: ${{ runner.temp }}
         env:
-          FITREC_OUTPUT: ${{ runner.temp }}/fitrec-results
+          FITREC_HEAT_OUTPUT: ${{ runner.temp }}/results
         run: Rscript --vanilla "$GITHUB_WORKSPACE/run.R"
       - name: Check expected outputs
         env:
-          OUT: ${{ runner.temp }}/fitrec-results
+          OUT: ${{ runner.temp }}/results
         run: |
-          test -s "$OUT/models/paired_heart_rate.csv"
-          test -s "$OUT/validation/table2_printed.csv"
-          test -s "$OUT/tables/supplementary/table_S29.html"
-          test "$(find "$OUT/tables" -name '*.html' | wc -l)" -eq 31
+          test -s "$OUT/estimates/contrasts.csv"
+          test -s "$OUT/validation/summary.csv"
+          test "$(find "$OUT/tables" -name '*.html' | wc -l)" -eq 6
+          test "$(find "$OUT/figures" -name '*.pdf' | wc -l)" -eq 6

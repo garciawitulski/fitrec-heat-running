@@ -158,7 +158,7 @@ def rebuild(raw_dir, cohort=False, weather_file=None):
     }
     if cohort:
         from event_selection import preweather_cohort
-        print(f"Linked {matched:,} workouts; reconstructing Table S1", flush=True)
+        print(f"Linked {matched:,} workouts; reconstructing the cohort", flush=True)
         records, users = preweather_cohort(raw_dir, meta_clocks, source_rows, weather_file)
         counts.update(table_s1_preweather_runs=records, table_s1_preweather_runners=users)
     return counts
@@ -168,7 +168,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--output", type=Path, default=Path("outputs/validation/source_counts.csv"))
-    parser.add_argument("--cohort", action="store_true", help="apply the Table S1 duplicate and geography rules")
+    parser.add_argument("--cohort", action="store_true", help="apply the duplicate and geography rules of the cohort")
     parser.add_argument("--prepare-weather-input", action="store_true",
                         help="also write locally indexed event times and centroids under the ignored data directory")
     args = parser.parse_args()

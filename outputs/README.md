@@ -1,12 +1,10 @@
 # Outputs
 
-Run `Rscript --vanilla run.R` from the repository root to write these files under `outputs/reproduced/`.
+The scripts write their results here. Nothing in this directory is tracked except this file.
 
-| Location | Contents |
-|---|---|
-| `tables/manuscript/` | Tables 1 and 2 as HTML and CSV. The separate `table2.csv` contains the contrasts recalculated from the model inputs. |
-| `tables/supplementary/` | Tables S1–S29 as HTML and CSV, and the estimates from the activity models. |
-| `models/` | The paired heart-rate contrasts and the contributions of timing and speed to the estimated heart-rate response. |
-| `figures/manuscript/` and `figures/supplementary/` | The figures for the paper and supplement. |
-| `validation/` | Comparisons of recalculated values with Table 2, the paired heart-rate contrasts and selected activity estimates. |
-| `sessionInfo.txt` | The R and package versions used for this run. |
+| Location | Written by | Contents |
+|---|---|---|
+| `reproduced/` | `Rscript --vanilla run.R` | Tables (HTML and CSV), figures (PDF and PNG), contrasts, numbers of the text and the comparison with the paper (`validation/`). Set `FITREC_HEAT_OUTPUT` to write elsewhere. |
+| `reproduced_stata/` | `do run.do` | The same tables, contrasts, numbers and comparison from Stata, and the log `run_log.txt`. |
+| `record_level/` | `record_level/R/01_models.R` | Contrasts and moments of every model fitted from the individual records. |
+| `record_level_stata/` | `record_level/stata/run.do` | Contrasts fitted in Stata, the bounds, the rates by bin, the comparison with the paper and the logs. |

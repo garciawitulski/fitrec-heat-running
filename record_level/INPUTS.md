@@ -1,33 +1,21 @@
-# Inputs for the individual-record models
+# Inputs for the record-level models
 
-FitRec links workout metadata to readings from wearable devices. The session panels use local time to assign exposures and calculate whole-session heart rate and heart rate during steady-speed segments. The daily panel assigns each runner the weather at their usual grid cell on each day of follow-up, including days without a run. Daily maximum temperatures require hourly coverage across the entire local calendar day. [FitRec source and data terms](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html) · [Original source workflow](../source_workflow/README.md)
+The four panels below are built from the FitRec records linked to hourly ERA5-Land weather (see the [source scripts](../source_workflow/README.md)), and [maintainer/export_record_level.py](../maintainer/export_record_level.py) writes each one as Parquet and as a Stata file. Runners carry integer codes in place of the FitRec user identifiers. [input_checksums.csv](input_checksums.csv) gives the SHA-256 checksums of the files used for the paper.
 
-The [inventory](input_checksums.csv) lists the input names used in the code and their SHA-256 checksums. Place the files under `data/record_level/`, or set `FITREC_INPUT_DIR` to another root. For example, `panels/sessions.parquet` is the prepared session file under that directory. The licensed records must be obtained separately.
+Temperatures are in °C, precipitation in millimetres per day, wind speed in metres per second at 10 m, solar radiation in MJ m⁻² per day, times of sunrise and sunset in local hours, speed in metres per second, duration in minutes and distance in kilometres. Logarithms are natural. The seasonal terms are two pairs of annual sine and cosine terms of the day of the year, and `dow` codes the day of the week.
 
-If you already have the files, you can point to them in place. Make a CSV with the columns `input` and `path`, then set `FITREC_INPUT_MAP` to its location. Put one input on each row. Relative paths in the second column start from the directory containing your CSV. An input omitted from the CSV uses its inventory path under `FITREC_INPUT_DIR`. Keep the boundary shapefile and its companion files together under the same base name.
+## sessions (106,600 runs by 820 runners, 2006 to 2016)
 
-```csv
-input,path
-panels/sessions.parquet,linked/running_sessions.parquet
-panels/runner_days.parquet,linked/daily_followup.parquet
-```
+One row per run. `runner_id`, `session_id`, `local_date`, `year_month`, `year`, `dow`, `weekend`; `cell_10km` (weather grid cell of the run) and `at_usual_cell` (the runner's usual cell); `day_max_c` (daily maximum at the run's cell), `a3_precip_mm`, `a3_wind_ms`, `a3_rad_mj`, `day_max_dew_c`, `sunrise_h`, `sunset_h`; outcomes `start_minutes_local` (minutes after local midnight), `start_hour`, `start_before_09`, `start_after_19`, `gap_c` (daily maximum minus the mean hourly temperature over the hours of the run), `session_day_percentile` (rank of that temperature among the day's hourly values, 0 to 1), `gps_speed_median_m_s`, `log_duration`, `log_distance`, `duration_minutes`, `gps_distance_km`.
 
-## Data and model inputs
+## runner_days (503,410 runner-days of 729 runners)
 
-| Input group | Use in the analysis |
-|---|---|
-| `panels/` | One row per run in `sessions.parquet` and one per runner-day in `runner_days.parquet`. The steady-speed file contains sessions with eligible segments. The paired heart-rate panel contains both heart-rate outcomes and their common adjustment variables. The other files describe screened heart-rate readings, run composition and coverage at the ends of the weather windows. |
-| `covariates/` | Daylight, weather, recording resolution and clock-change analyses. Covariates cover the main session cohort, runner-day panel or steady-speed cohort, according to the file name. |
-| `cohort/` | Workout and clock eligibility, geographic linkage, session weather, hourly ERA5-Land series, prior workouts and the held-out exercise-history sample. |
-| `history/` | Design matrices, exercise histories, lagged exposures and row indices for the prior-heat models. The four directories distinguish the daily maximum, session temperature, weighted history and prior exercise. |
-| `geography/` | Adaptive regions for the aggregate map and Natural Earth country boundaries at 1:10 million scale, version 5.1.1, for Table 1. |
-| `settings/` | Spline knots, reference speed and other fixed model parameters for the session and prior-heat analyses. |
-| `references/` | Aggregate estimates, grids of temperatures at which curves are evaluated, published map totals, and contrasts for checking model results before rounding. The paper's printed values are distributed separately in the repository's `data/processed/` directory. |
+One row per runner and calendar day between the first and the last session at the runner's usual grid cell, with the weather of that cell. `runner_id`, `date_key`, `year_month`, `year`, `dow`, `weekend`, `usual_runner` (at least 80% of the runner's sessions at the usual cell); `day_max_c`, `a3_precip_mm`, `a3_wind_ms`, `a3_rad_mj`, `day_max_dew_c`, `sunrise_h`, `sunset_h`; the daily maxima and precipitation of days $t-7$ to $t+3$ (`tmax_lag0` to `tmax_lag7`, `tmax_lead1` to `tmax_lead3`, `precip_lag0` to `precip_lag7`, `precip_lead1` to `precip_lead3`); outcomes `run` (a run with heart-rate data), `run_any_recorded` (a run with or without heart-rate data) and `sport_*`, indicators of at least one workout of each type from the workout summaries (any sport, outdoor running, treadmill running, outdoor cycling and its recreation and transport labels, indoor cycling, walking or hiking, swimming, indoor training and any indoor session).
 
-ERA5-Land supplies the main hourly temperature series. A sensitivity analysis uses ERA5. The individual-record models require the linked panels and measures listed above, including the assignments for analyses in the held-out sample. [ERA5-Land](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) · [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries) · [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)
+## runner_weeks (71,278 runner-weeks)
 
-## Model and field identifiers
+One row per runner and Monday-to-Sunday week within the follow-up. `runner_id`, `week`, `year_month`, `year`, `usual_runner`, seasonal terms evaluated on the Thursday; `wbin_*`, the number of days in each 5 °C bin of the daily maximum; weekly means of daily precipitation, wind and radiation with the number of days observed (`days_a3_*`); outcomes `minutes`, `km` and `runs` (runs with heart-rate data) and `any_workouts` (workouts in any sport).
 
-The identifiers in the design matrices also serve as keys when matching the aggregate reference estimates. In the prior-heat models, `AB` denotes behaviour and whole-session heart rate in relation to the daily maximum, `AH` denotes fixed-speed heart rate in relation to session temperature and `EW` denotes exponentially weighted exposure history with a seven-day half-life. The digits `07` and `14` give the length of the exposure window in days. The outcomes are heat avoided (`B1`), median speed (`B2`), log duration (`B3`), whole-session heart rate (`H1`), fixed-speed heart rate (`H2`) and local start time (`START`).
+## recorded_runs (197,631 runs by 728 runners)
 
-The weather columns whose names begin with `a3_` contain precipitation, wind or radiation. Units appear in each column name. The `a4b_` and `a4c_` identifiers in the heart-rate reference tables distinguish the sampling-resolution and paired subgroup models. The code retains these names where it joins to the supplied files.
+One row per run recorded by the runners of the daily panel, with or without heart-rate data. `runner_id`, `run_id`, `date_key`, `year`, `dow`, seasonal terms, `day_max_c`, `a3_precip_mm` and `has_hr_record`.
