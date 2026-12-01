@@ -106,11 +106,28 @@ ladder_terms <- function(dt, column, weather = "a3_precip_mm", weekday = TRUE) {
   list(nuisance = nuis, fe = if (column >= 3) "runner_id" else NULL)
 }
 
+# Calendar-month indicators by hemisphere (seasonal check): `south` is 1 for the Southern Hemisphere.
+hemisphere_months <- function(dt, south) {
+  stopifnot(!anyNA(south))
+  set(dt, j = "hemi_month", value = paste0("h", south, "_m", as.integer(substr(dt$year_month, 6, 7))))
+  dummies(dt, "hemi_month", "hm_")
+}
+
+# Hemisphere of each runner's usual location (median latitude of the runs at the usual grid cell), for the runner-day and
+# runner-week models of the seasonal check; the session models use the hemisphere of each run.
+south_of_runners <- function() {
+  s <- read_input("sessions")[at_usual_cell == 1, .(south = as.integer(median(geo_mean_y) < 0)), by = runner_id]
+  setNames(s$south, s$runner_id)
+}
+
 # ---------------------------------------------------------------- the estimator
 
-within <- function(mat, groups) {
+# Within transformation by the fixed effects; with `slopes` (a matrix), each group also gets its own slope on every column
+# of `slopes` (runner-specific seasonal cycles: a constant and the four harmonic terms within each runner).
+within <- function(mat, groups, slopes = NULL) {
   if (is.null(groups)) return(sweep(mat, 2, colMeans(mat)))
-  fixest::demean(mat, groups, nthreads = 1)
+  if (is.null(slopes)) return(fixest::demean(mat, groups, nthreads = 1))
+  fixest::demean(mat, groups, slope.vars = slopes, slope.flag = ncol(slopes), nthreads = 1, tol = 1e-13, iter = 100000)
 }
 
 # Fit one model and return the moments needed to reproduce it: A = X'X/n and b = X'y/n for the residualised temperature
@@ -124,7 +141,7 @@ ginv_sym <- function(S, tol = 1e-12) {
 }
 
 fit_fwl <- function(dt, y, temp, nuisance = character(0), fe = NULL, cluster = "runner_id", weights = NULL,
-                    cluster2 = NULL, keep_scores = FALSE, X = NULL) {
+                    cluster2 = NULL, keep_scores = FALSE, X = NULL, slopes = NULL) {
   n <- nrow(dt)
   if (is.null(X)) X <- as.matrix(dt[, ..temp])
   colnames(X) <- temp
@@ -137,14 +154,15 @@ fit_fwl <- function(dt, y, temp, nuisance = character(0), fe = NULL, cluster = "
     if (!is.null(Z)) Z <- Z * sw
   }
   groups <- if (is.null(fe)) NULL else dt[[fe]]
+  SL <- if (is.null(slopes)) NULL else as.matrix(dt[, ..slopes])
   main_code <- as.integer(factor(dt[[cluster]]))
   support <- vapply(seq_len(ncol(X)), function(j) length(unique(main_code[X[, j] != 0])), 0L)   # runners with a nonzero value
-  Xw <- within(X, groups)
+  Xw <- within(X, groups, SL)
   rm(X)
-  Yw <- drop(within(matrix(Y), groups))
+  Yw <- drop(within(matrix(Y), groups, SL))
   Zw <- NULL
   if (!is.null(Z)) {
-    Zw <- within(Z, groups)
+    Zw <- within(Z, groups, SL)
     rm(Z)
     Zw <- Zw[, sqrt(colSums(Zw^2)) > 1e-9, drop = FALSE]   # terms absorbed by the fixed effects
     if (!ncol(Zw)) Zw <- NULL

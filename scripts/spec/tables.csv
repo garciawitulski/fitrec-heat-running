@@ -265,78 +265,88 @@ tableA2,A. Runs,3,+ daily maximum dew point,2,session/start_before_09/dew|bin_30
 tableA2,A. Runs,3,+ daily maximum dew point,3,session/start_after_19/dew|bin_30plus,1,cell
 tableA2,A. Runs,3,+ daily maximum dew point,4,session/gap/dew|bin_30plus,2,cell
 tableA2,A. Runs,3,+ daily maximum dew point,5,session/speed/dew|bin_30plus,3,cell
-tableA2,A. Runs,4,Runner-by-year-month effects,1,session/start_minutes/ym|bin_30plus,1,cell
-tableA2,A. Runs,4,Runner-by-year-month effects,2,session/start_before_09/ym|bin_30plus,1,cell
-tableA2,A. Runs,4,Runner-by-year-month effects,3,session/start_after_19/ym|bin_30plus,1,cell
-tableA2,A. Runs,4,Runner-by-year-month effects,4,session/gap/ym|bin_30plus,2,cell
-tableA2,A. Runs,4,Runner-by-year-month effects,5,session/speed/ym|bin_30plus,3,cell
-tableA2,A. Runs,5,+ sunrise and sunset,1,session/start_minutes/sun|bin_30plus,1,cell
-tableA2,A. Runs,5,+ sunrise and sunset,2,session/start_before_09/sun|bin_30plus,1,cell
-tableA2,A. Runs,5,+ sunrise and sunset,3,session/start_after_19/sun|bin_30plus,1,cell
-tableA2,A. Runs,5,+ sunrise and sunset,4,session/gap/sun|bin_30plus,2,cell
-tableA2,A. Runs,5,+ sunrise and sunset,5,session/speed/sun|bin_30plus,3,cell
-tableA2,A. Runs,6,"Two-way clustering, runner and date",1,session/start_minutes/twoway|bin_30plus,1,cell
-tableA2,A. Runs,6,"Two-way clustering, runner and date",2,session/start_before_09/twoway|bin_30plus,1,cell
-tableA2,A. Runs,6,"Two-way clustering, runner and date",3,session/start_after_19/twoway|bin_30plus,1,cell
-tableA2,A. Runs,6,"Two-way clustering, runner and date",4,session/gap/twoway|bin_30plus,2,cell
-tableA2,A. Runs,6,"Two-way clustering, runner and date",5,session/speed/twoway|bin_30plus,3,cell
-tableA2,A. Runs,7,Runner-by-grid-cell effects,1,session/start_minutes/cell|bin_30plus,1,cell
-tableA2,A. Runs,7,Runner-by-grid-cell effects,2,session/start_before_09/cell|bin_30plus,1,cell
-tableA2,A. Runs,7,Runner-by-grid-cell effects,3,session/start_after_19/cell|bin_30plus,1,cell
-tableA2,A. Runs,7,Runner-by-grid-cell effects,4,session/gap/cell|bin_30plus,2,cell
-tableA2,A. Runs,7,Runner-by-grid-cell effects,5,session/speed/cell|bin_30plus,3,cell
-tableA2,A. Runs,8,Usual location only,1,session/start_minutes/usual|bin_30plus,1,cell
-tableA2,A. Runs,8,Usual location only,2,session/start_before_09/usual|bin_30plus,1,cell
-tableA2,A. Runs,8,Usual location only,3,session/start_after_19/usual|bin_30plus,1,cell
-tableA2,A. Runs,8,Usual location only,4,session/gap/usual|bin_30plus,2,cell
-tableA2,A. Runs,8,Usual location only,5,session/speed/usual|bin_30plus,3,cell
-tableA2,A. Runs,9,Equal weight per runner,1,session/start_minutes/equal|bin_30plus,1,cell
-tableA2,A. Runs,9,Equal weight per runner,2,session/start_before_09/equal|bin_30plus,1,cell
-tableA2,A. Runs,9,Equal weight per runner,3,session/start_after_19/equal|bin_30plus,1,cell
-tableA2,A. Runs,9,Equal weight per runner,4,session/gap/equal|bin_30plus,2,cell
-tableA2,A. Runs,9,Equal weight per runner,5,session/speed/equal|bin_30plus,3,cell
-tableA2,A. Runs,10,Restricted cubic spline,1,spline/session/start_minutes|spline_bin_30plus,1,cell
-tableA2,A. Runs,10,Restricted cubic spline,2,spline/session/start_before_09|spline_bin_30plus,1,cell
-tableA2,A. Runs,10,Restricted cubic spline,3,spline/session/start_after_19|spline_bin_30plus,1,cell
-tableA2,A. Runs,10,Restricted cubic spline,4,spline/session/gap|spline_bin_30plus,2,cell
-tableA2,A. Runs,10,Restricted cubic spline,5,spline/session/speed|spline_bin_30plus,3,cell
-tableA2,B. Runner-days and runner-weeks,11,Main specification,1,daily/same_day_run/c4|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,11,Main specification,2,lags/run/c4|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,11,Main specification,3,lags/run/c4|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,11,Main specification,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,11,Main specification,5,weekly/minutes/c4|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,1,daily/same_day_run/weather3|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,2,lags/run/weather3|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,3,lags/run/weather3|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,4,sports/outdoor_cycling/weather3|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,5,weekly/minutes/weather3|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,1,daily/same_day_run/dew|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,2,lags/run/dew|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,3,lags/run/dew|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,4,sports/outdoor_cycling/dew|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,1,daily/same_day_run/ym|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,2,lags/run/ym|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,3,lags/run/ym|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,4,sports/outdoor_cycling/ym|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,5,weekly/minutes/ym|one_more_day_30plus,2,cell
+tableA2,A. Runs,4,+ sunrise and sunset,1,session/start_minutes/sun|bin_30plus,1,cell
+tableA2,A. Runs,4,+ sunrise and sunset,2,session/start_before_09/sun|bin_30plus,1,cell
+tableA2,A. Runs,4,+ sunrise and sunset,3,session/start_after_19/sun|bin_30plus,1,cell
+tableA2,A. Runs,4,+ sunrise and sunset,4,session/gap/sun|bin_30plus,2,cell
+tableA2,A. Runs,4,+ sunrise and sunset,5,session/speed/sun|bin_30plus,3,cell
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,session/start_minutes/months|bin_30plus,1,cell
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,session/start_before_09/months|bin_30plus,1,cell
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,session/start_after_19/months|bin_30plus,1,cell
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,session/gap/months|bin_30plus,2,cell
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,session/speed/months|bin_30plus,3,cell
+tableA2,A. Runs,6,Runner-specific seasonal cycles,1,session/start_minutes/runner_season|bin_30plus,1,cell
+tableA2,A. Runs,6,Runner-specific seasonal cycles,2,session/start_before_09/runner_season|bin_30plus,1,cell
+tableA2,A. Runs,6,Runner-specific seasonal cycles,3,session/start_after_19/runner_season|bin_30plus,1,cell
+tableA2,A. Runs,6,Runner-specific seasonal cycles,4,session/gap/runner_season|bin_30plus,2,cell
+tableA2,A. Runs,6,Runner-specific seasonal cycles,5,session/speed/runner_season|bin_30plus,3,cell
+tableA2,A. Runs,7,"Two-way clustering, runner and date",1,session/start_minutes/twoway|bin_30plus,1,cell
+tableA2,A. Runs,7,"Two-way clustering, runner and date",2,session/start_before_09/twoway|bin_30plus,1,cell
+tableA2,A. Runs,7,"Two-way clustering, runner and date",3,session/start_after_19/twoway|bin_30plus,1,cell
+tableA2,A. Runs,7,"Two-way clustering, runner and date",4,session/gap/twoway|bin_30plus,2,cell
+tableA2,A. Runs,7,"Two-way clustering, runner and date",5,session/speed/twoway|bin_30plus,3,cell
+tableA2,A. Runs,8,Runner-by-grid-cell effects,1,session/start_minutes/cell|bin_30plus,1,cell
+tableA2,A. Runs,8,Runner-by-grid-cell effects,2,session/start_before_09/cell|bin_30plus,1,cell
+tableA2,A. Runs,8,Runner-by-grid-cell effects,3,session/start_after_19/cell|bin_30plus,1,cell
+tableA2,A. Runs,8,Runner-by-grid-cell effects,4,session/gap/cell|bin_30plus,2,cell
+tableA2,A. Runs,8,Runner-by-grid-cell effects,5,session/speed/cell|bin_30plus,3,cell
+tableA2,A. Runs,9,Usual location only,1,session/start_minutes/usual|bin_30plus,1,cell
+tableA2,A. Runs,9,Usual location only,2,session/start_before_09/usual|bin_30plus,1,cell
+tableA2,A. Runs,9,Usual location only,3,session/start_after_19/usual|bin_30plus,1,cell
+tableA2,A. Runs,9,Usual location only,4,session/gap/usual|bin_30plus,2,cell
+tableA2,A. Runs,9,Usual location only,5,session/speed/usual|bin_30plus,3,cell
+tableA2,A. Runs,10,Equal weight per runner,1,session/start_minutes/equal|bin_30plus,1,cell
+tableA2,A. Runs,10,Equal weight per runner,2,session/start_before_09/equal|bin_30plus,1,cell
+tableA2,A. Runs,10,Equal weight per runner,3,session/start_after_19/equal|bin_30plus,1,cell
+tableA2,A. Runs,10,Equal weight per runner,4,session/gap/equal|bin_30plus,2,cell
+tableA2,A. Runs,10,Equal weight per runner,5,session/speed/equal|bin_30plus,3,cell
+tableA2,A. Runs,11,Restricted cubic spline,1,spline/session/start_minutes|spline_bin_30plus,1,cell
+tableA2,A. Runs,11,Restricted cubic spline,2,spline/session/start_before_09|spline_bin_30plus,1,cell
+tableA2,A. Runs,11,Restricted cubic spline,3,spline/session/start_after_19|spline_bin_30plus,1,cell
+tableA2,A. Runs,11,Restricted cubic spline,4,spline/session/gap|spline_bin_30plus,2,cell
+tableA2,A. Runs,11,Restricted cubic spline,5,spline/session/speed|spline_bin_30plus,3,cell
+tableA2,B. Runner-days and runner-weeks,12,Main specification,1,daily/same_day_run/c4|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,12,Main specification,2,lags/run/c4|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,12,Main specification,3,lags/run/c4|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,12,Main specification,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,12,Main specification,5,weekly/minutes/c4|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,daily/same_day_run/weather3|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,lags/run/weather3|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,lags/run/weather3|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,sports/outdoor_cycling/weather3|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,weekly/minutes/weather3|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,daily/same_day_run/dew|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,lags/run/dew|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,lags/run/dew|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,sports/outdoor_cycling/dew|bin_30plus,2,cell
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,daily/same_day_run/sun|bin_30plus,2,cell
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,sports/outdoor_cycling/sun|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",1,daily/same_day_run/twoway|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",2,lags/run/twoway|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",3,lags/run/twoway|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",4,sports/outdoor_cycling/twoway|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",5,weekly/minutes/twoway|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,1,daily/same_day_run/usual|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,2,lags/run/usual|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,3,lags/run/usual|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,4,sports/outdoor_cycling/usual|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,5,weekly/minutes/usual|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,1,daily/same_day_run/equal|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,2,lags/run/equal|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,3,lags/run/equal|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,4,sports/outdoor_cycling/equal|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,5,weekly/minutes/equal|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days t-7 to t+3,2,lags/run/plags|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days t-7 to t+3,3,lags/run/plags|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,1,spline/daily/same_day_run|spline_bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,4,spline/sports/outdoor_cycling|spline_bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,daily/same_day_run/months|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,lags/run/months|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,lags/run/months|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,sports/outdoor_cycling/months|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,weekly/minutes/months|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,daily/same_day_run/runner_season|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,lags/run/runner_season|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,lags/run/runner_season|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,sports/outdoor_cycling/runner_season|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,weekly/minutes/runner_season|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,daily/same_day_run/twoway|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,lags/run/twoway|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,lags/run/twoway|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,sports/outdoor_cycling/twoway|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,weekly/minutes/twoway|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,daily/same_day_run/usual|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,lags/run/usual|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,lags/run/usual|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,sports/outdoor_cycling/usual|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,weekly/minutes/usual|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,daily/same_day_run/equal|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,lags/run/equal|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,lags/run/equal|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,sports/outdoor_cycling/equal|bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,weekly/minutes/equal|one_more_day_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,2,lags/run/plags|cumulative_days_0_to_7,2,cell
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,3,lags/run/plags|leads_1_to_3_sum,2,cell
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,spline/daily/same_day_run|spline_bin_30plus,2,cell
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,spline/sports/outdoor_cycling|spline_bin_30plus,2,cell

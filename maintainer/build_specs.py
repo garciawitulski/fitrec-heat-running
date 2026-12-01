@@ -2,8 +2,9 @@
 """Write the three specification files that drive the R and Stata reproductions (maintainer only).
 
 scripts/spec/contrasts.csv     every contrast reported in the tables, figures and text: the model, the terms and weights of a
-                               linear combination of its temperature coefficients, a Wald test of several terms, or the
-                               difference between two models fitted on the same runs (timing component);
+                               linear combination of its temperature coefficients (or of the two jump terms of the clock-change
+                               models), a Wald test of several terms, or the difference between two models fitted on the same
+                               runs (timing component);
 scripts/spec/tables.csv        the cells of Tables 2, 3, 4, A1 and A2 (row, column, contrast and decimals);
 scripts/spec/text_numbers.csv  the numbers in the text, as expressions in the estimates (see scripts/spec/README.md).
 
@@ -62,7 +63,6 @@ DAILY = ["same_day_run", "same_day_run_any_recorded"]
 ROBUST_D = ["same_day_run", "any_sport", "outdoor_cycling", "indoor_cycling", "indoor_all"]
 WEEKLY = ["minutes", "km", "runs", "any_workouts"]
 GRID_A1 = np.round(np.arange(-5, 36.01, 0.5), 2)
-GRID_A2 = np.round(np.arange(-5, 35.01, 0.5), 2)
 
 
 def bins_of(model, prefix="D", every=True):
@@ -70,7 +70,7 @@ def bins_of(model, prefix="D", every=True):
         add(model, f"bin_{key}", [f"{prefix}{key}"])
 
 
-def spline_block(model, bins_table, curve_ref=False, curve_p50=False):
+def spline_block(model, bins_table, curve_ref=False):
     b50 = rcs(P50)
     for name, t in (("P95", P95), ("P90", P90)):
         add(model, f"spline_{name}", ["S1", "S2"], list(rcs(t) - b50))
@@ -81,9 +81,6 @@ def spline_block(model, bins_table, curve_ref=False, curve_p50=False):
     if curve_ref:
         for t in GRID_A1:
             add(model, f"curve_ref_{t:g}", ["S1", "S2"], list(rcs(t) - ref))
-    if curve_p50:
-        for t in GRID_A2:
-            add(model, f"curve_p50_{t:g}", ["S1", "S2"], list(rcs(t) - b50))
 
 
 def contrasts():
@@ -93,43 +90,44 @@ def contrasts():
         for spec in ["c1", "c2", "c3", "c4", "noprecip", "weather3"]:
             bins_of(f"session/{o}/{spec}", every=(spec == "c4"))
         if o in ROBUST_S:
-            for spec in ["dew", "sun", "ym", "twoway", "cell", "usual", "equal"]:
+            for spec in ["dew", "sun", "months", "runner_season", "twoway", "cell", "usual", "equal"]:
                 add(f"session/{o}/{spec}", "bin_30plus", ["D30plus"])
-            m = f"session/{o}/weekend"
-            add(m, "weekday_30plus", ["D30plus"])
-            add(m, "weekend_30plus", ["D30plus", "weekend_D30plus"])
-            add(m, "weekend_minus_weekday_30plus", ["weekend_D30plus"])
-            add(m, "weekend_joint_test", [f"weekend_D{k}" for k in KEEP], kind="joint")
+            # Weekend interaction, clustered by runner; for two outcomes also by runner and date (weekend_twoway).
+            for variant in (["weekend", "weekend_twoway"] if o in ("start_before_09", "gap") else ["weekend"]):
+                m = f"session/{o}/{variant}"
+                add(m, "weekday_30plus", ["D30plus"])
+                add(m, "weekend_30plus", ["D30plus", "weekend_D30plus"])
+                add(m, "weekend_minus_weekday_30plus", ["weekend_D30plus"])
+                add(m, "weekend_joint_test", [f"weekend_D{k}" for k in KEEP], kind="joint")
     for spec in ["c1", "c2", "c3", "c4", "noprecip", "weather3"]:
         for key in (KEEP if spec == "c4" else ["30plus", "25_30"]):
             add_timing(f"session/gap/{spec}", f"session/gap_fixed_hour/{spec}", f"bin_{key}", [f"D{key}"],
                        name=f"session/gap_timing/{spec}")
     figs_ref = {"start_minutes", "start_before_09", "start_after_19", "gap", "speed", "log_distance"}
-    figs_p50 = {"start_minutes", "start_before_09", "start_after_19", "gap"}
     for o in SESSION:
-        spline_block(f"spline/session/{o}", sb, curve_ref=o in figs_ref, curve_p50=o in figs_p50)
+        spline_block(f"spline/session/{o}", sb, curve_ref=o in figs_ref)
     b50 = rcs(P50)
     m, f = "spline/session/gap", "spline/session/gap_fixed_hour"
     for name, t in (("P95", P95), ("P90", P90)):
         add(f, f"spline_{name}", ["S1", "S2"], list(rcs(t) - b50))
         add_timing(m, f, f"spline_{name}", ["S1", "S2"], list(rcs(t) - b50), name="spline/session/gap_timing")
-    for t in GRID_A2:
-        add(f, f"curve_p50_{t:g}", ["S1", "S2"], list(rcs(t) - b50))
-        add_timing(m, f, f"curve_p50_{t:g}", ["S1", "S2"], list(rcs(t) - b50), name="spline/session/gap_timing")
     # Runner-days: same-day participation and workout types.
     for o in DAILY + SPORTS:
         fam = "sports" if o in SPORTS else "daily"
         for spec in ["c1", "c2", "c3", "c4", "noprecip", "weather3"]:
             bins_of(f"{fam}/{o}/{spec}", every=(spec == "c4"))
         if o in ROBUST_D:
-            for spec in ["dew", "sun", "ym", "twoway", "usual", "equal"]:
+            for spec in ["dew", "sun", "months", "runner_season", "twoway", "usual", "equal"]:
                 add(f"{fam}/{o}/{spec}", "bin_30plus", ["D30plus"])
         spline_block(f"spline/{fam}/{o}", sb, curve_ref=o in {"same_day_run", "outdoor_cycling", "outdoor_running"})
     add("daily/same_day_run/c4_precipitation", "precipitation_per_mm", ["a3_precip_mm"])
+    # Daily probability of a run starting in each local time window (main specification).
+    for w in ["before_09", "09_12", "12_17", "17_19", "after_19"]:
+        add(f"daily/window_{w}/c4", "bin_30plus", ["D30plus"])
     # Distributed lags.
     def lag(k, key):
         return f"lag{k}_D{key}" if k >= 0 else f"lead{-k}_D{key}"
-    for spec in ["c1", "c2", "c3", "c4", "noprecip", "weather3", "dew", "ym", "twoway", "usual", "equal", "plags"]:
+    for spec in ["c1", "c2", "c3", "c4", "noprecip", "weather3", "dew", "months", "runner_season", "twoway", "usual", "equal", "plags"]:
         m = f"lags/run/{spec}"
         for key in (["30plus", "25_30"] if spec == "c4" else ["30plus"]):
             sfx = "" if key == "30plus" else "_25_30"
@@ -152,10 +150,18 @@ def contrasts():
         add("spline/lags/run", f"spline_P95_cumulative_0_to_{k}", terms, list(v) * (k + 1))
     # Weekly totals and recording of heart rate.
     for o in WEEKLY:
-        specs = ["c1", "c2", "c3", "c4", "noprecip", "weather3"] + (["ym", "twoway", "equal", "usual"] if o in ("minutes", "km") else [])
+        specs = ["c1", "c2", "c3", "c4", "noprecip", "weather3"] + (
+            ["months", "runner_season", "twoway", "equal", "usual"] if o in ("minutes", "km") else [])
         for spec in specs:
             add(f"weekly/{o}/{spec}", "one_more_day_30plus", ["wbin_30plus"])
     add("selection/hr_recorded/c4", "bin_30plus", ["D30plus"])
+    # Clock changes: shifts of the start time after the spring and autumn changes, and the share of the one-hour shift that
+    # runners follow, (forward - back) / 120 minutes. bins_precip is the version reported in the text; spline is the earlier one.
+    for v in ["bins_precip", "spline"]:
+        m = f"clock/start_minutes/{v}"
+        add(m, "jump_forward", ["forward_jump"])
+        add(m, "jump_back", ["back_jump"])
+        add(m, "share_of_clock_shift_followed", ["forward_jump", "back_jump"], [1 / 120, -1 / 120])
     out = pd.DataFrame(ROWS)
     assert out.id.is_unique, out.loc[out.id.duplicated(), "id"].tolist()[:5]
     return out
@@ -237,7 +243,8 @@ def tables():
             put("tableA1", pd_, order, label, c, f"sports/{o}/{spec}|{q}", 2)
     # Table A2
     checks_a = [("c4", "Main specification"), ("weather3", "+ wind and solar radiation"), ("dew", "+ daily maximum dew point"),
-                ("ym", "Runner-by-year-month effects"), ("sun", "+ sunrise and sunset"), ("twoway", "Two-way clustering, runner and date"),
+                ("sun", "+ sunrise and sunset"), ("months", "Calendar-month effects by hemisphere"),
+                ("runner_season", "Runner-specific seasonal cycles"), ("twoway", "Two-way clustering, runner and date"),
                 ("cell", "Runner-by-grid-cell effects"), ("usual", "Usual location only"), ("equal", "Equal weight per runner"),
                 ("spline", "Restricted cubic spline")]
     order = 0
@@ -259,7 +266,7 @@ def tables():
         if check not in ("sun", "spline"):
             row[2] = f"lags/run/{check}|cumulative_days_0_to_7"
             row[3] = f"lags/run/{check}|leads_1_to_3_sum"
-        if check in ("c4", "weather3", "ym", "twoway", "usual", "equal"):
+        if check in ("c4", "weather3", "months", "runner_season", "twoway", "usual", "equal"):
             row[5] = f"weekly/minutes/{check}|one_more_day_30plus"
         for c in range(1, 6):
             if row[c]:
@@ -367,7 +374,8 @@ def text_numbers():
     for name, o in acts.items():
         est(name, f"sports/{o}/c4|bin_30plus", 2)
     est("ActCycNext", "sports/outdoor_cycling/c4|bin_25_30", 2)
-    num("ActIndoorCycYM", "{E:sports/indoor_cycling/ym|bin_30plus}", 2)
+    num("ActIndoorCycSeason", "{E:sports/indoor_cycling/runner_season|bin_30plus}", 2)
+    est("ActAnyNext", "sports/any_sport/c4|bin_25_30", 2)
     num("ActAnyNoPrecip", "{E:sports/any_sport/noprecip|bin_30plus}", 2)
     num("ActCycNoPrecip", "{E:sports/outdoor_cycling/noprecip|bin_30plus}", 2)
     num("ActAnyWthree", "{E:sports/any_sport/weather3|bin_30plus}", 2)
@@ -388,47 +396,80 @@ def text_numbers():
     est("WeekendStartWeekend", W("start_minutes", "weekend_30plus"), 1, -1)
     pval("WeekendGapP", f"{{P:{W('gap', 'weekend_joint_test')}}}")
     pval("WeekendEarlyP", f"{{P:{W('start_before_09', 'weekend_joint_test')}}}")
-    # Robustness
-    est("StartYM", S("start_minutes", "ym"), 1, -1)
+    # Weekend interaction with two-way clustering by runner and date
+    W2 = lambda o, q: f"session/{o}/weekend_twoway|{q}"
+    e2, g2 = W2("start_before_09", "weekend_minus_weekday_30plus"), W2("gap", "weekend_minus_weekday_30plus")
+    ci("WeekendEarlyDiffTwCI", f"{{L:{e2}}}", f"{{H:{e2}}}", 1)
+    ci("WeekendGapDiffTwCI", f"{{L:{g2}}}", f"{{H:{g2}}}", 2)
+    pval("WeekendTwP", f"max({{P:{W2('start_before_09', 'weekend_joint_test')}}}, {{P:{W2('gap', 'weekend_joint_test')}}})")
+    # Daily probability of a run starting in each local time window: absolute change and rate on days of 15 to 20 C
+    wins = {"WinEarly": "before_09", "WinMorning": "09_12", "WinMidday": "12_17", "WinEvening": "17_19", "WinLate": "after_19"}
+    for name, w in wins.items():
+        num(name, f"abs({{E:daily/window_{w}/c4|bin_30plus}})", 2)
+        num(name + "Base", f"{{D:runner_days/15_20/window_{w}_rate_percent}}", 2)
+    num("WinLostSum", "-({E:daily/window_09_12/c4|bin_30plus} + {E:daily/window_12_17/c4|bin_30plus} + "
+                      "{E:daily/window_17_19/c4|bin_30plus})", 1)
+    num("WinGainSum", "{E:daily/window_before_09/c4|bin_30plus} + {E:daily/window_after_19/c4|bin_30plus}", 1)
+    # Clock changes (bins and precipitation of the main specification; the earlier spline version for comparison)
+    K = lambda q, v="bins_precip": f"clock/start_minutes/{v}|{q}"
+    est("DSTForward", K("jump_forward"), 1)
+    est("DSTBack", K("jump_back"), 1, -1)
+    est("DSTShare", K("share_of_clock_shift_followed"), 2)
+    num("DSTShareSpline", f"{{E:{K('share_of_clock_shift_followed', 'spline')}}}", 2)
+    num("DSTSessions", "{D:clock/bins_precip/sessions_at_least}", 0)
+    num("DSTRunners", "{D:clock/bins_precip/runners_at_least}", 0)
+    num("DSTZones", "{D:clock/bins_precip/time_zones}", 0)
+    # Robustness (Table A2 checks)
     for name, spec in (("StartCell", "cell"), ("StartUsual", "usual"), ("StartDew", "dew")):
         num(name, f"-{{E:{S('start_minutes', spec)}}}", 1)
     est("StartEqual", S("start_minutes", "equal"), 1, -1)
     tw = S("start_minutes", "twoway")
     ci("StartTwoWayCI", f"-{{H:{tw}}}", f"-{{L:{tw}}}", 1)
-    checks = ["c4", "weather3", "dew", "ym", "sun", "twoway", "cell", "usual", "equal"]
+    checks = ["c4", "weather3", "dew", "sun", "months", "runner_season", "twoway", "cell", "usual", "equal"]
+    items = ", ".join(f"-{{E:{S('start_minutes', c)}}}" for c in checks if c != "equal")
+    num("StartMinRobust", f"min({items})", 1)
+    num("StartMaxRobust", f"max({items})", 1)
+    num("EarlySeason", f"{{E:{S('start_before_09', 'runner_season')}}}", 1)
+    num("LateSeason", f"{{E:{S('start_after_19', 'runner_season')}}}", 1)
     for name, o, d in (("Early", "start_before_09", 1), ("Late", "start_after_19", 1), ("Gap", "gap", 2)):
         items = ", ".join(f"{{E:{S(o, c)}}}" for c in checks)
         num(name + "MinRobust", f"min({items})", d)
         num(name + "MaxRobust", f"max({items})", d)
     num("GapDew", f"{{E:{S('gap', 'dew')}}}", 2)
     est("SpeedDew", S("speed", "dew"), 3, -1)
-    num("SpeedYM", f"-{{E:{S('speed', 'ym')}}}", 3)
     est("SpeedEqualW", S("speed", "equal"), 3, -1)
-    pchecks = ["c4", "weather3", "dew", "ym", "sun", "twoway", "usual", "equal"]
+    pchecks = ["c4", "weather3", "dew", "sun", "months", "runner_season", "twoway", "usual", "equal"]
     items = ", ".join(f"-{{E:daily/same_day_run/{c}|bin_30plus}}" for c in pchecks)
     num("PartMinRobust", f"min({items})", 2)
     num("PartMaxRobust", f"max({items})", 2)
-    est("PartYM", "daily/same_day_run/ym|bin_30plus", 2, -1)
     ci("PartTwoWayCI", "-{H:daily/same_day_run/twoway|bin_30plus}", "-{L:daily/same_day_run/twoway|bin_30plus}", 2)
     u = "daily/same_day_run/usual|bin_30plus"
     est("PartUsual", u, 2, -1, ci_name="PartUsualCIAbs")
     ci("PartUsualCI", f"{{L:{u}}}", f"{{H:{u}}}", 2)
     num("PartEqual", "-{E:daily/same_day_run/equal|bin_30plus}", 2)
-    lchecks = ["c4", "weather3", "dew", "ym", "twoway", "usual", "equal", "plags"]
+    lchecks = ["c4", "weather3", "dew", "months", "runner_season", "twoway", "usual", "equal", "plags"]
     items = ", ".join(f"{{E:lags/run/{c}|cumulative_days_0_to_7}}" for c in lchecks)
     num("DLCumSmallRobust", f"max({items})", 2)
     num("DLCumLargeRobust", f"min({items})", 2)
-    for name, c in (("DLCumYM", "ym"), ("DLCumUsual", "usual"), ("DLCumPlags", "plags"), ("DLCumTwoWay", "twoway")):
+    for name, c in (("DLCumUsual", "usual"), ("DLCumPlags", "plags"), ("DLCumTwoWay", "twoway")):
         est(name, f"lags/run/{c}|cumulative_days_0_to_7", 2)
     items = ", ".join(f"{{E:lags/run/{c}|leads_1_to_3_sum}}" for c in lchecks)
     num("DLLeadsMinRobust", f"min({items})", 2)
     num("DLLeadsMaxRobust", f"max({items})", 2)
-    cyc = ["c4", "dew", "ym", "sun", "twoway", "usual", "equal"]
-    for name, c in (("CycYM", "ym"), ("CycDew", "dew"), ("CycUsual", "usual")):
+    cyc = ["c4", "dew", "sun", "months", "runner_season", "twoway", "usual", "equal"]
+    for name, c in (("CycDew", "dew"), ("CycUsual", "usual")):
         num(name, f"{{E:sports/outdoor_cycling/{c}|bin_30plus}}", 2)
     items = ", ".join(f"{{E:sports/outdoor_cycling/{c}|bin_30plus}}" for c in cyc)
     num("CycMaxRobust", f"max({items})", 2)
     num("CycMinRobust", f"min({items})", 2)
+    # Weekly running time lost per year: the weekly coefficient times the expected number of days of 30 C or more per year
+    # (share of runner-days in the top bin x 365.25), against mean weekly running time x 365.25 / 7
+    hot = "(365.25 * {D:runner_days/30plus/share_of_runner_days})"
+    wm = "weekly/minutes/c4|one_more_day_30plus"
+    num("HotDaysYear", hot, 0)
+    num("AnnualLossMin", f"-{{E:{wm}}} * {hot}", 0)
+    ci("AnnualLossMinCI", f"-{{H:{wm}}} * {hot}", f"-{{L:{wm}}} * {hot}", 0)
+    num("AnnualLossShare", f"100 * -{{E:{wm}}} * {hot} / (365.25 / 7 * {{M:weekly/minutes/c4}})", 1)
     # Selection and bounds
     est("HRShareChange", "selection/hr_recorded/c4|bin_30plus", 2)
     share, share_low = "{B:start_minutes/point_estimate/trimming_share}", "{B:start_minutes/lower_95_limit/trimming_share}"

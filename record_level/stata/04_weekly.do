@@ -3,7 +3,9 @@
 
 use "$HEAT_IN/runner_weeks.dta", clear
 heat_year_dummies
-quietly egen long runner_ym = group(runner_id year_month)
+heat_runner_south
+heat_hemisphere_months south
+local hmonths "`r(names)'"
 quietly egen long week_id = group(week)
 quietly generate byte touse = days_a3_precip_mm == 7 & !missing(a3_precip_mm)
 quietly generate byte touse3 = days_a3_precip_mm == 7 & days_a3_wind_ms == 7 & days_a3_rad_mj == 7 & !missing(a3_precip_mm, a3_wind_ms, a3_rad_mj)
@@ -31,8 +33,10 @@ foreach o in minutes km runs any_workouts {
 	heat_fit `o' `wbins' `n4' a3_wind_ms a3_rad_mj if touse3, fe(runner_id)
 	heat_lc "weekly/`o'/weather3|one_more_day_30plus" "wbin_30plus"
 	if inlist("`o'", "minutes", "km") {
-		heat_fit `o' `wbins' a3_precip_mm if touse, fe(runner_ym)
-		heat_lc "weekly/`o'/ym|one_more_day_30plus" "wbin_30plus"
+		heat_fit `o' `wbins' `hmonths' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id)
+		heat_lc "weekly/`o'/months|one_more_day_30plus" "wbin_30plus"
+		heat_fit `o' `wbins' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id##c.($HEAT_SEASON))
+		heat_lc "weekly/`o'/runner_season|one_more_day_30plus" "wbin_30plus"
 		heat_fit `o' `wbins' `n4' if touse, fe(runner_id) cluster(runner_id week_id)
 		heat_lc "weekly/`o'/twoway|one_more_day_30plus" "wbin_30plus"
 		heat_fit `o' `wbins' `n4' if touse [aweight = w_equal], fe(runner_id)

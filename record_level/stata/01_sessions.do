@@ -1,6 +1,6 @@
-* Runs: Tables 2, A1 (panel A) and A2 (panel A), the weekend interaction and the spline (Figures 2, A1 and A2).
-* Writes outputs/record_level_stata/estimates_sessions.dta and .csv (raw-scale contrasts, identifiers as in
-* scripts/spec/contrasts.csv).
+* Runs: Tables 2, A1 (panel A) and A2 (panel A), the weekend interaction, the spline (Figures 2 and A1) and the
+* start times around the clock changes. Writes outputs/record_level_stata/estimates_sessions.dta and .csv (raw-scale
+* contrasts, identifiers as in scripts/spec/contrasts.csv).
 
 use "$HEAT_IN/sessions.dta", clear
 heat_make_bins day_max_c D
@@ -15,7 +15,9 @@ foreach h of local hour_levels {
 	quietly generate byte hour_`h' = start_hour == `h'
 	local hours "`hours' hour_`h'"
 }
-quietly egen long runner_ym = group(runner_id year_month)
+quietly generate byte south_run = geo_mean_y < 0 if !missing(geo_mean_y)
+heat_hemisphere_months south_run
+local hmonths "`r(names)'"
 quietly egen long runner_cell = group(runner_id cell_10km)
 quietly egen long date_id = group(local_date)
 foreach v of global HEAT_BINS {
@@ -93,8 +95,12 @@ foreach o of local outcomes {
 		heat_post_bins "session/`o'/dew" top
 		heat_fit `y' $HEAT_BINS `n4' sunrise_h sunset_h if touse & !missing(sunrise_h, sunset_h), fe(runner_id)
 		heat_post_bins "session/`o'/sun" top
-		heat_fit `y' $HEAT_BINS `dow' a3_precip_mm if touse, fe(runner_ym)
-		heat_post_bins "session/`o'/ym" top
+		* Seasonal checks: calendar-month indicators for each hemisphere (of the run) in place of the seasonal terms, or an
+		* annual and a semi-annual cycle for each runner (runner-specific slopes on the four seasonal terms).
+		heat_fit `y' $HEAT_BINS `hmonths' `dow' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id)
+		heat_post_bins "session/`o'/months" top
+		heat_fit `y' $HEAT_BINS `dow' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id##c.($HEAT_SEASON))
+		heat_post_bins "session/`o'/runner_season" top
 		heat_fit `y' $HEAT_BINS `n4' if touse, fe(runner_id) cluster(runner_id date_id)
 		heat_post_bins "session/`o'/twoway" top
 		heat_fit `y' $HEAT_BINS `n4' if touse, fe(runner_cell)
@@ -108,6 +114,13 @@ foreach o of local outcomes {
 		heat_lc "session/`o'/weekend|weekend_30plus" "D30plus + weekend_D30plus"
 		heat_lc "session/`o'/weekend|weekend_minus_weekday_30plus" "weekend_D30plus"
 		heat_test "session/`o'/weekend|weekend_joint_test" "`weekend_bins'"
+		if inlist("`o'", "start_before_09", "gap") {
+			heat_fit `y' $HEAT_BINS `weekend_bins' $HEAT_SEASON a3_precip_mm $HEAT_YEARS weekend if touse, fe(runner_id) cluster(runner_id date_id)
+			heat_lc "session/`o'/weekend_twoway|weekday_30plus" "D30plus"
+			heat_lc "session/`o'/weekend_twoway|weekend_30plus" "D30plus + weekend_D30plus"
+			heat_lc "session/`o'/weekend_twoway|weekend_minus_weekday_30plus" "weekend_D30plus"
+			heat_test "session/`o'/weekend_twoway|weekend_joint_test" "`weekend_bins'"
+		}
 	}
 	* Restricted cubic spline in place of the bins (Table A2 and Figures A1 and A2).
 	heat_fit `y' S1 S2 `n4' if touse, fe(runner_id)
@@ -117,6 +130,49 @@ foreach o of local outcomes {
 		heat_post_spline "spline/session/gap_fixed_hour" "" day_max_c ""
 		heat_timing, y(`y') terms(S1 S2) nuis(`n4') hours(`hours') touse(touse) id(spline/session/gap_timing) fe spline
 	}
+}
+
+* Clock changes. Runs from 21 days before to 20 days after each switch to or from daylight saving time in the IANA zone of
+* the run (a run in the windows of two switches goes to the most recent past switch, or to the nearer one if both lie
+* ahead); jumps after forward and backward switches, separate linear trends before and after each type of switch, fixed
+* effects for each runner, zone and switch, errors clustered by runner. The main version holds the temperature bins, the
+* daily precipitation and weekday indicators fixed; the earlier version used the spline and no precipitation.
+display as text "  sessions: clock changes"
+use gps_iana_zone change forward using "$HEAT_IN/clock_changes.dta", clear
+quietly expand 42
+quietly bysort gps_iana_zone change: generate int days_from = _n - 22
+quietly generate long date = date(change, "YMD") + days_from
+quietly generate byte future = days_from < 0
+quietly generate int distance = abs(days_from)
+sort gps_iana_zone date future distance
+quietly by gps_iana_zone date: keep if _n == 1
+tempfile clock_window
+quietly save `clock_window'
+use "$HEAT_IN/sessions.dta", clear
+quietly merge 1:1 session_id using "$HEAT_IN/clock_zones.dta", keep(match) nogenerate
+quietly generate long date = date(local_date, "YMD")
+quietly merge m:1 gps_iana_zone date using `clock_window', keep(match) nogenerate
+quietly {
+	generate byte after = days_from >= 0
+	generate byte forward_jump = after * forward
+	generate byte back_jump = after * (1 - forward)
+	generate int forward_before = days_from * forward * (1 - after)
+	generate int forward_after = days_from * forward * after
+	generate int back_before = days_from * (1 - forward) * (1 - after)
+	generate int back_after = days_from * (1 - forward) * after
+	egen long clock_fe = group(runner_id gps_iana_zone change)
+}
+heat_make_bins day_max_c D
+heat_make_rcs day_max_c ""
+heat_dow_dummies
+local dow "`r(names)'"
+local trends "forward_before forward_after back_before back_after"
+foreach v in bins_precip spline {
+	if "`v'" == "bins_precip" heat_fit start_minutes_local forward_jump back_jump `trends' $HEAT_BINS `dow' a3_precip_mm if !missing(a3_precip_mm), fe(clock_fe)
+	else heat_fit start_minutes_local forward_jump back_jump `trends' S1 S2 `dow', fe(clock_fe)
+	heat_lc "clock/start_minutes/`v'|jump_forward" "forward_jump"
+	heat_lc "clock/start_minutes/`v'|jump_back" "back_jump"
+	heat_lc "clock/start_minutes/`v'|share_of_clock_shift_followed" "(forward_jump - back_jump) / 120"
 }
 postclose heat_res
 use "$HEAT_RL_OUT/estimates_sessions.dta", clear

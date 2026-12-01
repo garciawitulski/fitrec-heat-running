@@ -10,7 +10,7 @@ One row per contrast, with identifier `model|quantity`. `type` is
 - `joint`: a Wald test that the coefficients in `terms` are jointly zero ($F$ with $q$ and $G-1$ degrees of freedom);
 - `timing`: the same combination in `model_id` minus that in `model_2`, using the cross-moment of the two models; this gives the start-hour component of the gap.
 
-Bin contrasts have weight one on a bin indicator (`bin_30plus` is the coefficient on 30 °C or more relative to 15 to 20 °C). Distributed-lag sums add the coefficients of several days. Spline contrasts weight the two spline coefficients by the difference between the basis at two temperatures (`spline_P95`: the 95th percentile against the median), by the difference between the average basis in a bin and in the reference bin (`spline_bin_30plus`), or by the basis along a grid of temperatures (`curve_ref_*` for Figure A1, `curve_p50_*` for Figure A2).
+Bin contrasts have weight one on a bin indicator (`bin_30plus` is the coefficient on 30 °C or more relative to 15 to 20 °C). Distributed-lag sums add the coefficients of several days. Spline contrasts weight the two spline coefficients by the difference between the basis at two temperatures (`spline_P95`: the 95th percentile against the median), by the difference between the average basis in a bin and in the reference bin (`spline_bin_30plus`), or by the basis along a grid of temperatures relative to the reference bin (`curve_ref_*`, Figure A1). The clock-change models (Appendix B) report the two jump coefficients and the share of the clock change that carries over to start times, (forward jump − backward jump)/120 minutes.
 
 ## tables.csv
 

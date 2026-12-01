@@ -1,17 +1,25 @@
 # Record-level models of the paper, one part per call (memory of a laptop is enough for each part).
-#   sessions   Tables 2 and A1 (panel A), Table A2 (panel A), weekend interactions, Figures 2, A1 and A2
-#   daily      Tables 3 and 4 (same-day rows), A1 (panels B and D), A2 (panel B), Figures A1 and A3b
-#   lags       Distributed lags: Table 3, A1, A2 and Figures 3a and A3a
+#   sessions   Tables 2 and A1 (panel A), Table A2 (panel A), weekend interactions, Figures 2 and A1
+#   daily      Tables 3 and 4 (same-day rows), A1 (panels B and D), A2 (panel B), Figures A1 and A2b
+#   windows    Daily probability of a run starting in each window of the day (Section 4.3)
+#   lags       Distributed lags: Table 3, A1, A2 and Figures 3a and A2a
 #   weekly     Weekly totals: Tables 3, A1 and A2
+#   clock      Switches to and from daylight saving time (Section 4.6 and Appendix B)
 #   selection  Heart-rate recording among recorded runs, and the Lee-type bounds
 # Each part writes the moments of every model to outputs/record_level/aggregate/ and the contrasts reported in the paper
 # to outputs/record_level/estimates_<part>.csv. Usage: Rscript --vanilla record_level/R/01_models.R <part>
+# The environment variable FITREC_SPECS (a comma-separated list of specification names, such as months,runner_season)
+# restricts a part to those specifications, to add models without refitting the whole part; the part files then carry
+# the list in their names.
 
 source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "00_setup.R"))
 
 TOP <- "D30plus"
 NEXT <- "D25_30"
 emit <- function(r) ESTIMATES$rows[[length(ESTIMATES$rows) + 1L]] <- r
+SPECS <- if (nzchar(Sys.getenv("FITREC_SPECS"))) strsplit(Sys.getenv("FITREC_SPECS"), ",")[[1]] else NULL
+want <- function(spec) is.null(SPECS) || spec %in% SPECS
+part_tag <- function(base) if (is.null(SPECS)) base else paste0(base, "_", paste(SPECS, collapse = "_"))
 
 spline_contrasts <- function(m, model_id, kind, sample_t) {
   # P95 and P90 against the median, and the spline averaged over each bin minus its average over the reference bin.
@@ -41,7 +49,6 @@ finite_rows <- function(dt, cols) Reduce(`&`, lapply(cols, function(c) is.finite
 part_sessions <- function() {
   s0 <- read_input("sessions")
   s0[, local_date_key := local_date]
-  s0[, runner_ym := paste(runner_id, year_month)]
   s0[, runner_cell := paste(runner_id, cell_10km)]
   bins <- add_bins(s0)
   add_spline(s0)
@@ -59,8 +66,8 @@ part_sessions <- function() {
     s <- s0[finite_rows(s0, c("a3_precip_mm", y))]
     message(oid, ": ", nrow(s), " runs")
     ymean <- outcome_mean_display(s[[y]], kind)
-    fits <- list()
     for (col in 1:4) {
+      if (!want(paste0("c", col))) next
       tm <- ladder_terms(s, col)
       id <- sprintf("session/%s/c%d", oid, col)
       m <- fit_fwl(s, y, bins, tm$nuisance, tm$fe, keep_scores = (oid == "gap"))
@@ -76,75 +83,90 @@ part_sessions <- function() {
         ESTIMATES$cross[[paste0(id, "|", idf)]] <- cross_rows(m, fx, id, idf)
         emit(timing_rows(m, fx, sprintf("session/gap_timing/c%d", col), kind))
       }
-      if (col == 4) fits$main <- m
     }
     # Weather variants of the main specification (Appendix Table A1).
     tm <- ladder_terms(s, 4)
     nuis_noprecip <- setdiff(tm$nuisance, "a3_precip_mm")
-    m <- fit_fwl(s, y, bins, nuis_noprecip, "runner_id", keep_scores = (oid == "gap"))
-    id <- sprintf("session/%s/noprecip", oid)
-    store(m, id, "session", oid, "column 4 without precipitation", kind, ymean)
-    emit(report(m, setNames(1, TOP), id, "bin_30plus", kind))
-    if (oid == "gap") {
-      fx <- fit_fwl(s, y, bins, c(nuis_noprecip, hours), "runner_id", keep_scores = TRUE)
-      store(fx, "session/gap_fixed_hour/noprecip", "session", "gap_fixed_hour", "column 4 without precipitation", kind, ymean)
-      emit(report(fx, setNames(1, TOP), "session/gap_fixed_hour/noprecip", "bin_30plus", kind))
-      ESTIMATES$cross[[paste0(id, "|fixed")]] <- cross_rows(m, fx, id, "session/gap_fixed_hour/noprecip")
-      emit(timing_rows(m, fx, "session/gap_timing/noprecip", kind))
+    if (want("noprecip")) {
+      m <- fit_fwl(s, y, bins, nuis_noprecip, "runner_id", keep_scores = (oid == "gap"))
+      id <- sprintf("session/%s/noprecip", oid)
+      store(m, id, "session", oid, "column 4 without precipitation", kind, ymean)
+      emit(report(m, setNames(1, TOP), id, "bin_30plus", kind))
+      if (oid == "gap") {
+        fx <- fit_fwl(s, y, bins, c(nuis_noprecip, hours), "runner_id", keep_scores = TRUE)
+        store(fx, "session/gap_fixed_hour/noprecip", "session", "gap_fixed_hour", "column 4 without precipitation", kind, ymean)
+        emit(report(fx, setNames(1, TOP), "session/gap_fixed_hour/noprecip", "bin_30plus", kind))
+        ESTIMATES$cross[[paste0(id, "|fixed")]] <- cross_rows(m, fx, id, "session/gap_fixed_hour/noprecip")
+        emit(timing_rows(m, fx, "session/gap_timing/noprecip", kind))
+      }
     }
-    s3 <- s[finite_rows(s, c("a3_wind_ms", "a3_rad_mj"))]
-    tm3 <- ladder_terms(s3, 4)
-    nuis3 <- c(tm3$nuisance, "a3_wind_ms", "a3_rad_mj")
-    m <- fit_fwl(s3, y, bins, nuis3, "runner_id", keep_scores = (oid == "gap"))
-    id <- sprintf("session/%s/weather3", oid)
-    store(m, id, "session", oid, "column 4 with precipitation, wind and radiation", kind, outcome_mean_display(s3[[y]], kind))
-    emit(report(m, setNames(1, TOP), id, "bin_30plus", kind))
-    if (oid == "gap") {
-      fx <- fit_fwl(s3, y, bins, c(nuis3, hours), "runner_id", keep_scores = TRUE)
-      store(fx, "session/gap_fixed_hour/weather3", "session", "gap_fixed_hour", "column 4 with precipitation, wind and radiation",
-            kind, outcome_mean_display(s3[[y]], kind))
-      emit(report(fx, setNames(1, TOP), "session/gap_fixed_hour/weather3", "bin_30plus", kind))
-      ESTIMATES$cross[[paste0(id, "|fixed")]] <- cross_rows(m, fx, id, "session/gap_fixed_hour/weather3")
-      emit(timing_rows(m, fx, "session/gap_timing/weather3", kind))
+    if (want("weather3")) {
+      s3 <- s[finite_rows(s, c("a3_wind_ms", "a3_rad_mj"))]
+      tm3 <- ladder_terms(s3, 4)
+      nuis3 <- c(tm3$nuisance, "a3_wind_ms", "a3_rad_mj")
+      m <- fit_fwl(s3, y, bins, nuis3, "runner_id", keep_scores = (oid == "gap"))
+      id <- sprintf("session/%s/weather3", oid)
+      store(m, id, "session", oid, "column 4 with precipitation, wind and radiation", kind, outcome_mean_display(s3[[y]], kind))
+      emit(report(m, setNames(1, TOP), id, "bin_30plus", kind))
+      if (oid == "gap") {
+        fx <- fit_fwl(s3, y, bins, c(nuis3, hours), "runner_id", keep_scores = TRUE)
+        store(fx, "session/gap_fixed_hour/weather3", "session", "gap_fixed_hour", "column 4 with precipitation, wind and radiation",
+              kind, outcome_mean_display(s3[[y]], kind))
+        emit(report(fx, setNames(1, TOP), "session/gap_fixed_hour/weather3", "bin_30plus", kind))
+        ESTIMATES$cross[[paste0(id, "|fixed")]] <- cross_rows(m, fx, id, "session/gap_fixed_hour/weather3")
+        emit(timing_rows(m, fx, "session/gap_timing/weather3", kind))
+      }
     }
-    # Robustness checks (Appendix Table A2, panel A) and the weekend interaction.
+    # Robustness checks (Appendix Table A2, panel A) and the weekend interaction. The seasonal checks replace the two
+    # pairs of harmonics by calendar-month indicators for each hemisphere (of the run), or give each runner her own
+    # annual and semi-annual cycle (runner fixed effects with runner-specific slopes on the four harmonic terms).
     if (oid %in% robust_set) {
+      dow <- dummies(s, "dow", "dow_")
+      yrs <- year_dummies(s)
       checks <- list(
         dew = list(rows = finite_rows(s, "day_max_dew_c"), nuis = c(tm$nuisance, "day_max_dew_c"), fe = "runner_id"),
         sun = list(rows = finite_rows(s, c("sunrise_h", "sunset_h")), nuis = c(tm$nuisance, "sunrise_h", "sunset_h"), fe = "runner_id"),
-        ym = list(rows = rep(TRUE, nrow(s)), nuis = c(dummies(s, "dow", "dow_"), "a3_precip_mm"), fe = "runner_ym"),
+        months = list(rows = rep(TRUE, nrow(s)), nuis = c(hemisphere_months(s, as.integer(s$geo_mean_y < 0)), dow, "a3_precip_mm", yrs),
+                      fe = "runner_id"),
+        runner_season = list(rows = rep(TRUE, nrow(s)), nuis = c(dow, "a3_precip_mm", yrs), fe = "runner_id", slopes = SEASON),
         twoway = list(rows = rep(TRUE, nrow(s)), nuis = tm$nuisance, fe = "runner_id", cluster2 = "local_date_key"),
         cell = list(rows = rep(TRUE, nrow(s)), nuis = tm$nuisance, fe = "runner_cell"),
         usual = list(rows = s$at_usual_cell == 1, nuis = tm$nuisance, fe = "runner_id"),
         equal = list(rows = rep(TRUE, nrow(s)), nuis = tm$nuisance, fe = "runner_id", weights = "w_equal"))
       s[, w_equal := 1 / .N, by = runner_id]
       for (ck in names(checks)) {
+        if (!want(ck)) next
         cfg <- checks[[ck]]
         ss <- s[cfg$rows]
         if (ck == "usual") {
           tmu <- ladder_terms(ss, 4)
           cfg$nuis <- tmu$nuisance
         }
-        m <- fit_fwl(ss, y, bins, cfg$nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2)
+        m <- fit_fwl(ss, y, bins, cfg$nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2, slopes = cfg$slopes)
         id <- sprintf("session/%s/%s", oid, ck)
         store(m, id, "session", oid, ck, kind, outcome_mean_display(ss[[y]], kind))
         emit(report(m, setNames(1, TOP), id, "bin_30plus", kind))
       }
-      # Weekend interaction: weekday indicators replaced by a weekend indicator, bins interacted with it.
+      # Weekend interaction: weekday indicators replaced by a weekend indicator, bins interacted with it; for the gap and
+      # the early starts also with two-way clustering by runner and date.
       wk <- paste0("weekend_", bins)
       for (j in seq_along(bins)) set(s, j = wk[j], value = s[[bins[j]]] * s$weekend)
       nuis_w <- c(SEASON, "a3_precip_mm", year_dummies(s), "weekend")
-      m <- fit_fwl(s, y, c(bins, wk), nuis_w, "runner_id")
-      id <- sprintf("session/%s/weekend", oid)
-      store(m, id, "session", oid, "weekend interaction", kind, ymean)
-      emit(report(m, setNames(1, TOP), id, "weekday_30plus", kind))
-      emit(report(m, setNames(c(1, 1), c(TOP, paste0("weekend_", TOP))), id, "weekend_30plus", kind))
-      emit(report(m, setNames(1, paste0("weekend_", TOP)), id, "weekend_minus_weekday_30plus", kind))
-      jt <- joint_test(m, wk)
-      emit(jt[, `:=`(model_id = id, quantity = "weekend_interaction_joint_test")])
+      for (spec in c("weekend", "weekend_twoway")) {
+        if (!want(spec) || (spec == "weekend_twoway" && !oid %in% c("start_before_09", "gap"))) next
+        m <- fit_fwl(s, y, c(bins, wk), nuis_w, "runner_id", cluster2 = if (spec == "weekend_twoway") "local_date_key" else NULL)
+        id <- sprintf("session/%s/%s", oid, spec)
+        store(m, id, "session", oid, if (spec == "weekend") "weekend interaction" else "weekend interaction, two-way clustering",
+              kind, ymean)
+        emit(report(m, setNames(1, TOP), id, "weekday_30plus", kind))
+        emit(report(m, setNames(c(1, 1), c(TOP, paste0("weekend_", TOP))), id, "weekend_30plus", kind))
+        emit(report(m, setNames(1, paste0("weekend_", TOP)), id, "weekend_minus_weekday_30plus", kind))
+        jt <- joint_test(m, wk)
+        emit(jt[, `:=`(model_id = id, quantity = "weekend_interaction_joint_test")])
+      }
     }
     # Restricted cubic spline in place of the bins (robustness; Figures A1 and A2).
-    if (oid %in% spline_set) {
+    if (oid %in% spline_set && want("spline")) {
       m <- fit_fwl(s, y, c("S1", "S2"), tm$nuisance, "runner_id", keep_scores = (oid == "gap"))
       id <- sprintf("spline/session/%s", oid)
       store(m, id, "session", oid, "column 4, restricted cubic spline", kind, ymean)
@@ -157,8 +179,8 @@ part_sessions <- function() {
       }
     }
   }
-  save_part("sessions")
-  fwrite(rbindlist(ESTIMATES$spline_bins), file.path(out_dir, "aggregate", "spline_bins_sessions.csv"))
+  save_part(part_tag("sessions"))
+  if (length(ESTIMATES$spline_bins)) fwrite(rbindlist(ESTIMATES$spline_bins), file.path(out_dir, "aggregate", "spline_bins_sessions.csv"))
 }
 
 cross_rows <- function(m1, m2, id1, id2) {
@@ -202,7 +224,7 @@ part_daily <- function(which = NULL) {
   d <- d0[finite_rows(d0, c("a3_precip_mm", "day_max_c"))]
   rm(d0)
   gc()
-  d[, runner_ym := paste(runner_id, year_month)]
+  south <- south_of_runners()
   bins <- add_bins(d)
   add_spline(d)
   message("runner-days: ", nrow(d))
@@ -218,6 +240,7 @@ part_daily <- function(which = NULL) {
     fam <- if (oid %in% SPORTS) "sports" else "daily"
     ymean <- 100 * mean(d[[y]])
     for (col in 1:4) {
+      if (!want(paste0("c", col))) next
       tm <- ladder_terms(d, col)
       id <- sprintf("%s/%s/c%d", fam, oid, col)
       m <- fit_fwl(d, y, bins, tm$nuisance, tm$fe)
@@ -225,36 +248,47 @@ part_daily <- function(which = NULL) {
       emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
       emit(report(m, setNames(1, NEXT), id, "bin_25_30", "x100"))
     }
-    m <- fit_fwl(d, y, bins, setdiff(tm4$nuisance, "a3_precip_mm"), "runner_id")
-    id <- sprintf("%s/%s/noprecip", fam, oid)
-    store(m, id, fam, oid, "column 4 without precipitation", "x100", ymean)
-    emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
-    s3 <- d[d3]
-    m <- fit_fwl(s3, y, bins, c(ladder_terms(s3, 4)$nuisance, "a3_wind_ms", "a3_rad_mj"), "runner_id")
-    id <- sprintf("%s/%s/weather3", fam, oid)
-    store(m, id, fam, oid, "column 4 with precipitation, wind and radiation", "x100", 100 * mean(s3[[y]]))
-    emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
-    rm(s3)
+    if (want("noprecip")) {
+      m <- fit_fwl(d, y, bins, setdiff(tm4$nuisance, "a3_precip_mm"), "runner_id")
+      id <- sprintf("%s/%s/noprecip", fam, oid)
+      store(m, id, fam, oid, "column 4 without precipitation", "x100", ymean)
+      emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
+    }
+    if (want("weather3")) {
+      s3 <- d[d3]
+      m <- fit_fwl(s3, y, bins, c(ladder_terms(s3, 4)$nuisance, "a3_wind_ms", "a3_rad_mj"), "runner_id")
+      id <- sprintf("%s/%s/weather3", fam, oid)
+      store(m, id, fam, oid, "column 4 with precipitation, wind and radiation", "x100", 100 * mean(s3[[y]]))
+      emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
+      rm(s3)
+    }
     if (oid %in% robust_set) {
+      # Seasonal checks as for the runs, with the hemisphere of each runner's usual location.
       checks <- list(
         dew = list(rows = finite_rows(d, "day_max_dew_c"), extra = "day_max_dew_c", fe = "runner_id"),
         sun = list(rows = finite_rows(d, c("sunrise_h", "sunset_h")), extra = c("sunrise_h", "sunset_h"), fe = "runner_id"),
-        ym = list(rows = NULL, fe = "runner_ym"),
+        months = list(rows = NULL, fe = "runner_id"),
+        runner_season = list(rows = NULL, fe = "runner_id", slopes = SEASON),
         twoway = list(rows = NULL, fe = "runner_id", cluster2 = "date_key"),
         usual = list(rows = d$usual_runner == 1, fe = "runner_id"),
         equal = list(rows = NULL, fe = "runner_id", weights = "w_equal"))
       for (ck in names(checks)) {
+        if (!want(ck)) next
         cfg <- checks[[ck]]
         ss <- if (is.null(cfg$rows)) d else d[cfg$rows]
-        nuis <- if (ck == "ym") c(dummies(ss, "dow", "dow_"), "a3_precip_mm") else c(ladder_terms(ss, 4)$nuisance, cfg$extra)
-        m <- fit_fwl(ss, y, bins, nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2)
+        nuis <- switch(ck,
+                       months = c(hemisphere_months(ss, south[as.character(ss$runner_id)]), dummies(ss, "dow", "dow_"),
+                                  "a3_precip_mm", year_dummies(ss)),
+                       runner_season = c(dummies(ss, "dow", "dow_"), "a3_precip_mm", year_dummies(ss)),
+                       c(ladder_terms(ss, 4)$nuisance, cfg$extra))
+        m <- fit_fwl(ss, y, bins, nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2, slopes = cfg$slopes)
         id <- sprintf("%s/%s/%s", fam, oid, ck)
         store(m, id, fam, oid, ck, "x100", 100 * mean(ss[[y]]))
         emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
         if (!identical(ss, d)) rm(ss)
       }
     }
-    if (oid %in% spline_set) {
+    if (oid %in% spline_set && want("spline")) {
       m <- fit_fwl(d, y, c("S1", "S2"), tm4$nuisance, "runner_id")
       id <- sprintf("spline/%s/%s", fam, oid)
       store(m, id, fam, oid, "column 4, restricted cubic spline", "x100", ymean)
@@ -262,8 +296,8 @@ part_daily <- function(which = NULL) {
     }
     gc()
   }
-  tag <- if (is.null(which)) "daily" else paste0("daily_", paste(which, collapse = "_"))
-  if (!is.null(which) && !"extras" %in% which) {
+  tag <- part_tag(if (is.null(which)) "daily" else paste0("daily_", paste(which, collapse = "_")))
+  if ((!is.null(which) && !"extras" %in% which) || !want("extras")) {
     save_part(tag)
     if (length(ESTIMATES$spline_bins)) fwrite(rbindlist(ESTIMATES$spline_bins), file.path(out_dir, "aggregate", paste0("spline_bins_", tag, ".csv")))
     return(invisible())
@@ -282,6 +316,42 @@ part_daily <- function(which = NULL) {
   save_part(tag)
   if (length(ESTIMATES$spline_bins)) fwrite(rbindlist(ESTIMATES$spline_bins), file.path(out_dir, "aggregate", paste0("spline_bins_", tag, ".csv")))
   fwrite(ESTIMATES$descriptives, file.path(out_dir, "aggregate", "descriptives_daily.csv"))
+}
+
+# ================================================================= daily panel: runs by window of the day
+
+WINDOWS <- list(before_09 = c(0, 9), `09_12` = c(9, 12), `12_17` = c(12, 17), `17_19` = c(17, 19), after_19 = c(19, 24))
+
+part_windows <- function() {
+  # Indicator that the runner started a run with heart-rate data in each local window of the day, on each runner-day of
+  # the panel (runs at any location on that date), and the main specification for each window.
+  d <- read_input("runner_days")[, c("runner_id", "date_key", "year", "dow", SEASON, "day_max_c", "a3_precip_mm"), with = FALSE]
+  d <- d[finite_rows(d, c("a3_precip_mm", "day_max_c"))]
+  runs <- read_input("sessions")[, .(runner_id, date_key = local_date, start_hour)]
+  for (w in names(WINDOWS)) {
+    col <- paste0("window_", w)
+    lim <- WINDOWS[[w]]
+    hit <- unique(runs[start_hour >= lim[1] & start_hour < lim[2], .(runner_id, date_key)])[, v := 1]
+    d[hit, (col) := i.v, on = .(runner_id, date_key)]
+    d[is.na(get(col)), (col) := 0]
+  }
+  bins <- add_bins(d)
+  tm <- ladder_terms(d, 4)
+  idx <- bin_index(d$day_max_c)
+  desc <- list()
+  for (w in names(WINDOWS)) {
+    col <- paste0("window_", w)
+    m <- fit_fwl(d, col, bins, tm$nuisance, "runner_id")
+    id <- sprintf("daily/window_%s/c4", w)
+    store(m, id, "daily", paste0("window_", w), "column 4", "x100", 100 * mean(d[[col]]))
+    emit(report(m, setNames(1, TOP), id, "bin_30plus", "x100"))
+    desc[[w]] <- rbindlist(lapply(seq_along(BIN_KEYS), function(j) {
+      data.table(table = "runner_days", bin = BIN_KEYS[j], quantity = paste0("window_", w, "_rate_percent"),
+                 value = 100 * mean(d[[col]][idx == j - 1L]))
+    }))
+  }
+  save_part("windows")
+  fwrite(rbindlist(desc), file.path(out_dir, "aggregate", "descriptives_windows.csv"))
 }
 
 # ================================================================= distributed lags
@@ -308,14 +378,15 @@ spline_matrix <- function(dt, vars, prefixes) {
   X
 }
 
-part_lags <- function(which = c("c1", "c2", "c3", "c4", "noprecip", "weather3", "dew", "ym", "twoway", "usual", "equal",
-                                "plags", "spline")) {
+part_lags <- function(which = c("c1", "c2", "c3", "c4", "noprecip", "weather3", "dew", "months", "runner_season", "twoway",
+                                "usual", "equal", "plags", "spline")) {
   cols <- c("runner_id", "date_key", "year_month", "usual_runner", "year", "dow", SEASON, "a3_precip_mm", "a3_wind_ms",
             "a3_rad_mj", "day_max_dew_c", "run", DL_NAMES, paste0("precip_lead", 3:1), paste0("precip_lag", 0:7))
   d <- read_input("runner_days")[, ..cols]
   d <- d[finite_rows(d, c(DL_NAMES, "a3_precip_mm"))]
   gc()
   prefixes <- paste0(sub("tmax_", "", DL_NAMES), "_")
+  south <- if ("months" %in% which) south_of_runners() else NULL
   message("distributed-lag runner-days: ", nrow(d))
   for (spec in which) {
     spline <- spec == "spline"
@@ -323,7 +394,6 @@ part_lags <- function(which = c("c1", "c2", "c3", "c4", "noprecip", "weather3", 
                    usual = d$usual_runner == 1, plags = finite_rows(d, c(paste0("precip_lead", 3:1), paste0("precip_lag", 0:7))),
                    NULL)
     s <- if (is.null(rows)) d else d[rows]
-    if (spec == "ym") s[, runner_ym := paste(runner_id, year_month)]
     if (spec == "equal") s[, w_equal := 1 / .N, by = runner_id]
     X <- if (spline) spline_matrix(s, DL_NAMES, prefixes) else bin_matrix(s, DL_NAMES, prefixes)
     temp <- colnames(X)
@@ -333,12 +403,14 @@ part_lags <- function(which = c("c1", "c2", "c3", "c4", "noprecip", "weather3", 
                    noprecip = setdiff(tm$nuisance, "a3_precip_mm"),
                    weather3 = c(tm$nuisance, "a3_wind_ms", "a3_rad_mj"),
                    dew = c(tm$nuisance, "day_max_dew_c"),
-                   ym = c(dummies(s, "dow", "dow_"), "a3_precip_mm"),
+                   months = c(hemisphere_months(s, south[as.character(s$runner_id)]), dummies(s, "dow", "dow_"),
+                              "a3_precip_mm", year_dummies(s)),
+                   runner_season = c(dummies(s, "dow", "dow_"), "a3_precip_mm", year_dummies(s)),
                    plags = c(setdiff(tm$nuisance, "a3_precip_mm"), paste0("precip_lead", 3:1), paste0("precip_lag", 0:7)),
                    tm$nuisance)
-    fe <- if (spec == "ym") "runner_ym" else tm$fe
-    m <- fit_fwl(s, "run", temp, nuis, fe, weights = if (spec == "equal") "w_equal" else NULL,
-                 cluster2 = if (spec == "twoway") "date_key" else NULL, X = X)
+    m <- fit_fwl(s, "run", temp, nuis, tm$fe, weights = if (spec == "equal") "w_equal" else NULL,
+                 cluster2 = if (spec == "twoway") "date_key" else NULL, X = X,
+                 slopes = if (spec == "runner_season") SEASON else NULL)
     rm(X)
     gc()
     id <- if (spline) "spline/lags/run" else sprintf("lags/run/%s", spec)
@@ -377,11 +449,12 @@ part_weekly <- function() {
   w0 <- read_input("runner_weeks")
   bins <- paste0("wbin_", BIN_KEEP)
   w <- w0[days_a3_precip_mm == 7 & is.finite(a3_precip_mm)]
-  w[, runner_ym := paste(runner_id, year_month)]
   w[, w_equal := 1 / .N, by = runner_id]
+  south <- south_of_runners()
   for (oid in c("minutes", "km", "runs", "any_workouts")) {
     ymean <- mean(w[[oid]])
     for (col in 1:4) {
+      if (!want(paste0("c", col))) next
       tm <- ladder_terms(w, col, weekday = FALSE)
       id <- sprintf("weekly/%s/c%d", oid, col)
       m <- fit_fwl(w, oid, bins, tm$nuisance, tm$fe)
@@ -389,31 +462,88 @@ part_weekly <- function() {
       emit(report(m, setNames(1, "wbin_30plus"), id, "one_more_day_30plus", "level"))
     }
     tm <- ladder_terms(w, 4, weekday = FALSE)
-    m <- fit_fwl(w, oid, bins, setdiff(tm$nuisance, "a3_precip_mm"), "runner_id")
-    store(m, sprintf("weekly/%s/noprecip", oid), "weekly", oid, "column 4 without precipitation", "level", ymean)
-    emit(report(m, setNames(1, "wbin_30plus"), sprintf("weekly/%s/noprecip", oid), "one_more_day_30plus", "level"))
-    s3 <- w0[days_a3_precip_mm == 7 & days_a3_wind_ms == 7 & days_a3_rad_mj == 7 &
-               is.finite(a3_precip_mm) & is.finite(a3_wind_ms) & is.finite(a3_rad_mj)]
-    m <- fit_fwl(s3, oid, bins, c(ladder_terms(s3, 4, weekday = FALSE)$nuisance, "a3_wind_ms", "a3_rad_mj"), "runner_id")
-    store(m, sprintf("weekly/%s/weather3", oid), "weekly", oid, "column 4 with precipitation, wind and radiation", "level", mean(s3[[oid]]))
-    emit(report(m, setNames(1, "wbin_30plus"), sprintf("weekly/%s/weather3", oid), "one_more_day_30plus", "level"))
+    if (want("noprecip")) {
+      m <- fit_fwl(w, oid, bins, setdiff(tm$nuisance, "a3_precip_mm"), "runner_id")
+      store(m, sprintf("weekly/%s/noprecip", oid), "weekly", oid, "column 4 without precipitation", "level", ymean)
+      emit(report(m, setNames(1, "wbin_30plus"), sprintf("weekly/%s/noprecip", oid), "one_more_day_30plus", "level"))
+    }
+    if (want("weather3")) {
+      s3 <- w0[days_a3_precip_mm == 7 & days_a3_wind_ms == 7 & days_a3_rad_mj == 7 &
+                 is.finite(a3_precip_mm) & is.finite(a3_wind_ms) & is.finite(a3_rad_mj)]
+      m <- fit_fwl(s3, oid, bins, c(ladder_terms(s3, 4, weekday = FALSE)$nuisance, "a3_wind_ms", "a3_rad_mj"), "runner_id")
+      store(m, sprintf("weekly/%s/weather3", oid), "weekly", oid, "column 4 with precipitation, wind and radiation", "level", mean(s3[[oid]]))
+      emit(report(m, setNames(1, "wbin_30plus"), sprintf("weekly/%s/weather3", oid), "one_more_day_30plus", "level"))
+    }
     if (oid %in% c("minutes", "km")) {
-      cases <- list(ym = list(rows = NULL, nuis = c(bins[0], "a3_precip_mm"), fe = "runner_ym"),
+      yrs <- year_dummies(w)
+      cases <- list(months = list(rows = NULL, nuis = c(hemisphere_months(w, south[as.character(w$runner_id)]), "a3_precip_mm", yrs),
+                                  fe = "runner_id"),
+                    runner_season = list(rows = NULL, nuis = c("a3_precip_mm", yrs), fe = "runner_id", slopes = SEASON),
                     twoway = list(rows = NULL, nuis = tm$nuisance, fe = "runner_id", cluster2 = "week"),
                     equal = list(rows = NULL, nuis = tm$nuisance, fe = "runner_id", weights = "w_equal"),
                     usual = list(rows = w$usual_runner == 1, fe = "runner_id"))
       for (ck in names(cases)) {
+        if (!want(ck)) next
         cfg <- cases[[ck]]
         ss <- if (is.null(cfg$rows)) w else w[cfg$rows]
         nuis <- if (ck == "usual") ladder_terms(ss, 4, weekday = FALSE)$nuisance else cfg$nuis
-        m <- fit_fwl(ss, oid, bins, nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2)
+        m <- fit_fwl(ss, oid, bins, nuis, cfg$fe, weights = cfg$weights, cluster2 = cfg$cluster2, slopes = cfg$slopes)
         id <- sprintf("weekly/%s/%s", oid, ck)
         store(m, id, "weekly", oid, ck, "level", mean(ss[[oid]]))
         emit(report(m, setNames(1, "wbin_30plus"), id, "one_more_day_30plus", "level"))
       }
     }
   }
-  save_part("weekly")
+  save_part(part_tag("weekly"))
+}
+
+# ================================================================= clock changes (daylight saving time)
+
+part_clock <- function() {
+  # Runs from 21 days before to 20 days after each switch to or from daylight saving time in the IANA zone of the run;
+  # a run in the windows of two switches goes to the most recent past switch, or to the nearer one if both lie ahead.
+  # Jumps after forward and backward switches, separate linear trends before and after each type of switch, fixed effects
+  # for each runner, zone and switch, errors clustered by runner. The main version holds the temperature bins, the daily
+  # precipitation and weekday indicators fixed; the earlier version used a restricted cubic spline and no precipitation.
+  s <- read_input("sessions")
+  z <- read_input("clock_zones")
+  ch <- read_input("clock_changes")
+  s <- merge(s, z, by = "session_id")
+  window <- ch[, .(days_from = -21:20), by = .(gps_iana_zone, change, forward)]
+  window[, date := as.IDate(change) + days_from]
+  window[, `:=`(future = days_from < 0, distance = abs(days_from))]
+  setorder(window, gps_iana_zone, date, future, distance)
+  window <- unique(window, by = c("gps_iana_zone", "date"))
+  s[, date := as.IDate(local_date)]
+  d <- merge(s, window, by = c("gps_iana_zone", "date"))
+  d[, after := as.numeric(days_from >= 0)]
+  d[, `:=`(forward_jump = after * forward, back_jump = after * (1 - forward),
+           forward_before = days_from * forward * (1 - after), forward_after = days_from * forward * after,
+           back_before = days_from * (1 - forward) * (1 - after), back_after = days_from * (1 - forward) * after)]
+  d[, fe := paste(runner_id, gps_iana_zone, change)]
+  add_spline(d)
+  bins <- add_bins(d)
+  dow <- dummies(d, "dow", "dow_")
+  trends <- c("forward_before", "forward_after", "back_before", "back_after")
+  versions <- list(bins_precip = list(rows = is.finite(d$a3_precip_mm), nuis = c(trends, bins, dow, "a3_precip_mm"),
+                                      label = "bins of the daily maximum, precipitation and weekday indicators"),
+                   spline = list(rows = rep(TRUE, nrow(d)), nuis = c(trends, "S1", "S2", dow),
+                                 label = "restricted cubic spline and weekday indicators, no precipitation"))
+  desc <- list()
+  for (v in names(versions)) {
+    if (!want(v)) next
+    dv <- d[versions[[v]]$rows]
+    m <- fit_fwl(dv, "start_minutes_local", c("forward_jump", "back_jump"), versions[[v]]$nuis, "fe")
+    id <- sprintf("clock/start_minutes/%s", v)
+    store(m, id, "clock", "start_minutes", versions[[v]]$label, "level", mean(dv$start_minutes_local))
+    emit(report(m, c(forward_jump = 1), id, "jump_forward", "level"))
+    emit(report(m, c(back_jump = 1), id, "jump_back", "level"))
+    emit(report(m, c(forward_jump = 1, back_jump = -1) / 120, id, "share_of_clock_shift_followed", "level"))
+    desc[[v]] <- data.table(table = "clock", bin = v, quantity = c("time_zones", "switches"),
+                            value = c(uniqueN(dv$gps_iana_zone), uniqueN(dv[, paste(gps_iana_zone, change)])))
+  }
+  save_part(part_tag("clock"))
+  fwrite(rbindlist(desc), file.path(out_dir, "aggregate", "descriptives_clock.csv"))
 }
 
 # ================================================================= selection: heart-rate recording and Lee-type bounds
@@ -503,11 +633,13 @@ residual_full <- function(dt, y, temp, nuisance, fe) {
 # ================================================================= dispatch
 
 args <- commandArgs(trailingOnly = TRUE)
-part <- if (length(args)) args[1] else stop("Usage: Rscript record_level/R/01_models.R sessions|daily|lags|weekly|selection [specs]")
+part <- if (length(args)) args[1] else stop("Usage: Rscript record_level/R/01_models.R sessions|daily|windows|lags|weekly|clock|selection [specs]")
 switch(part,
        sessions = part_sessions(),
        daily = if (length(args) > 1) part_daily(strsplit(args[2], ",")[[1]]) else part_daily(),
+       windows = part_windows(),
        lags = if (length(args) > 1) part_lags(strsplit(args[2], ",")[[1]]) else part_lags(),
        weekly = part_weekly(),
+       clock = part_clock(),
        selection = part_selection(),
        stop("Unknown part: ", part))

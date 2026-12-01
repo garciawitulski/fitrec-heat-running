@@ -1,5 +1,6 @@
-* Runner-days: same-day participation and workout types (Tables 3 and 4, A1 panels B and D, A2 panel B, Figures 3, A1
-* and A3). Writes outputs/record_level_stata/estimates_daily.dta and .csv.
+* Runner-days: same-day participation and workout types (Tables 3 and 4, A1 panels B and D, A2 panel B, Figures 3b, A1
+* and A2b) and the daily probability of a run starting in each window of the day. Writes
+* outputs/record_level_stata/estimates_daily.dta and .csv.
 
 use runner_id date_key year_month usual_runner year dow season_sin1 season_cos1 season_sin2 season_cos2 day_max_c ///
 	a3_precip_mm a3_wind_ms a3_rad_mj day_max_dew_c sunrise_h sunset_h run run_any_recorded sport_* using "$HEAT_IN/runner_days.dta", clear
@@ -9,7 +10,9 @@ heat_make_rcs day_max_c ""
 heat_year_dummies
 heat_dow_dummies
 local dow "`r(names)'"
-quietly egen long runner_ym = group(runner_id year_month)
+heat_runner_south
+heat_hemisphere_months south
+local hmonths "`r(names)'"
 quietly egen long date_id = group(date_key)
 quietly bysort runner_id: generate double w_equal = 1 / _N
 quietly generate byte touse = 1
@@ -51,8 +54,10 @@ foreach o in same_day_run same_day_run_any_recorded `sports' {
 		heat_post_bins "`fam'/`o'/dew" top
 		heat_fit `y' $HEAT_BINS `n4' sunrise_h sunset_h if !missing(sunrise_h, sunset_h), fe(runner_id)
 		heat_post_bins "`fam'/`o'/sun" top
-		heat_fit `y' $HEAT_BINS `dow' a3_precip_mm if touse, fe(runner_ym)
-		heat_post_bins "`fam'/`o'/ym" top
+		heat_fit `y' $HEAT_BINS `hmonths' `dow' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id)
+		heat_post_bins "`fam'/`o'/months" top
+		heat_fit `y' $HEAT_BINS `dow' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id##c.($HEAT_SEASON))
+		heat_post_bins "`fam'/`o'/runner_season" top
 		heat_fit `y' $HEAT_BINS `n4' if touse, fe(runner_id) cluster(runner_id date_id)
 		heat_post_bins "`fam'/`o'/twoway" top
 		heat_fit `y' $HEAT_BINS `n4' if usual_runner == 1, fe(runner_id)
@@ -62,6 +67,29 @@ foreach o in same_day_run same_day_run_any_recorded `sports' {
 	}
 	heat_fit `y' S1 S2 `n4' if touse, fe(runner_id)
 	heat_post_spline "spline/`fam'/`o'" touse day_max_c ""
+}
+* Runs starting in each local window of the day (runs with heart-rate data at any location on that date), main
+* specification.
+display as text "  runner-days: windows of the day"
+preserve
+use runner_id local_date start_hour using "$HEAT_IN/sessions.dta", clear
+quietly {
+	generate byte window_before_09 = start_hour >= 0 & start_hour < 9
+	generate byte window_09_12 = start_hour >= 9 & start_hour < 12
+	generate byte window_12_17 = start_hour >= 12 & start_hour < 17
+	generate byte window_17_19 = start_hour >= 17 & start_hour < 19
+	generate byte window_after_19 = start_hour >= 19 & start_hour < 24
+	collapse (max) window_*, by(runner_id local_date)
+}
+rename local_date date_key
+tempfile windows
+quietly save `windows'
+restore
+quietly merge 1:1 runner_id date_key using `windows', keep(master match) nogenerate
+foreach w in before_09 09_12 12_17 17_19 after_19 {
+	quietly replace window_`w' = 0 if missing(window_`w')
+	heat_fit window_`w' $HEAT_BINS `n4' if touse, fe(runner_id)
+	heat_post_bins "daily/window_`w'/c4" top
 }
 postclose heat_res
 use "$HEAT_RL_OUT/estimates_daily.dta", clear

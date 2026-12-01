@@ -28,4 +28,4 @@ jobs:
           test -s "$OUT/estimates/contrasts.csv"
           test -s "$OUT/validation/summary.csv"
           test "$(find "$OUT/tables" -name '*.html' | wc -l)" -eq 6
-          test "$(find "$OUT/figures" -name '*.pdf' | wc -l)" -eq 6
+          test "$(find "$OUT/figures" -name '*.pdf' | wc -l)" -eq 5

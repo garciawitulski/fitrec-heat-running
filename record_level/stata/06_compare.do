@@ -28,7 +28,7 @@ generate double diff_estimate_in_se = abs(diff_estimate) / paper_se
 generate double rel_diff_se = se / paper_se - 1
 generate double diff_p = p_value - paper_p
 generate double rel_diff_F = F_statistic / paper_F - 1
-generate byte two_way = strpos(id, "/twoway|") > 0
+generate byte two_way = strpos(id, "twoway|") > 0
 format estimate-rel_diff_F %21.0g
 sort id
 export delimited using "$HEAT_RL_OUT/validation_vs_paper.csv", replace

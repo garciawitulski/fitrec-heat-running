@@ -46,7 +46,6 @@ WeatherAvailSessions,99.8
 WeatherAvailDays,99.9
 ResidSDRunnerMeans,7.3
 ResidSDMain,4.1
-ResidSDRYM,3.1
 ContrastResidSD,3.7
 UnadjRunTempHot,26.7
 UnadjGapHot,6.0
@@ -140,7 +139,6 @@ ActSwim,0.34
 ActSwimCI,−0.03 to 0.72
 ActIndoorCyc,0.63
 ActIndoorCycCI,0.29 to 0.97
-ActIndoorCycYM,−0.18
 ActAnyNoPrecip,2.11
 ActCycNoPrecip,2.51
 ActAnyWthree,−1.07
@@ -151,23 +149,21 @@ StartSun,26.4
 StartSunCI,5.4 to 47.3
 SpeedSun,0.040
 SpeedSunCI,0.002 to 0.079
-DSTForward,19.2
-DSTForwardCI,−1.3 to 39.7
-DSTBack,21.3
-DSTBackCI,1.5 to 41.0
+DSTForward,19.6
+DSTForwardCI,−0.9 to 40.2
+DSTBack,21.0
+DSTBackCI,1.1 to 40.8
 DSTShare,0.34
 DSTShareCI,0.09 to 0.58
-DSTSessions,"23,080"
+DSTSessions,"23,040"
 DSTRunners,660
-DSTZones,76
+DSTZones,60
 WeekendGapDiff,0.37
 WeekendGapDiffCI,0.03 to 0.72
 WeekendEarlyDiff,9.9
 WeekendEarlyDiffCI,5.0 to 14.9
 WeekendEarlyWeekday,8.6
 WeekendEarlyWeekend,18.5
-StartYM,10.7
-StartYMCI,−5.9 to 27.3
 StartCell,26.0
 StartUsual,27.7
 StartDew,27.9
@@ -179,20 +175,15 @@ SpeedDew,0.049
 SpeedDewCI,0.010 to 0.088
 SpeedEqualW,0.116
 SpeedEqualWCI,0.059 to 0.174
-PartYM,1.70
-PartYMCI,0.84 to 2.55
 PartTwoWayCI,0.38 to 3.06
 PartUsual,2.08
 PartUsualCI,−4.77 to 0.61
 PartEqual,2.10
-DLCumYM,−2.46
-DLCumYMCI,−4.09 to −0.83
 DLCumUsual,−2.19
 DLCumUsualCI,−6.10 to 1.71
 DLCumPlags,−1.85
 DLCumPlagsCI,−3.86 to 0.15
 DLLeadsMaxRobust,0.28
-CycYM,2.43
 CycDew,1.65
 CycUsual,1.79
 UsualCellRunners,230
@@ -229,7 +220,7 @@ WeekendStartWeekday,38.6
 WeekendStartWeekdayCI,14.2 to 62.9
 WeekendStartWeekend,12.6
 WeekendStartWeekendCI,−21.2 to 46.4
-EarlyMinRobust,6.9
+EarlyMinRobust,8.3
 EarlyMaxRobust,15.7
 ActCycTransWthree,0.45
 ActCycTransWthreeCI,−0.17 to 1.07
@@ -264,24 +255,57 @@ ShareSessRefBin,21.5
 RefRunRate,18.3
 ActCycNext,1.92
 ActCycNextCI,1.02 to 2.83
+ActIndoorCycSeason,−0.14
+ActAnyNext,1.52
+ActAnyNextCI,0.40 to 2.65
 EarlySun,11.1
 LateSun,8.5
 WeekendGapP,< 0.001
 WeekendEarlyP,< 0.001
+StartMinRobust,23.2
+StartMaxRobust,30.5
+EarlySeason,8.3
+LateSeason,5.3
 LateMinRobust,4.7
 LateMaxRobust,8.7
 GapMinRobust,2.55
 GapMaxRobust,3.76
-SpeedYM,0.042
 PartMinRobust,1.59
 PartMaxRobust,2.10
 DLCumSmallRobust,−1.85
-DLCumLargeRobust,−2.50
+DLCumLargeRobust,−2.75
 DLCumTwoWay,−2.01
 DLCumTwoWayCI,−4.03 to 0.01
 DLLeadsMinRobust,−0.89
-CycMaxRobust,2.43
+CycMaxRobust,2.39
 CycMinRobust,1.27
+WinEarly,1.86
+WinEarlyBase,3.14
+WinMorning,0.98
+WinMorningBase,3.53
+WinMidday,2.50
+WinMiddayBase,4.77
+WinEvening,1.34
+WinEveningBase,3.81
+WinLate,1.12
+WinLateBase,3.17
+WinLostSum,4.8
+WinGainSum,3.0
+WeekendEarlyDiffTwCI,4.9 to 15.0
+WeekendGapDiffTwCI,0.01 to 0.73
+WeekendTwP,< 0.001
+DSTShareSpline,0.34
+TopBinRunners,340
+TopBinRuns,"6,133"
+TopBinRunnersShare,41.5
+TopBinShareTH,27
+TopBinShareUS,17
+TopBinShareES,12
+TopBinRunnersTH,34
+HotDaysYear,24
+AnnualLossMin,51
+AnnualLossMinCI,16 to 85
+AnnualLossShare,1.2
 SplStart,29.5
 SplStartCI,9.7 to 49.3
 SplEarly,11.6

@@ -163,14 +163,14 @@ table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °
 table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,se,(0.058),
 table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,se,(0.024),
 table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,se,(0.024),
-table4,,1,Any sport,1,estimate,0.50,
-table4,,1,Any sport,2,estimate,−0.19,
-table4,,1,Any sport,3,estimate,0.56,
-table4,,1,Any sport,4,estimate,0.39,
-table4,,1,Any sport,1,se,(1.77),
-table4,,1,Any sport,2,se,(1.86),
-table4,,1,Any sport,3,se,(0.78),
-table4,,1,Any sport,4,se,(0.78),
+table4,,1,Any workout,1,estimate,0.50,
+table4,,1,Any workout,2,estimate,−0.19,
+table4,,1,Any workout,3,estimate,0.56,
+table4,,1,Any workout,4,estimate,0.39,
+table4,,1,Any workout,1,se,(1.77),
+table4,,1,Any workout,2,se,(1.86),
+table4,,1,Any workout,3,se,(0.78),
+table4,,1,Any workout,4,se,(0.78),
 table4,,2,"Outdoor run, any record",1,estimate,−2.33,
 table4,,2,"Outdoor run, any record",2,estimate,−2.51,
 table4,,2,"Outdoor run, any record",3,estimate,−1.97,***
@@ -415,14 +415,14 @@ tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 �
 tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,se,(0.023),
 tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,se,(0.026),
 tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,se,(0.024),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,1,estimate,1.52,***
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,2,estimate,2.11,***
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,3,estimate,−1.07,
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,4,estimate,0.39,
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,1,se,(0.57),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,2,se,(0.78),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,3,se,(0.83),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,4,se,(0.78),
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,estimate,1.52,***
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,estimate,2.11,***
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,estimate,−1.07,
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,estimate,0.39,
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,se,(0.57),
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,se,(0.78),
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,se,(0.83),
+tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,se,(0.78),
 tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,estimate,−0.63,
 tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,estimate,−1.14,
 tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,estimate,−2.46,***
@@ -533,115 +533,115 @@ tableA2,A. Runs,3,+ daily maximum dew point,4,estimate,3.76,***
 tableA2,A. Runs,3,+ daily maximum dew point,4,se,(0.15),
 tableA2,A. Runs,3,+ daily maximum dew point,5,estimate,−0.049,**
 tableA2,A. Runs,3,+ daily maximum dew point,5,se,(0.020),
-tableA2,A. Runs,4,Runner-by-year-month effects,1,estimate,−10.7,
-tableA2,A. Runs,4,Runner-by-year-month effects,1,se,(8.5),
-tableA2,A. Runs,4,Runner-by-year-month effects,2,estimate,6.9,***
-tableA2,A. Runs,4,Runner-by-year-month effects,2,se,(1.3),
-tableA2,A. Runs,4,Runner-by-year-month effects,3,estimate,7.0,***
-tableA2,A. Runs,4,Runner-by-year-month effects,3,se,(1.6),
-tableA2,A. Runs,4,Runner-by-year-month effects,4,estimate,3.15,***
-tableA2,A. Runs,4,Runner-by-year-month effects,4,se,(0.12),
-tableA2,A. Runs,4,Runner-by-year-month effects,5,estimate,−0.042,***
-tableA2,A. Runs,4,Runner-by-year-month effects,5,se,(0.016),
-tableA2,A. Runs,5,+ sunrise and sunset,1,estimate,−26.4,**
-tableA2,A. Runs,5,+ sunrise and sunset,1,se,(10.7),
-tableA2,A. Runs,5,+ sunrise and sunset,2,estimate,11.1,***
-tableA2,A. Runs,5,+ sunrise and sunset,2,se,(1.3),
-tableA2,A. Runs,5,+ sunrise and sunset,3,estimate,8.5,***
-tableA2,A. Runs,5,+ sunrise and sunset,3,se,(1.7),
-tableA2,A. Runs,5,+ sunrise and sunset,4,estimate,3.12,***
-tableA2,A. Runs,5,+ sunrise and sunset,4,se,(0.14),
-tableA2,A. Runs,5,+ sunrise and sunset,5,estimate,−0.040,**
-tableA2,A. Runs,5,+ sunrise and sunset,5,se,(0.019),
-tableA2,A. Runs,6,"Two-way clustering, runner and date",1,estimate,−30.5,***
-tableA2,A. Runs,6,"Two-way clustering, runner and date",1,se,(11.2),
-tableA2,A. Runs,6,"Two-way clustering, runner and date",2,estimate,11.6,***
-tableA2,A. Runs,6,"Two-way clustering, runner and date",2,se,(1.4),
-tableA2,A. Runs,6,"Two-way clustering, runner and date",3,estimate,8.2,***
-tableA2,A. Runs,6,"Two-way clustering, runner and date",3,se,(1.8),
-tableA2,A. Runs,6,"Two-way clustering, runner and date",4,estimate,3.06,***
-tableA2,A. Runs,6,"Two-way clustering, runner and date",4,se,(0.14),
-tableA2,A. Runs,6,"Two-way clustering, runner and date",5,estimate,−0.064,***
-tableA2,A. Runs,6,"Two-way clustering, runner and date",5,se,(0.020),
-tableA2,A. Runs,7,Runner-by-grid-cell effects,1,estimate,−26.0,**
-tableA2,A. Runs,7,Runner-by-grid-cell effects,1,se,(10.3),
-tableA2,A. Runs,7,Runner-by-grid-cell effects,2,estimate,9.9,***
-tableA2,A. Runs,7,Runner-by-grid-cell effects,2,se,(1.2),
-tableA2,A. Runs,7,Runner-by-grid-cell effects,3,estimate,8.7,***
-tableA2,A. Runs,7,Runner-by-grid-cell effects,3,se,(1.8),
-tableA2,A. Runs,7,Runner-by-grid-cell effects,4,estimate,3.13,***
-tableA2,A. Runs,7,Runner-by-grid-cell effects,4,se,(0.13),
-tableA2,A. Runs,7,Runner-by-grid-cell effects,5,estimate,−0.071,***
-tableA2,A. Runs,7,Runner-by-grid-cell effects,5,se,(0.015),
-tableA2,A. Runs,8,Usual location only,1,estimate,−27.7,**
-tableA2,A. Runs,8,Usual location only,1,se,(10.9),
-tableA2,A. Runs,8,Usual location only,2,estimate,9.8,***
-tableA2,A. Runs,8,Usual location only,2,se,(1.5),
-tableA2,A. Runs,8,Usual location only,3,estimate,7.3,***
-tableA2,A. Runs,8,Usual location only,3,se,(1.8),
-tableA2,A. Runs,8,Usual location only,4,estimate,3.10,***
-tableA2,A. Runs,8,Usual location only,4,se,(0.15),
-tableA2,A. Runs,8,Usual location only,5,estimate,−0.063,***
-tableA2,A. Runs,8,Usual location only,5,se,(0.017),
-tableA2,A. Runs,9,Equal weight per runner,1,estimate,−72.2,***
-tableA2,A. Runs,9,Equal weight per runner,1,se,(15.5),
-tableA2,A. Runs,9,Equal weight per runner,2,estimate,15.7,***
-tableA2,A. Runs,9,Equal weight per runner,2,se,(2.1),
-tableA2,A. Runs,9,Equal weight per runner,3,estimate,4.7,**
-tableA2,A. Runs,9,Equal weight per runner,3,se,(2.0),
-tableA2,A. Runs,9,Equal weight per runner,4,estimate,3.19,***
-tableA2,A. Runs,9,Equal weight per runner,4,se,(0.15),
-tableA2,A. Runs,9,Equal weight per runner,5,estimate,−0.116,***
-tableA2,A. Runs,9,Equal weight per runner,5,se,(0.029),
-tableA2,A. Runs,10,Restricted cubic spline,1,estimate,−29.5,***
-tableA2,A. Runs,10,Restricted cubic spline,1,se,(10.1),
-tableA2,A. Runs,10,Restricted cubic spline,2,estimate,11.6,***
-tableA2,A. Runs,10,Restricted cubic spline,2,se,(1.2),
-tableA2,A. Runs,10,Restricted cubic spline,3,estimate,7.7,***
-tableA2,A. Runs,10,Restricted cubic spline,3,se,(1.4),
-tableA2,A. Runs,10,Restricted cubic spline,4,estimate,3.14,***
-tableA2,A. Runs,10,Restricted cubic spline,4,se,(0.13),
-tableA2,A. Runs,10,Restricted cubic spline,5,estimate,−0.051,***
-tableA2,A. Runs,10,Restricted cubic spline,5,se,(0.016),
-tableA2,B. Runner-days and runner-weeks,11,Main specification,1,estimate,−1.72,**
-tableA2,B. Runner-days and runner-weeks,11,Main specification,1,se,(0.67),
-tableA2,B. Runner-days and runner-weeks,11,Main specification,2,estimate,−2.01,**
-tableA2,B. Runner-days and runner-weeks,11,Main specification,2,se,(1.00),
-tableA2,B. Runner-days and runner-weeks,11,Main specification,3,estimate,−0.10,
-tableA2,B. Runner-days and runner-weeks,11,Main specification,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,11,Main specification,4,estimate,1.27,**
-tableA2,B. Runner-days and runner-weeks,11,Main specification,4,se,(0.56),
-tableA2,B. Runner-days and runner-weeks,11,Main specification,5,estimate,−2.13,***
-tableA2,B. Runner-days and runner-weeks,11,Main specification,5,se,(0.74),
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,1,estimate,−1.98,***
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,1,se,(0.71),
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,2,estimate,−2.11,**
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,3,estimate,−0.20,
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,4,estimate,−0.38,
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,4,se,(0.61),
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,5,estimate,−2.20,***
-tableA2,B. Runner-days and runner-weeks,12,+ wind and solar radiation,5,se,(0.79),
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,1,estimate,−2.10,***
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,2,estimate,−2.37,**
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,3,estimate,−0.15,
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,4,estimate,1.65,***
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,4,se,(0.56),
-tableA2,B. Runner-days and runner-weeks,13,+ daily maximum dew point,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,1,estimate,−1.70,***
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,1,se,(0.43),
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,2,estimate,−2.46,***
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,2,se,(0.83),
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,3,estimate,0.16,
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,3,se,(0.62),
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,4,estimate,2.43,***
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,4,se,(0.39),
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,5,estimate,−1.92,***
-tableA2,B. Runner-days and runner-weeks,14,Runner-by-year-month effects,5,se,(0.64),
+tableA2,A. Runs,4,+ sunrise and sunset,1,estimate,−26.4,**
+tableA2,A. Runs,4,+ sunrise and sunset,1,se,(10.7),
+tableA2,A. Runs,4,+ sunrise and sunset,2,estimate,11.1,***
+tableA2,A. Runs,4,+ sunrise and sunset,2,se,(1.3),
+tableA2,A. Runs,4,+ sunrise and sunset,3,estimate,8.5,***
+tableA2,A. Runs,4,+ sunrise and sunset,3,se,(1.7),
+tableA2,A. Runs,4,+ sunrise and sunset,4,estimate,3.12,***
+tableA2,A. Runs,4,+ sunrise and sunset,4,se,(0.14),
+tableA2,A. Runs,4,+ sunrise and sunset,5,estimate,−0.040,**
+tableA2,A. Runs,4,+ sunrise and sunset,5,se,(0.019),
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,estimate,−27.1,**
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,se,(11.4),
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,estimate,11.4,***
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,se,(1.4),
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,estimate,8.7,***
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,se,(1.8),
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,estimate,3.02,***
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,se,(0.14),
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,estimate,−0.063,***
+tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,se,(0.020),
+tableA2,A. Runs,6,Runner-specific seasonal cycles,1,estimate,−23.2,***
+tableA2,A. Runs,6,Runner-specific seasonal cycles,1,se,(8.7),
+tableA2,A. Runs,6,Runner-specific seasonal cycles,2,estimate,8.3,***
+tableA2,A. Runs,6,Runner-specific seasonal cycles,2,se,(1.3),
+tableA2,A. Runs,6,Runner-specific seasonal cycles,3,estimate,5.3,***
+tableA2,A. Runs,6,Runner-specific seasonal cycles,3,se,(1.5),
+tableA2,A. Runs,6,Runner-specific seasonal cycles,4,estimate,3.16,***
+tableA2,A. Runs,6,Runner-specific seasonal cycles,4,se,(0.13),
+tableA2,A. Runs,6,Runner-specific seasonal cycles,5,estimate,−0.053,***
+tableA2,A. Runs,6,Runner-specific seasonal cycles,5,se,(0.015),
+tableA2,A. Runs,7,"Two-way clustering, runner and date",1,estimate,−30.5,***
+tableA2,A. Runs,7,"Two-way clustering, runner and date",1,se,(11.2),
+tableA2,A. Runs,7,"Two-way clustering, runner and date",2,estimate,11.6,***
+tableA2,A. Runs,7,"Two-way clustering, runner and date",2,se,(1.4),
+tableA2,A. Runs,7,"Two-way clustering, runner and date",3,estimate,8.2,***
+tableA2,A. Runs,7,"Two-way clustering, runner and date",3,se,(1.8),
+tableA2,A. Runs,7,"Two-way clustering, runner and date",4,estimate,3.06,***
+tableA2,A. Runs,7,"Two-way clustering, runner and date",4,se,(0.14),
+tableA2,A. Runs,7,"Two-way clustering, runner and date",5,estimate,−0.064,***
+tableA2,A. Runs,7,"Two-way clustering, runner and date",5,se,(0.020),
+tableA2,A. Runs,8,Runner-by-grid-cell effects,1,estimate,−26.0,**
+tableA2,A. Runs,8,Runner-by-grid-cell effects,1,se,(10.3),
+tableA2,A. Runs,8,Runner-by-grid-cell effects,2,estimate,9.9,***
+tableA2,A. Runs,8,Runner-by-grid-cell effects,2,se,(1.2),
+tableA2,A. Runs,8,Runner-by-grid-cell effects,3,estimate,8.7,***
+tableA2,A. Runs,8,Runner-by-grid-cell effects,3,se,(1.8),
+tableA2,A. Runs,8,Runner-by-grid-cell effects,4,estimate,3.13,***
+tableA2,A. Runs,8,Runner-by-grid-cell effects,4,se,(0.13),
+tableA2,A. Runs,8,Runner-by-grid-cell effects,5,estimate,−0.071,***
+tableA2,A. Runs,8,Runner-by-grid-cell effects,5,se,(0.015),
+tableA2,A. Runs,9,Usual location only,1,estimate,−27.7,**
+tableA2,A. Runs,9,Usual location only,1,se,(10.9),
+tableA2,A. Runs,9,Usual location only,2,estimate,9.8,***
+tableA2,A. Runs,9,Usual location only,2,se,(1.5),
+tableA2,A. Runs,9,Usual location only,3,estimate,7.3,***
+tableA2,A. Runs,9,Usual location only,3,se,(1.8),
+tableA2,A. Runs,9,Usual location only,4,estimate,3.10,***
+tableA2,A. Runs,9,Usual location only,4,se,(0.15),
+tableA2,A. Runs,9,Usual location only,5,estimate,−0.063,***
+tableA2,A. Runs,9,Usual location only,5,se,(0.017),
+tableA2,A. Runs,10,Equal weight per runner,1,estimate,−72.2,***
+tableA2,A. Runs,10,Equal weight per runner,1,se,(15.5),
+tableA2,A. Runs,10,Equal weight per runner,2,estimate,15.7,***
+tableA2,A. Runs,10,Equal weight per runner,2,se,(2.1),
+tableA2,A. Runs,10,Equal weight per runner,3,estimate,4.7,**
+tableA2,A. Runs,10,Equal weight per runner,3,se,(2.0),
+tableA2,A. Runs,10,Equal weight per runner,4,estimate,3.19,***
+tableA2,A. Runs,10,Equal weight per runner,4,se,(0.15),
+tableA2,A. Runs,10,Equal weight per runner,5,estimate,−0.116,***
+tableA2,A. Runs,10,Equal weight per runner,5,se,(0.029),
+tableA2,A. Runs,11,Restricted cubic spline,1,estimate,−29.5,***
+tableA2,A. Runs,11,Restricted cubic spline,1,se,(10.1),
+tableA2,A. Runs,11,Restricted cubic spline,2,estimate,11.6,***
+tableA2,A. Runs,11,Restricted cubic spline,2,se,(1.2),
+tableA2,A. Runs,11,Restricted cubic spline,3,estimate,7.7,***
+tableA2,A. Runs,11,Restricted cubic spline,3,se,(1.4),
+tableA2,A. Runs,11,Restricted cubic spline,4,estimate,3.14,***
+tableA2,A. Runs,11,Restricted cubic spline,4,se,(0.13),
+tableA2,A. Runs,11,Restricted cubic spline,5,estimate,−0.051,***
+tableA2,A. Runs,11,Restricted cubic spline,5,se,(0.016),
+tableA2,B. Runner-days and runner-weeks,12,Main specification,1,estimate,−1.72,**
+tableA2,B. Runner-days and runner-weeks,12,Main specification,1,se,(0.67),
+tableA2,B. Runner-days and runner-weeks,12,Main specification,2,estimate,−2.01,**
+tableA2,B. Runner-days and runner-weeks,12,Main specification,2,se,(1.00),
+tableA2,B. Runner-days and runner-weeks,12,Main specification,3,estimate,−0.10,
+tableA2,B. Runner-days and runner-weeks,12,Main specification,3,se,(0.64),
+tableA2,B. Runner-days and runner-weeks,12,Main specification,4,estimate,1.27,**
+tableA2,B. Runner-days and runner-weeks,12,Main specification,4,se,(0.56),
+tableA2,B. Runner-days and runner-weeks,12,Main specification,5,estimate,−2.13,***
+tableA2,B. Runner-days and runner-weeks,12,Main specification,5,se,(0.74),
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,estimate,−1.98,***
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,se,(0.71),
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,estimate,−2.11,**
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,se,(1.02),
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,estimate,−0.20,
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,se,(0.64),
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,estimate,−0.38,
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,se,(0.61),
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,estimate,−2.20,***
+tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,se,(0.79),
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,estimate,−2.10,***
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,se,(0.68),
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,estimate,−2.37,**
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,se,(1.02),
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,estimate,−0.15,
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,se,(0.64),
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,estimate,1.65,***
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,se,(0.56),
+tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,5,estimate,,
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,estimate,−1.59,**
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,se,(0.66),
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,2,estimate,,
@@ -649,47 +649,67 @@ tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,3,estimate,,
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,estimate,2.33,***
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,se,(0.51),
 tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",1,estimate,−1.72,**
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",2,estimate,−2.01,*
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",2,se,(1.03),
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",3,estimate,−0.10,
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",3,se,(0.70),
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",4,estimate,1.27,**
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",4,se,(0.58),
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",5,estimate,−2.13,***
-tableA2,B. Runner-days and runner-weeks,16,"Two-way clustering, runner and date",5,se,(0.77),
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,1,estimate,−2.08,
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,1,se,(1.36),
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,2,estimate,−2.19,
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,2,se,(1.98),
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,3,estimate,−0.89,
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,3,se,(1.12),
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,4,estimate,1.79,**
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,4,se,(0.86),
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,5,estimate,−2.55,*
-tableA2,B. Runner-days and runner-weeks,17,Usual location only,5,se,(1.38),
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,1,estimate,−2.10,***
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,2,estimate,−2.50,**
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,2,se,(1.04),
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,3,estimate,0.28,
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,3,se,(0.77),
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,4,estimate,1.90,***
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,4,se,(0.57),
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,5,estimate,−1.68,**
-tableA2,B. Runner-days and runner-weeks,18,Equal weight per runner,5,se,(0.76),
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,1,estimate,,
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,2,estimate,−1.85,*
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,3,estimate,0.16,
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,3,se,(0.65),
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,4,estimate,,
-tableA2,B. Runner-days and runner-weeks,19,Precipitation on days $t-7$ to $t+3$,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,1,estimate,−1.54,**
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,1,se,(0.62),
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,2,estimate,,
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,3,estimate,,
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,4,estimate,2.14,***
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,4,se,(0.62),
-tableA2,B. Runner-days and runner-weeks,20,Restricted cubic spline,5,estimate,,
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,estimate,−1.77,***
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,se,(0.67),
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,estimate,−1.99,**
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,se,(0.99),
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,estimate,−0.05,
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,se,(0.65),
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,estimate,1.36,**
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,se,(0.56),
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,estimate,−2.14,***
+tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,se,(0.73),
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,estimate,−1.86,***
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,se,(0.52),
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,estimate,−2.75,***
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,se,(1.03),
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,estimate,−0.19,
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,se,(0.68),
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,estimate,2.39,***
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,se,(0.40),
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,estimate,−1.87,**
+tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,se,(0.85),
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,estimate,−1.72,**
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,se,(0.68),
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,estimate,−2.01,*
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,se,(1.03),
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,estimate,−0.10,
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,se,(0.70),
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,estimate,1.27,**
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,se,(0.58),
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,estimate,−2.13,***
+tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,se,(0.77),
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,estimate,−2.08,
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,se,(1.36),
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,estimate,−2.19,
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,se,(1.98),
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,estimate,−0.89,
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,se,(1.12),
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,estimate,1.79,**
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,se,(0.86),
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,estimate,−2.55,*
+tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,se,(1.38),
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,estimate,−2.10,***
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,se,(0.68),
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,estimate,−2.50,**
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,se,(1.04),
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,estimate,0.28,
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,se,(0.77),
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,estimate,1.90,***
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,se,(0.57),
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,estimate,−1.68,**
+tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,se,(0.76),
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,1,estimate,,
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,estimate,−1.85,*
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,se,(1.02),
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,estimate,0.16,
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,se,(0.65),
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,4,estimate,,
+tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,5,estimate,,
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,estimate,−1.54,**
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,se,(0.62),
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,2,estimate,,
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,3,estimate,,
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,estimate,2.14,***
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,se,(0.62),
+tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,5,estimate,,

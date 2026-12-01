@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the record-level R estimates (outputs/record_level/estimates_*.csv) with the outputs that produced the paper.
 
-The paper's estimates come from the outputs directory of the registered Python engine (private). For each
+The paper's estimates come from the outputs directory of the paper's estimation code (private). For each
 contrast reported by both, the script writes the estimate and standard error from each source and their differences to
 validation/record_level_vs_paper.csv (without counts, degrees of freedom, p values or intervals) and prints the largest
 differences.
@@ -46,9 +46,13 @@ def paper_rows():
                 model, quantity = f"{fam}/{oid}/{spec}", f"bin_{r.target_label}"
             rows.append({"model_id": model, "quantity": quantity, "paper_estimate": r.estimate, "paper_se": r.se,
                          "paper_p": r.p_value})
-    robust = pd.read_csv(PAPER / "bins_main/robust/robustness_all.csv")
+    # Robustness checks of Table A2: robustness_all.csv without the runner-by-year-month check, which the paper does not
+    # report, and the two seasonal checks (robustness_seasonal_*.csv).
+    robust = pd.concat([pd.read_csv(PAPER / "bins_main/robust/robustness_all.csv")]
+                       + [pd.read_csv(f) for f in sorted((PAPER / "bins_main/robust").glob("robustness_seasonal_*.csv"))],
+                       ignore_index=True)
     for r in robust.itertuples(index=False):
-        if r.check in ("main", "weather3"):
+        if r.check in ("main", "weather3", "ym"):
             continue
         fam = r.family
         oid = r.outcome_id
@@ -65,6 +69,29 @@ def paper_rows():
             "interaction_joint_test": "weekend_interaction_joint_test"}
     for r in weekend.itertuples(index=False):
         rows.append({"model_id": f"session/{r.outcome_id}/weekend", "quantity": qmap[r.quantity], "paper_estimate": r.estimate,
+                     "paper_se": r.se, "paper_p": r.p_value})
+    # Analyses added in the last revision (outputs/new_analyses/, printed on the display scale): the weekend interaction with
+    # two-way clustering, the time windows of the day and the clock changes.
+    na = PAPER / "new_analyses"
+    x100 = {"start_before_09", "w_before_09", "w_09_12", "w_12_17", "w_17_19", "w_19_after"}
+    ses = pd.read_csv(na / "new_analyses_sessions.csv")
+    qmap2 = {"30plus_weekday": "weekday_30plus", "30plus_weekend": "weekend_30plus",
+             "30plus_weekend_minus_weekday": "weekend_minus_weekday_30plus", "interaction_joint_test": "weekend_interaction_joint_test"}
+    for r in ses.loc[ses.analysis.eq("h_weekend_twoway") & ses.outcome.isin(["start_before_09", "gap"])].itertuples(index=False):
+        k = 100 if r.outcome in x100 else 1
+        joint = r.quantity == "interaction_joint_test"
+        rows.append({"model_id": f"session/{r.outcome}/weekend_twoway", "quantity": qmap2[r.quantity],
+                     "paper_estimate": np.nan if joint else r.estimate / k, "paper_se": np.nan if joint else r.se / k,
+                     "paper_p": r.p_value})
+    day = pd.read_csv(na / "new_analyses_daily.csv")
+    wmap = {"w_before_09": "before_09", "w_09_12": "09_12", "w_12_17": "12_17", "w_17_19": "17_19", "w_19_after": "after_19"}
+    for r in day.loc[day.analysis.eq("e_time_windows")].itertuples(index=False):
+        rows.append({"model_id": f"daily/window_{wmap[r.outcome]}/c4", "quantity": "bin_30plus", "paper_estimate": r.estimate / 100,
+                     "paper_se": r.se / 100, "paper_p": r.p_value})
+    dst = pd.read_csv(na / "new_analyses_dst.csv")
+    vmap = {"published: spline, no precipitation": "spline", "bins and precipitation": "bins_precip"}
+    for r in dst.loc[dst.version.isin(list(vmap))].itertuples(index=False):
+        rows.append({"model_id": f"clock/start_minutes/{vmap[r.version]}", "quantity": r.quantity, "paper_estimate": r.estimate,
                      "paper_se": r.se, "paper_p": r.p_value})
     hr = pd.read_csv(PAPER / "bins_main/robust/hr_recording_econ.csv")
     for r in hr.loc[hr.column.eq(4) & hr.target_label.eq("30plus")].itertuples(index=False):

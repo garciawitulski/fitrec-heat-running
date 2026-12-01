@@ -9,8 +9,12 @@ Inputs
 
 Disclosure rule. Counts of observations are released as floors to the nearest ten below. Runner counts are released as an
 interval: the floor to the nearest ten below and the smaller of that floor plus nine and the size of the parent cohort (820
-runners with sessions, 729 runners in the daily panel). The scripts compute t-based p values and confidence limits at both
-ends of the interval. Every temperature term of every model is supported by at least ten runners (checked here).
+runners with sessions, also for the clock-change models, and 729 runners in the daily panel). The scripts compute t-based
+p values and confidence limits at both ends of the interval. Every temperature term of every model is supported by at least
+ten runners (checked here).
+
+Models with runner-by-year-month effects (specification `ym`) are still in the part files of the earlier version but are not
+reported in the paper; they are left out of data/aggregate/.
 
 Usage: python maintainer/assemble_aggregate.py <record_level_output_dir> <paper_dir> <earlier_figures>
 """
@@ -25,7 +29,7 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 AGG = REPO / "data/aggregate"
 PUB = REPO / "data/published"
-PARENT = {"session": 820, "daily": 729, "sports": 729, "lags": 729, "weekly": 729, "selection": 729}
+PARENT = {"session": 820, "clock": 820, "daily": 729, "sports": 729, "lags": 729, "weekly": 729, "selection": 729}
 
 
 def floor10(x):
@@ -42,6 +46,7 @@ def combine(src, prefix):
 def aggregate(src):
     AGG.mkdir(parents=True, exist_ok=True)
     models = combine(src / "aggregate", "models").drop_duplicates("model_id", keep="last")
+    models = models.loc[~models.model_id.str.endswith("/ym")].reset_index(drop=True)   # not reported in the paper
     if models.min_runners_per_term.min() < 10:
         raise SystemExit("a temperature term is supported by fewer than ten runners")
     parent = models.family.map(PARENT)
@@ -68,6 +73,11 @@ def aggregate(src):
     bins["observations_at_least"] = floor10(bins.observations)
     bins.drop(columns=["observations"]).to_csv(AGG / "spline_bins.csv", index=False, float_format="%.17g")
     desc = combine(src / "aggregate", "descriptives")
+    # Released counts of the clock-change models (floors of models.csv), quoted in the text.
+    clock = [{"table": "clock", "bin": r.model_id.split("/")[-1], "quantity": q, "value": getattr(r, f)}
+             for r in models.loc[models.family.eq("clock")].itertuples()
+             for q, f in (("sessions_at_least", "observations_at_least"), ("runners_at_least", "runners_at_least"))]
+    desc = pd.concat([desc, pd.DataFrame(clock)], ignore_index=True)
     desc.to_csv(AGG / "descriptives.csv", index=False, float_format="%.17g")
     lee = pd.read_csv(src / "lee_bounds.csv")
     lee.to_csv(AGG / "lee_bounds.csv", index=False, float_format="%.17g")

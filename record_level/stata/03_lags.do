@@ -1,4 +1,4 @@
-* Distributed lags of the daily maximum, days t-7 to t+3 (Table 3, A1 panel B, A2 panel B, Figures 3a and A3a).
+* Distributed lags of the daily maximum, days t-7 to t+3 (Table 3, A1 panel B, A2 panel B, Figures 3a and A2a).
 * Writes outputs/record_level_stata/estimates_lags.dta and .csv.
 
 local tmax "tmax_lead3 tmax_lead2 tmax_lead1 tmax_lag0 tmax_lag1 tmax_lag2 tmax_lag3 tmax_lag4 tmax_lag5 tmax_lag6 tmax_lag7"
@@ -22,7 +22,9 @@ foreach v of local tmax {
 heat_year_dummies
 heat_dow_dummies
 local dow "`r(names)'"
-quietly egen long runner_ym = group(runner_id year_month)
+heat_runner_south
+heat_hemisphere_months south
+local hmonths "`r(names)'"
 quietly egen long date_id = group(date_key)
 local precip "a3_precip_mm"
 local n2 "$HEAT_SEASON `dow' a3_precip_mm"
@@ -44,7 +46,7 @@ program define heat_lagsum, rclass
 	return local expr "`expr'"
 end
 
-foreach spec in c1 c2 c3 c4 noprecip weather3 dew ym twoway usual equal plags spline {
+foreach spec in c1 c2 c3 c4 noprecip weather3 dew months runner_season twoway usual equal plags spline {
 	display as text "  distributed lags: `spec'"
 	local nuis "`n4'"
 	local fe "runner_id"
@@ -66,9 +68,10 @@ foreach spec in c1 c2 c3 c4 noprecip weather3 dew ym twoway usual equal plags sp
 		local nuis "`n4' day_max_dew_c"
 		local cond "!missing(day_max_dew_c)"
 	}
-	if "`spec'" == "ym" {
-		local nuis "`dow' a3_precip_mm"
-		local fe "runner_ym"
+	if "`spec'" == "months" local nuis "`hmonths' `dow' a3_precip_mm $HEAT_YEARS"
+	if "`spec'" == "runner_season" {
+		local nuis "`dow' a3_precip_mm $HEAT_YEARS"
+		local fe "runner_id##c.($HEAT_SEASON)"
 	}
 	if "`spec'" == "twoway" local cluster "runner_id date_id"
 	if "`spec'" == "usual" local cond "usual_runner == 1"

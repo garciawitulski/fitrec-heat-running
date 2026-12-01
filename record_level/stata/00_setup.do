@@ -102,8 +102,45 @@ program define heat_dow_dummies, rclass
 	return local names "`names'"
 end
 
-* Fit one model: reghdfe with runner fixed effects (fe = variables to absorb, or nothing for the pooled columns). When
-* fe is given and the list holds the calendar-year indicators, the year is absorbed in their place (see the header).
+* Indicators for each calendar month in each hemisphere (`south' is 1 south of the equator), from year_month; the first
+* level is the reference, and the indicators are missing where `south' is. Returns their names in r(names).
+capture program drop heat_hemisphere_months
+program define heat_hemisphere_months, rclass
+	args south
+	tempvar month hm
+	quietly generate byte `month' = real(substr(year_month, 6, 2))
+	quietly egen int `hm' = group(`south' `month')
+	quietly levelsof `hm', local(levels)
+	local first : word 1 of `levels'
+	local names ""
+	foreach l of local levels {
+		if `l' == `first' continue
+		quietly generate byte hm_`l' = `hm' == `l' if !missing(`hm')
+		local names "`names' hm_`l'"
+	}
+	return local names "`names'"
+end
+
+* Hemisphere of each runner's usual location, as in the R scripts: south = 1 if the median latitude of the runner's runs at
+* the usual grid cell lies south of the equator. Adds the variable south to the data in memory (missing for a runner of the
+* panel without runs at the usual cell, who has no runner-day or runner-week in the estimation samples).
+capture program drop heat_runner_south
+program define heat_runner_south
+	preserve
+	use runner_id geo_mean_y at_usual_cell using "$HEAT_IN/sessions.dta", clear
+	quietly keep if at_usual_cell == 1
+	collapse (median) geo_mean_y, by(runner_id)
+	quietly generate byte south = geo_mean_y < 0
+	keep runner_id south
+	tempfile hemisphere
+	quietly save `hemisphere'
+	restore
+	quietly merge m:1 runner_id using `hemisphere', keep(master match) nogenerate
+end
+
+* Fit one model: reghdfe with runner fixed effects (fe = variables to absorb, or nothing for the pooled columns; the
+* runner-specific seasonal cycles are absorbed as runner_id##c.($HEAT_SEASON)). When fe is given and the list holds the
+* calendar-year indicators, the year is absorbed in their place (see the header).
 capture program drop heat_fit
 program define heat_fit
 	syntax varlist(numeric) [if] [aweight], [fe(string) cluster(string)]
