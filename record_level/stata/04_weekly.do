@@ -1,4 +1,4 @@
-* Weekly totals per additional day in each 5 degree C bin (Table 3 panel B, A1 panel C, A2 panel B).
+* Weekly totals per additional day in each 5 degree C bin (Table 2 panel B, S2 panel C, S3 panel B).
 * Writes outputs/record_level_stata/estimates_weekly.dta and .csv.
 
 use "$HEAT_IN/runner_weeks.dta", clear

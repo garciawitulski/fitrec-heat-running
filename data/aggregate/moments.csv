@@ -7,6 +7,14 @@ clock/start_minutes/bins_precip,M,forward_jump,back_jump,-0.010936582364534399
 clock/start_minutes/bins_precip,M,back_jump,back_jump,0.063714172827874505
 clock/start_minutes/bins_precip,b,forward_jump,,0.53295800947065597
 clock/start_minutes/bins_precip,b,back_jump,,-0.54304053077004399
+clock/start_minutes/bins_noprecip,A,forward_jump,forward_jump,0.026009008155821502
+clock/start_minutes/bins_noprecip,A,forward_jump,back_jump,-0.0010756875148087001
+clock/start_minutes/bins_noprecip,A,back_jump,back_jump,0.025046653335114299
+clock/start_minutes/bins_noprecip,M,forward_jump,forward_jump,0.074855423198434301
+clock/start_minutes/bins_noprecip,M,forward_jump,back_jump,-0.0109184093950545
+clock/start_minutes/bins_noprecip,M,back_jump,back_jump,0.063654738203882497
+clock/start_minutes/bins_noprecip,b,forward_jump,,0.53250035018836495
+clock/start_minutes/bins_noprecip,b,back_jump,,-0.55553215832043101
 clock/start_minutes/spline,A,forward_jump,forward_jump,0.0260502316977256
 clock/start_minutes/spline,A,forward_jump,back_jump,-0.0010770653879065
 clock/start_minutes/spline,A,back_jump,back_jump,0.025019296367834499

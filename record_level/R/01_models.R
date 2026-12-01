@@ -1,10 +1,10 @@
 # Record-level models of the paper, one part per call (memory of a laptop is enough for each part).
-#   sessions   Tables 2 and A1 (panel A), Table A2 (panel A), weekend interactions, Figures 2 and A1
-#   daily      Tables 3 and 4 (same-day rows), A1 (panels B and D), A2 (panel B), Figures A1 and A2b
+#   sessions   Tables 1 and S2 (panel A), Table S3 (panel A), weekend interactions, Figures 2 and S2
+#   daily      Tables 2 and 3 (same-day rows), S2 (panels B and D), S3 (panel B), Figures 3b, S2 and S3b
 #   windows    Daily probability of a run starting in each window of the day (Section 4.3)
-#   lags       Distributed lags: Table 3, A1, A2 and Figures 3a and A2a
-#   weekly     Weekly totals: Tables 3, A1 and A2
-#   clock      Switches to and from daylight saving time (Section 4.6 and Appendix B)
+#   lags       Distributed lags: Tables 2, S2 and S3 and Figures 3a and S3a
+#   weekly     Weekly totals: Tables 2, S2 and S3
+#   clock      Switches to and from daylight saving time (Section 4.6, Supplementary Section S3, Table S4 and Figure S4)
 #   selection  Heart-rate recording among recorded runs, and the Lee-type bounds
 # Each part writes the moments of every model to outputs/record_level/aggregate/ and the contrasts reported in the paper
 # to outputs/record_level/estimates_<part>.csv. Usage: Rscript --vanilla record_level/R/01_models.R <part>
@@ -84,7 +84,7 @@ part_sessions <- function() {
         emit(timing_rows(m, fx, sprintf("session/gap_timing/c%d", col), kind))
       }
     }
-    # Weather variants of the main specification (Appendix Table A1).
+    # Weather variants of the main specification (Supplementary Table S2).
     tm <- ladder_terms(s, 4)
     nuis_noprecip <- setdiff(tm$nuisance, "a3_precip_mm")
     if (want("noprecip")) {
@@ -117,7 +117,7 @@ part_sessions <- function() {
         emit(timing_rows(m, fx, "session/gap_timing/weather3", kind))
       }
     }
-    # Robustness checks (Appendix Table A2, panel A) and the weekend interaction. The seasonal checks replace the two
+    # Robustness checks (Supplementary Table S3, panel A) and the weekend interaction. The seasonal checks replace the two
     # pairs of harmonics by calendar-month indicators for each hemisphere (of the run), or give each runner her own
     # annual and semi-annual cycle (runner fixed effects with runner-specific slopes on the four harmonic terms).
     if (oid %in% robust_set) {
@@ -165,7 +165,7 @@ part_sessions <- function() {
         emit(jt[, `:=`(model_id = id, quantity = "weekend_interaction_joint_test")])
       }
     }
-    # Restricted cubic spline in place of the bins (robustness; Figures A1 and A2).
+    # Restricted cubic spline in place of the bins (Table S3 and Figure S2).
     if (oid %in% spline_set && want("spline")) {
       m <- fit_fwl(s, y, c("S1", "S2"), tm$nuisance, "runner_id", keep_scores = (oid == "gap"))
       id <- sprintf("spline/session/%s", oid)
@@ -504,7 +504,8 @@ part_clock <- function() {
   # a run in the windows of two switches goes to the most recent past switch, or to the nearer one if both lie ahead.
   # Jumps after forward and backward switches, separate linear trends before and after each type of switch, fixed effects
   # for each runner, zone and switch, errors clustered by runner. The main version holds the temperature bins, the daily
-  # precipitation and weekday indicators fixed; the earlier version used a restricted cubic spline and no precipitation.
+  # precipitation and weekday indicators fixed; the second drops the precipitation on the same runs; the third uses a
+  # restricted cubic spline and no precipitation (Supplementary Table S4).
   s <- read_input("sessions")
   z <- read_input("clock_zones")
   ch <- read_input("clock_changes")
@@ -527,6 +528,9 @@ part_clock <- function() {
   trends <- c("forward_before", "forward_after", "back_before", "back_after")
   versions <- list(bins_precip = list(rows = is.finite(d$a3_precip_mm), nuis = c(trends, bins, dow, "a3_precip_mm"),
                                       label = "bins of the daily maximum, precipitation and weekday indicators"),
+                   bins_noprecip = list(rows = is.finite(d$a3_precip_mm), nuis = c(trends, bins, dow),
+                                        label = "bins of the daily maximum and weekday indicators, no precipitation",
+                                        note = "the runs of clock/start_minutes/bins_precip"),
                    spline = list(rows = rep(TRUE, nrow(d)), nuis = c(trends, "S1", "S2", dow),
                                  label = "restricted cubic spline and weekday indicators, no precipitation"))
   desc <- list()
@@ -535,7 +539,8 @@ part_clock <- function() {
     dv <- d[versions[[v]]$rows]
     m <- fit_fwl(dv, "start_minutes_local", c("forward_jump", "back_jump"), versions[[v]]$nuis, "fe")
     id <- sprintf("clock/start_minutes/%s", v)
-    store(m, id, "clock", "start_minutes", versions[[v]]$label, "level", mean(dv$start_minutes_local))
+    store(m, id, "clock", "start_minutes", versions[[v]]$label, "level", mean(dv$start_minutes_local),
+          note = if (is.null(versions[[v]]$note)) "" else versions[[v]]$note)
     emit(report(m, c(forward_jump = 1), id, "jump_forward", "level"))
     emit(report(m, c(back_jump = 1), id, "jump_back", "level"))
     emit(report(m, c(forward_jump = 1, back_jump = -1) / 120, id, "share_of_clock_shift_followed", "level"))
@@ -543,7 +548,7 @@ part_clock <- function() {
                             value = c(uniqueN(dv$gps_iana_zone), uniqueN(dv[, paste(gps_iana_zone, change)])))
   }
   save_part(part_tag("clock"))
-  fwrite(rbindlist(desc), file.path(out_dir, "aggregate", "descriptives_clock.csv"))
+  fwrite(rbindlist(desc), file.path(out_dir, "aggregate", paste0("descriptives_", part_tag("clock"), ".csv")))
 }
 
 # ================================================================= selection: heart-rate recording and Lee-type bounds

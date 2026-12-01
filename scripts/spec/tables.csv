@@ -1,352 +1,379 @@
 table,panel,row_order,row,column,contrast_id,digits,kind
-table2,,1,"Start time, minutes",1,session/start_minutes/c1|bin_30plus,1,cell
-table2,,1,"Start time, minutes",2,session/start_minutes/c2|bin_30plus,1,cell
-table2,,1,"Start time, minutes",3,session/start_minutes/c3|bin_30plus,1,cell
-table2,,1,"Start time, minutes",4,session/start_minutes/c4|bin_30plus,1,cell
-table2,,2,"Start before 09:00, pp",1,session/start_before_09/c1|bin_30plus,1,cell
-table2,,2,"Start before 09:00, pp",2,session/start_before_09/c2|bin_30plus,1,cell
-table2,,2,"Start before 09:00, pp",3,session/start_before_09/c3|bin_30plus,1,cell
-table2,,2,"Start before 09:00, pp",4,session/start_before_09/c4|bin_30plus,1,cell
-table2,,3,"Start at or after 19:00, pp",1,session/start_after_19/c1|bin_30plus,1,cell
-table2,,3,"Start at or after 19:00, pp",2,session/start_after_19/c2|bin_30plus,1,cell
-table2,,3,"Start at or after 19:00, pp",3,session/start_after_19/c3|bin_30plus,1,cell
-table2,,3,"Start at or after 19:00, pp",4,session/start_after_19/c4|bin_30plus,1,cell
-table2,,4,"Gap below the maximum, °C",1,session/gap/c1|bin_30plus,2,cell
-table2,,4,"Gap below the maximum, °C",2,session/gap/c2|bin_30plus,2,cell
-table2,,4,"Gap below the maximum, °C",3,session/gap/c3|bin_30plus,2,cell
-table2,,4,"Gap below the maximum, °C",4,session/gap/c4|bin_30plus,2,cell
-table2,,5,  At a fixed start hour,1,session/gap_fixed_hour/c1|bin_30plus,2,cell
-table2,,5,  At a fixed start hour,2,session/gap_fixed_hour/c2|bin_30plus,2,cell
-table2,,5,  At a fixed start hour,3,session/gap_fixed_hour/c3|bin_30plus,2,cell
-table2,,5,  At a fixed start hour,4,session/gap_fixed_hour/c4|bin_30plus,2,cell
-table2,,6,  Due to the start hour,1,session/gap_timing/c1|bin_30plus,2,cell
-table2,,6,  Due to the start hour,2,session/gap_timing/c2|bin_30plus,2,cell
-table2,,6,  Due to the start hour,3,session/gap_timing/c3|bin_30plus,2,cell
-table2,,6,  Due to the start hour,4,session/gap_timing/c4|bin_30plus,2,cell
-table2,,7,"Rank within the day, pctl.",1,session/day_percentile/c1|bin_30plus,1,cell
-table2,,7,"Rank within the day, pctl.",2,session/day_percentile/c2|bin_30plus,1,cell
-table2,,7,"Rank within the day, pctl.",3,session/day_percentile/c3|bin_30plus,1,cell
-table2,,7,"Rank within the day, pctl.",4,session/day_percentile/c4|bin_30plus,1,cell
-table2,,8,"Median speed, m/s",1,session/speed/c1|bin_30plus,3,cell
-table2,,8,"Median speed, m/s",2,session/speed/c2|bin_30plus,3,cell
-table2,,8,"Median speed, m/s",3,session/speed/c3|bin_30plus,3,cell
-table2,,8,"Median speed, m/s",4,session/speed/c4|bin_30plus,3,cell
-table2,,9,"Duration, %",1,session/log_duration/c1|bin_30plus,1,cell
-table2,,9,"Duration, %",2,session/log_duration/c2|bin_30plus,1,cell
-table2,,9,"Duration, %",3,session/log_duration/c3|bin_30plus,1,cell
-table2,,9,"Duration, %",4,session/log_duration/c4|bin_30plus,1,cell
-table2,,10,"Distance, %",1,session/log_distance/c1|bin_30plus,1,cell
-table2,,10,"Distance, %",2,session/log_distance/c2|bin_30plus,1,cell
-table2,,10,"Distance, %",3,session/log_distance/c3|bin_30plus,1,cell
-table2,,10,"Distance, %",4,session/log_distance/c4|bin_30plus,1,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,daily/same_day_run/c1|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,daily/same_day_run/c2|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,daily/same_day_run/c3|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,daily/same_day_run/c4|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,daily/same_day_run_any_recorded/c1|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,daily/same_day_run_any_recorded/c2|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,daily/same_day_run_any_recorded/c3|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,daily/same_day_run_any_recorded/c4|bin_30plus,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,lags/run/c1|day_0,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,lags/run/c2|day_0,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,lags/run/c3|day_0,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,lags/run/c4|day_0,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,1,lags/run/c1|days_1_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,2,lags/run/c2|days_1_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,3,lags/run/c3|days_1_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,4,lags/run/c4|days_1_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",1,lags/run/c1|cumulative_days_0_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",2,lags/run/c2|cumulative_days_0_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",3,lags/run/c3|cumulative_days_0_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",4,lags/run/c4|cumulative_days_0_to_7,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,1,lags/run/c1|leads_1_to_3_sum,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,2,lags/run/c2|leads_1_to_3_sum,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,3,lags/run/c3|leads_1_to_3_sum,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,4,lags/run/c4|leads_1_to_3_sum,2,cell
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",1,lags/run/c1|leads_joint_test,3,p
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",2,lags/run/c2|leads_joint_test,3,p
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",3,lags/run/c3|leads_joint_test,3,p
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",4,lags/run/c4|leads_joint_test,3,p
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,weekly/minutes/c1|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,weekly/minutes/c2|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,weekly/minutes/c3|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,weekly/minutes/c4|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,weekly/km/c1|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,weekly/km/c2|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,weekly/km/c3|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,weekly/runs/c1|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,weekly/runs/c2|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,weekly/runs/c3|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,weekly/any_workouts/c1|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,weekly/any_workouts/c2|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,weekly/any_workouts/c3|one_more_day_30plus,3,cell
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,weekly/any_workouts/c4|one_more_day_30plus,3,cell
-table4,,1,Any sport,1,sports/any_sport/c1|bin_30plus,2,cell
-table4,,1,Any sport,2,sports/any_sport/c2|bin_30plus,2,cell
-table4,,1,Any sport,3,sports/any_sport/c3|bin_30plus,2,cell
-table4,,1,Any sport,4,sports/any_sport/c4|bin_30plus,2,cell
-table4,,2,"Outdoor run, any record",1,sports/outdoor_running/c1|bin_30plus,2,cell
-table4,,2,"Outdoor run, any record",2,sports/outdoor_running/c2|bin_30plus,2,cell
-table4,,2,"Outdoor run, any record",3,sports/outdoor_running/c3|bin_30plus,2,cell
-table4,,2,"Outdoor run, any record",4,sports/outdoor_running/c4|bin_30plus,2,cell
-table4,,3,Treadmill run,1,sports/treadmill_running/c1|bin_30plus,2,cell
-table4,,3,Treadmill run,2,sports/treadmill_running/c2|bin_30plus,2,cell
-table4,,3,Treadmill run,3,sports/treadmill_running/c3|bin_30plus,2,cell
-table4,,3,Treadmill run,4,sports/treadmill_running/c4|bin_30plus,2,cell
-table4,,4,Outdoor ride,1,sports/outdoor_cycling/c1|bin_30plus,2,cell
-table4,,4,Outdoor ride,2,sports/outdoor_cycling/c2|bin_30plus,2,cell
-table4,,4,Outdoor ride,3,sports/outdoor_cycling/c3|bin_30plus,2,cell
-table4,,4,Outdoor ride,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
-table4,,5,  Logged as recreation,1,sports/cycling_recreation/c1|bin_30plus,2,cell
-table4,,5,  Logged as recreation,2,sports/cycling_recreation/c2|bin_30plus,2,cell
-table4,,5,  Logged as recreation,3,sports/cycling_recreation/c3|bin_30plus,2,cell
-table4,,5,  Logged as recreation,4,sports/cycling_recreation/c4|bin_30plus,2,cell
-table4,,6,  Logged as transport,1,sports/cycling_transport/c1|bin_30plus,2,cell
-table4,,6,  Logged as transport,2,sports/cycling_transport/c2|bin_30plus,2,cell
-table4,,6,  Logged as transport,3,sports/cycling_transport/c3|bin_30plus,2,cell
-table4,,6,  Logged as transport,4,sports/cycling_transport/c4|bin_30plus,2,cell
-table4,,7,Indoor cycling,1,sports/indoor_cycling/c1|bin_30plus,2,cell
-table4,,7,Indoor cycling,2,sports/indoor_cycling/c2|bin_30plus,2,cell
-table4,,7,Indoor cycling,3,sports/indoor_cycling/c3|bin_30plus,2,cell
-table4,,7,Indoor cycling,4,sports/indoor_cycling/c4|bin_30plus,2,cell
-table4,,8,Walking or hiking,1,sports/walking_hiking/c1|bin_30plus,2,cell
-table4,,8,Walking or hiking,2,sports/walking_hiking/c2|bin_30plus,2,cell
-table4,,8,Walking or hiking,3,sports/walking_hiking/c3|bin_30plus,2,cell
-table4,,8,Walking or hiking,4,sports/walking_hiking/c4|bin_30plus,2,cell
-table4,,9,Swimming,1,sports/swimming/c1|bin_30plus,2,cell
-table4,,9,Swimming,2,sports/swimming/c2|bin_30plus,2,cell
-table4,,9,Swimming,3,sports/swimming/c3|bin_30plus,2,cell
-table4,,9,Swimming,4,sports/swimming/c4|bin_30plus,2,cell
-table4,,10,Indoor training,1,sports/indoor_training/c1|bin_30plus,2,cell
-table4,,10,Indoor training,2,sports/indoor_training/c2|bin_30plus,2,cell
-table4,,10,Indoor training,3,sports/indoor_training/c3|bin_30plus,2,cell
-table4,,10,Indoor training,4,sports/indoor_training/c4|bin_30plus,2,cell
-table4,,11,Any indoor session,1,sports/indoor_all/c1|bin_30plus,2,cell
-table4,,11,Any indoor session,2,sports/indoor_all/c2|bin_30plus,2,cell
-table4,,11,Any indoor session,3,sports/indoor_all/c3|bin_30plus,2,cell
-table4,,11,Any indoor session,4,sports/indoor_all/c4|bin_30plus,2,cell
-tableA1,A. Runs,1,"Start time, minutes",1,session/start_minutes/c4|bin_25_30,1,cell
-tableA1,A. Runs,1,"Start time, minutes",2,session/start_minutes/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,1,"Start time, minutes",3,session/start_minutes/weather3|bin_30plus,1,cell
-tableA1,A. Runs,1,"Start time, minutes",4,session/start_minutes/c4|bin_30plus,1,cell
-tableA1,A. Runs,2,"Start before 09:00, pp",1,session/start_before_09/c4|bin_25_30,1,cell
-tableA1,A. Runs,2,"Start before 09:00, pp",2,session/start_before_09/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,2,"Start before 09:00, pp",3,session/start_before_09/weather3|bin_30plus,1,cell
-tableA1,A. Runs,2,"Start before 09:00, pp",4,session/start_before_09/c4|bin_30plus,1,cell
-tableA1,A. Runs,3,"Start at or after 19:00, pp",1,session/start_after_19/c4|bin_25_30,1,cell
-tableA1,A. Runs,3,"Start at or after 19:00, pp",2,session/start_after_19/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,3,"Start at or after 19:00, pp",3,session/start_after_19/weather3|bin_30plus,1,cell
-tableA1,A. Runs,3,"Start at or after 19:00, pp",4,session/start_after_19/c4|bin_30plus,1,cell
-tableA1,A. Runs,4,"Gap below the maximum, °C",1,session/gap/c4|bin_25_30,2,cell
-tableA1,A. Runs,4,"Gap below the maximum, °C",2,session/gap/noprecip|bin_30plus,2,cell
-tableA1,A. Runs,4,"Gap below the maximum, °C",3,session/gap/weather3|bin_30plus,2,cell
-tableA1,A. Runs,4,"Gap below the maximum, °C",4,session/gap/c4|bin_30plus,2,cell
-tableA1,A. Runs,5,  At a fixed start hour,1,session/gap_fixed_hour/c4|bin_25_30,2,cell
-tableA1,A. Runs,5,  At a fixed start hour,2,session/gap_fixed_hour/noprecip|bin_30plus,2,cell
-tableA1,A. Runs,5,  At a fixed start hour,3,session/gap_fixed_hour/weather3|bin_30plus,2,cell
-tableA1,A. Runs,5,  At a fixed start hour,4,session/gap_fixed_hour/c4|bin_30plus,2,cell
-tableA1,A. Runs,6,  Due to the start hour,1,session/gap_timing/c4|bin_25_30,2,cell
-tableA1,A. Runs,6,  Due to the start hour,2,session/gap_timing/noprecip|bin_30plus,2,cell
-tableA1,A. Runs,6,  Due to the start hour,3,session/gap_timing/weather3|bin_30plus,2,cell
-tableA1,A. Runs,6,  Due to the start hour,4,session/gap_timing/c4|bin_30plus,2,cell
-tableA1,A. Runs,7,"Rank within the day, pctl.",1,session/day_percentile/c4|bin_25_30,1,cell
-tableA1,A. Runs,7,"Rank within the day, pctl.",2,session/day_percentile/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,7,"Rank within the day, pctl.",3,session/day_percentile/weather3|bin_30plus,1,cell
-tableA1,A. Runs,7,"Rank within the day, pctl.",4,session/day_percentile/c4|bin_30plus,1,cell
-tableA1,A. Runs,8,"Median speed, m/s",1,session/speed/c4|bin_25_30,3,cell
-tableA1,A. Runs,8,"Median speed, m/s",2,session/speed/noprecip|bin_30plus,3,cell
-tableA1,A. Runs,8,"Median speed, m/s",3,session/speed/weather3|bin_30plus,3,cell
-tableA1,A. Runs,8,"Median speed, m/s",4,session/speed/c4|bin_30plus,3,cell
-tableA1,A. Runs,9,"Duration, %",1,session/log_duration/c4|bin_25_30,1,cell
-tableA1,A. Runs,9,"Duration, %",2,session/log_duration/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,9,"Duration, %",3,session/log_duration/weather3|bin_30plus,1,cell
-tableA1,A. Runs,9,"Duration, %",4,session/log_duration/c4|bin_30plus,1,cell
-tableA1,A. Runs,10,"Distance, %",1,session/log_distance/c4|bin_25_30,1,cell
-tableA1,A. Runs,10,"Distance, %",2,session/log_distance/noprecip|bin_30plus,1,cell
-tableA1,A. Runs,10,"Distance, %",3,session/log_distance/weather3|bin_30plus,1,cell
-tableA1,A. Runs,10,"Distance, %",4,session/log_distance/c4|bin_30plus,1,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",11,Same day,1,daily/same_day_run/c4|bin_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",11,Same day,2,daily/same_day_run/noprecip|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",11,Same day,3,daily/same_day_run/weather3|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",11,Same day,4,daily/same_day_run/c4|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,daily/same_day_run_any_recorded/c4|bin_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,daily/same_day_run_any_recorded/noprecip|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,daily/same_day_run_any_recorded/weather3|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,daily/same_day_run_any_recorded/c4|bin_30plus,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,lags/run/c4|day_0_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,lags/run/noprecip|day_0,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,lags/run/weather3|day_0,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,lags/run/c4|day_0,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",14,  following seven days,1,lags/run/c4|days_1_to_7_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",14,  following seven days,2,lags/run/noprecip|days_1_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",14,  following seven days,3,lags/run/weather3|days_1_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",14,  following seven days,4,lags/run/c4|days_1_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",1,lags/run/c4|cumulative_days_0_to_7_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",2,lags/run/noprecip|cumulative_days_0_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",3,lags/run/weather3|cumulative_days_0_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",4,lags/run/c4|cumulative_days_0_to_7,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",16,  three days before,1,lags/run/c4|leads_1_to_3_sum_25_30,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",16,  three days before,2,lags/run/noprecip|leads_1_to_3_sum,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",16,  three days before,3,lags/run/weather3|leads_1_to_3_sum,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",16,  three days before,4,lags/run/c4|leads_1_to_3_sum,2,cell
-tableA1,"A. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",2,lags/run/noprecip|leads_joint_test,3,p
-tableA1,"A. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",3,lags/run/weather3|leads_joint_test,3,p
-tableA1,"A. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",4,lags/run/c4|leads_joint_test,3,p
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,weekly/minutes/noprecip|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,weekly/minutes/weather3|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,weekly/minutes/c4|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,weekly/km/noprecip|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,weekly/km/weather3|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,weekly/runs/noprecip|one_more_day_30plus,3,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,weekly/runs/weather3|one_more_day_30plus,3,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,weekly/any_workouts/noprecip|one_more_day_30plus,3,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,weekly/any_workouts/weather3|one_more_day_30plus,3,cell
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,weekly/any_workouts/c4|one_more_day_30plus,3,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,1,sports/any_sport/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,2,sports/any_sport/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,3,sports/any_sport/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any sport,4,sports/any_sport/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,sports/outdoor_running/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,sports/outdoor_running/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,sports/outdoor_running/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,sports/outdoor_running/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,sports/treadmill_running/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,sports/treadmill_running/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,sports/treadmill_running/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,sports/treadmill_running/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,sports/outdoor_cycling/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,sports/outdoor_cycling/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,sports/outdoor_cycling/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,1,sports/cycling_recreation/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,2,sports/cycling_recreation/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,3,sports/cycling_recreation/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,4,sports/cycling_recreation/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,1,sports/cycling_transport/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,2,sports/cycling_transport/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,3,sports/cycling_transport/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,4,sports/cycling_transport/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,sports/indoor_cycling/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,sports/indoor_cycling/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,sports/indoor_cycling/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,sports/indoor_cycling/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,sports/walking_hiking/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,sports/walking_hiking/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,sports/walking_hiking/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,sports/walking_hiking/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,sports/swimming/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,sports/swimming/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,sports/swimming/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,sports/swimming/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,sports/indoor_training/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,sports/indoor_training/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,sports/indoor_training/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,sports/indoor_training/c4|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,sports/indoor_all/c4|bin_25_30,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,sports/indoor_all/noprecip|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,sports/indoor_all/weather3|bin_30plus,2,cell
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,sports/indoor_all/c4|bin_30plus,2,cell
-tableA2,A. Runs,1,Main specification,1,session/start_minutes/c4|bin_30plus,1,cell
-tableA2,A. Runs,1,Main specification,2,session/start_before_09/c4|bin_30plus,1,cell
-tableA2,A. Runs,1,Main specification,3,session/start_after_19/c4|bin_30plus,1,cell
-tableA2,A. Runs,1,Main specification,4,session/gap/c4|bin_30plus,2,cell
-tableA2,A. Runs,1,Main specification,5,session/speed/c4|bin_30plus,3,cell
-tableA2,A. Runs,2,+ wind and solar radiation,1,session/start_minutes/weather3|bin_30plus,1,cell
-tableA2,A. Runs,2,+ wind and solar radiation,2,session/start_before_09/weather3|bin_30plus,1,cell
-tableA2,A. Runs,2,+ wind and solar radiation,3,session/start_after_19/weather3|bin_30plus,1,cell
-tableA2,A. Runs,2,+ wind and solar radiation,4,session/gap/weather3|bin_30plus,2,cell
-tableA2,A. Runs,2,+ wind and solar radiation,5,session/speed/weather3|bin_30plus,3,cell
-tableA2,A. Runs,3,+ daily maximum dew point,1,session/start_minutes/dew|bin_30plus,1,cell
-tableA2,A. Runs,3,+ daily maximum dew point,2,session/start_before_09/dew|bin_30plus,1,cell
-tableA2,A. Runs,3,+ daily maximum dew point,3,session/start_after_19/dew|bin_30plus,1,cell
-tableA2,A. Runs,3,+ daily maximum dew point,4,session/gap/dew|bin_30plus,2,cell
-tableA2,A. Runs,3,+ daily maximum dew point,5,session/speed/dew|bin_30plus,3,cell
-tableA2,A. Runs,4,+ sunrise and sunset,1,session/start_minutes/sun|bin_30plus,1,cell
-tableA2,A. Runs,4,+ sunrise and sunset,2,session/start_before_09/sun|bin_30plus,1,cell
-tableA2,A. Runs,4,+ sunrise and sunset,3,session/start_after_19/sun|bin_30plus,1,cell
-tableA2,A. Runs,4,+ sunrise and sunset,4,session/gap/sun|bin_30plus,2,cell
-tableA2,A. Runs,4,+ sunrise and sunset,5,session/speed/sun|bin_30plus,3,cell
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,session/start_minutes/months|bin_30plus,1,cell
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,session/start_before_09/months|bin_30plus,1,cell
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,session/start_after_19/months|bin_30plus,1,cell
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,session/gap/months|bin_30plus,2,cell
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,session/speed/months|bin_30plus,3,cell
-tableA2,A. Runs,6,Runner-specific seasonal cycles,1,session/start_minutes/runner_season|bin_30plus,1,cell
-tableA2,A. Runs,6,Runner-specific seasonal cycles,2,session/start_before_09/runner_season|bin_30plus,1,cell
-tableA2,A. Runs,6,Runner-specific seasonal cycles,3,session/start_after_19/runner_season|bin_30plus,1,cell
-tableA2,A. Runs,6,Runner-specific seasonal cycles,4,session/gap/runner_season|bin_30plus,2,cell
-tableA2,A. Runs,6,Runner-specific seasonal cycles,5,session/speed/runner_season|bin_30plus,3,cell
-tableA2,A. Runs,7,"Two-way clustering, runner and date",1,session/start_minutes/twoway|bin_30plus,1,cell
-tableA2,A. Runs,7,"Two-way clustering, runner and date",2,session/start_before_09/twoway|bin_30plus,1,cell
-tableA2,A. Runs,7,"Two-way clustering, runner and date",3,session/start_after_19/twoway|bin_30plus,1,cell
-tableA2,A. Runs,7,"Two-way clustering, runner and date",4,session/gap/twoway|bin_30plus,2,cell
-tableA2,A. Runs,7,"Two-way clustering, runner and date",5,session/speed/twoway|bin_30plus,3,cell
-tableA2,A. Runs,8,Runner-by-grid-cell effects,1,session/start_minutes/cell|bin_30plus,1,cell
-tableA2,A. Runs,8,Runner-by-grid-cell effects,2,session/start_before_09/cell|bin_30plus,1,cell
-tableA2,A. Runs,8,Runner-by-grid-cell effects,3,session/start_after_19/cell|bin_30plus,1,cell
-tableA2,A. Runs,8,Runner-by-grid-cell effects,4,session/gap/cell|bin_30plus,2,cell
-tableA2,A. Runs,8,Runner-by-grid-cell effects,5,session/speed/cell|bin_30plus,3,cell
-tableA2,A. Runs,9,Usual location only,1,session/start_minutes/usual|bin_30plus,1,cell
-tableA2,A. Runs,9,Usual location only,2,session/start_before_09/usual|bin_30plus,1,cell
-tableA2,A. Runs,9,Usual location only,3,session/start_after_19/usual|bin_30plus,1,cell
-tableA2,A. Runs,9,Usual location only,4,session/gap/usual|bin_30plus,2,cell
-tableA2,A. Runs,9,Usual location only,5,session/speed/usual|bin_30plus,3,cell
-tableA2,A. Runs,10,Equal weight per runner,1,session/start_minutes/equal|bin_30plus,1,cell
-tableA2,A. Runs,10,Equal weight per runner,2,session/start_before_09/equal|bin_30plus,1,cell
-tableA2,A. Runs,10,Equal weight per runner,3,session/start_after_19/equal|bin_30plus,1,cell
-tableA2,A. Runs,10,Equal weight per runner,4,session/gap/equal|bin_30plus,2,cell
-tableA2,A. Runs,10,Equal weight per runner,5,session/speed/equal|bin_30plus,3,cell
-tableA2,A. Runs,11,Restricted cubic spline,1,spline/session/start_minutes|spline_bin_30plus,1,cell
-tableA2,A. Runs,11,Restricted cubic spline,2,spline/session/start_before_09|spline_bin_30plus,1,cell
-tableA2,A. Runs,11,Restricted cubic spline,3,spline/session/start_after_19|spline_bin_30plus,1,cell
-tableA2,A. Runs,11,Restricted cubic spline,4,spline/session/gap|spline_bin_30plus,2,cell
-tableA2,A. Runs,11,Restricted cubic spline,5,spline/session/speed|spline_bin_30plus,3,cell
-tableA2,B. Runner-days and runner-weeks,12,Main specification,1,daily/same_day_run/c4|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,12,Main specification,2,lags/run/c4|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,12,Main specification,3,lags/run/c4|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,12,Main specification,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,12,Main specification,5,weekly/minutes/c4|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,daily/same_day_run/weather3|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,lags/run/weather3|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,lags/run/weather3|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,sports/outdoor_cycling/weather3|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,weekly/minutes/weather3|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,daily/same_day_run/dew|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,lags/run/dew|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,lags/run/dew|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,sports/outdoor_cycling/dew|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,daily/same_day_run/sun|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,sports/outdoor_cycling/sun|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,daily/same_day_run/months|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,lags/run/months|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,lags/run/months|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,sports/outdoor_cycling/months|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,weekly/minutes/months|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,daily/same_day_run/runner_season|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,lags/run/runner_season|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,lags/run/runner_season|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,sports/outdoor_cycling/runner_season|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,weekly/minutes/runner_season|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,daily/same_day_run/twoway|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,lags/run/twoway|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,lags/run/twoway|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,sports/outdoor_cycling/twoway|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,weekly/minutes/twoway|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,daily/same_day_run/usual|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,lags/run/usual|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,lags/run/usual|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,sports/outdoor_cycling/usual|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,weekly/minutes/usual|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,daily/same_day_run/equal|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,lags/run/equal|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,lags/run/equal|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,sports/outdoor_cycling/equal|bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,weekly/minutes/equal|one_more_day_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,2,lags/run/plags|cumulative_days_0_to_7,2,cell
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,3,lags/run/plags|leads_1_to_3_sum,2,cell
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,spline/daily/same_day_run|spline_bin_30plus,2,cell
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,spline/sports/outdoor_cycling|spline_bin_30plus,2,cell
+table1,,1,"Start time, minutes",1,session/start_minutes/c1|bin_30plus,1,cell
+table1,,1,"Start time, minutes",2,session/start_minutes/c2|bin_30plus,1,cell
+table1,,1,"Start time, minutes",3,session/start_minutes/c3|bin_30plus,1,cell
+table1,,1,"Start time, minutes",4,session/start_minutes/c4|bin_30plus,1,cell
+table1,,2,"Start before 09:00, pp",1,session/start_before_09/c1|bin_30plus,1,cell
+table1,,2,"Start before 09:00, pp",2,session/start_before_09/c2|bin_30plus,1,cell
+table1,,2,"Start before 09:00, pp",3,session/start_before_09/c3|bin_30plus,1,cell
+table1,,2,"Start before 09:00, pp",4,session/start_before_09/c4|bin_30plus,1,cell
+table1,,3,"Start at or after 19:00, pp",1,session/start_after_19/c1|bin_30plus,1,cell
+table1,,3,"Start at or after 19:00, pp",2,session/start_after_19/c2|bin_30plus,1,cell
+table1,,3,"Start at or after 19:00, pp",3,session/start_after_19/c3|bin_30plus,1,cell
+table1,,3,"Start at or after 19:00, pp",4,session/start_after_19/c4|bin_30plus,1,cell
+table1,,4,"Gap below the maximum, °C",1,session/gap/c1|bin_30plus,2,cell
+table1,,4,"Gap below the maximum, °C",2,session/gap/c2|bin_30plus,2,cell
+table1,,4,"Gap below the maximum, °C",3,session/gap/c3|bin_30plus,2,cell
+table1,,4,"Gap below the maximum, °C",4,session/gap/c4|bin_30plus,2,cell
+table1,,5,  At a fixed start hour,1,session/gap_fixed_hour/c1|bin_30plus,2,cell
+table1,,5,  At a fixed start hour,2,session/gap_fixed_hour/c2|bin_30plus,2,cell
+table1,,5,  At a fixed start hour,3,session/gap_fixed_hour/c3|bin_30plus,2,cell
+table1,,5,  At a fixed start hour,4,session/gap_fixed_hour/c4|bin_30plus,2,cell
+table1,,6,  Due to the start hour,1,session/gap_timing/c1|bin_30plus,2,cell
+table1,,6,  Due to the start hour,2,session/gap_timing/c2|bin_30plus,2,cell
+table1,,6,  Due to the start hour,3,session/gap_timing/c3|bin_30plus,2,cell
+table1,,6,  Due to the start hour,4,session/gap_timing/c4|bin_30plus,2,cell
+table1,,7,"Rank within the day, pctl.",1,session/day_percentile/c1|bin_30plus,1,cell
+table1,,7,"Rank within the day, pctl.",2,session/day_percentile/c2|bin_30plus,1,cell
+table1,,7,"Rank within the day, pctl.",3,session/day_percentile/c3|bin_30plus,1,cell
+table1,,7,"Rank within the day, pctl.",4,session/day_percentile/c4|bin_30plus,1,cell
+table1,,8,"Median speed, m/s",1,session/speed/c1|bin_30plus,3,cell
+table1,,8,"Median speed, m/s",2,session/speed/c2|bin_30plus,3,cell
+table1,,8,"Median speed, m/s",3,session/speed/c3|bin_30plus,3,cell
+table1,,8,"Median speed, m/s",4,session/speed/c4|bin_30plus,3,cell
+table1,,9,"Duration, %",1,session/log_duration/c1|bin_30plus,1,cell
+table1,,9,"Duration, %",2,session/log_duration/c2|bin_30plus,1,cell
+table1,,9,"Duration, %",3,session/log_duration/c3|bin_30plus,1,cell
+table1,,9,"Duration, %",4,session/log_duration/c4|bin_30plus,1,cell
+table1,,10,"Distance, %",1,session/log_distance/c1|bin_30plus,1,cell
+table1,,10,"Distance, %",2,session/log_distance/c2|bin_30plus,1,cell
+table1,,10,"Distance, %",3,session/log_distance/c3|bin_30plus,1,cell
+table1,,10,"Distance, %",4,session/log_distance/c4|bin_30plus,1,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,daily/same_day_run/c1|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,daily/same_day_run/c2|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,daily/same_day_run/c3|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,daily/same_day_run/c4|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,daily/same_day_run_any_recorded/c1|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,daily/same_day_run_any_recorded/c2|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,daily/same_day_run_any_recorded/c3|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,daily/same_day_run_any_recorded/c4|bin_30plus,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,lags/run/c1|day_0,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,lags/run/c2|day_0,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,lags/run/c3|day_0,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,lags/run/c4|day_0,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,1,lags/run/c1|days_1_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,2,lags/run/c2|days_1_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,3,lags/run/c3|days_1_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",4,  following seven days,4,lags/run/c4|days_1_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",1,lags/run/c1|cumulative_days_0_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",2,lags/run/c2|cumulative_days_0_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",3,lags/run/c3|cumulative_days_0_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"  cumulative, days 0 to 7",4,lags/run/c4|cumulative_days_0_to_7,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,1,lags/run/c1|leads_1_to_3_sum,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,2,lags/run/c2|leads_1_to_3_sum,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,3,lags/run/c3|leads_1_to_3_sum,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",6,  three days before,4,lags/run/c4|leads_1_to_3_sum,2,cell
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",1,lags/run/c1|leads_joint_test,3,p
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",2,lags/run/c2|leads_joint_test,3,p
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",3,lags/run/c3|leads_joint_test,3,p
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"  joint test of the leads, p",4,lags/run/c4|leads_joint_test,3,p
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,weekly/minutes/c1|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,weekly/minutes/c2|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,weekly/minutes/c3|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,weekly/minutes/c4|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,weekly/km/c1|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,weekly/km/c2|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,weekly/km/c3|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,weekly/runs/c1|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,weekly/runs/c2|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,weekly/runs/c3|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,weekly/any_workouts/c1|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,weekly/any_workouts/c2|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,weekly/any_workouts/c3|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,weekly/any_workouts/c4|one_more_day_30plus,3,cell
+table3,,1,Any workout,1,sports/any_sport/c1|bin_30plus,2,cell
+table3,,1,Any workout,2,sports/any_sport/c2|bin_30plus,2,cell
+table3,,1,Any workout,3,sports/any_sport/c3|bin_30plus,2,cell
+table3,,1,Any workout,4,sports/any_sport/c4|bin_30plus,2,cell
+table3,,2,"Outdoor run, any record",1,sports/outdoor_running/c1|bin_30plus,2,cell
+table3,,2,"Outdoor run, any record",2,sports/outdoor_running/c2|bin_30plus,2,cell
+table3,,2,"Outdoor run, any record",3,sports/outdoor_running/c3|bin_30plus,2,cell
+table3,,2,"Outdoor run, any record",4,sports/outdoor_running/c4|bin_30plus,2,cell
+table3,,3,Treadmill run,1,sports/treadmill_running/c1|bin_30plus,2,cell
+table3,,3,Treadmill run,2,sports/treadmill_running/c2|bin_30plus,2,cell
+table3,,3,Treadmill run,3,sports/treadmill_running/c3|bin_30plus,2,cell
+table3,,3,Treadmill run,4,sports/treadmill_running/c4|bin_30plus,2,cell
+table3,,4,Outdoor ride,1,sports/outdoor_cycling/c1|bin_30plus,2,cell
+table3,,4,Outdoor ride,2,sports/outdoor_cycling/c2|bin_30plus,2,cell
+table3,,4,Outdoor ride,3,sports/outdoor_cycling/c3|bin_30plus,2,cell
+table3,,4,Outdoor ride,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
+table3,,5,  Logged as recreation,1,sports/cycling_recreation/c1|bin_30plus,2,cell
+table3,,5,  Logged as recreation,2,sports/cycling_recreation/c2|bin_30plus,2,cell
+table3,,5,  Logged as recreation,3,sports/cycling_recreation/c3|bin_30plus,2,cell
+table3,,5,  Logged as recreation,4,sports/cycling_recreation/c4|bin_30plus,2,cell
+table3,,6,  Logged as transport,1,sports/cycling_transport/c1|bin_30plus,2,cell
+table3,,6,  Logged as transport,2,sports/cycling_transport/c2|bin_30plus,2,cell
+table3,,6,  Logged as transport,3,sports/cycling_transport/c3|bin_30plus,2,cell
+table3,,6,  Logged as transport,4,sports/cycling_transport/c4|bin_30plus,2,cell
+table3,,7,Indoor cycling,1,sports/indoor_cycling/c1|bin_30plus,2,cell
+table3,,7,Indoor cycling,2,sports/indoor_cycling/c2|bin_30plus,2,cell
+table3,,7,Indoor cycling,3,sports/indoor_cycling/c3|bin_30plus,2,cell
+table3,,7,Indoor cycling,4,sports/indoor_cycling/c4|bin_30plus,2,cell
+table3,,8,Walking or hiking,1,sports/walking_hiking/c1|bin_30plus,2,cell
+table3,,8,Walking or hiking,2,sports/walking_hiking/c2|bin_30plus,2,cell
+table3,,8,Walking or hiking,3,sports/walking_hiking/c3|bin_30plus,2,cell
+table3,,8,Walking or hiking,4,sports/walking_hiking/c4|bin_30plus,2,cell
+table3,,9,Swimming,1,sports/swimming/c1|bin_30plus,2,cell
+table3,,9,Swimming,2,sports/swimming/c2|bin_30plus,2,cell
+table3,,9,Swimming,3,sports/swimming/c3|bin_30plus,2,cell
+table3,,9,Swimming,4,sports/swimming/c4|bin_30plus,2,cell
+table3,,10,Indoor training,1,sports/indoor_training/c1|bin_30plus,2,cell
+table3,,10,Indoor training,2,sports/indoor_training/c2|bin_30plus,2,cell
+table3,,10,Indoor training,3,sports/indoor_training/c3|bin_30plus,2,cell
+table3,,10,Indoor training,4,sports/indoor_training/c4|bin_30plus,2,cell
+table3,,11,Any indoor session,1,sports/indoor_all/c1|bin_30plus,2,cell
+table3,,11,Any indoor session,2,sports/indoor_all/c2|bin_30plus,2,cell
+table3,,11,Any indoor session,3,sports/indoor_all/c3|bin_30plus,2,cell
+table3,,11,Any indoor session,4,sports/indoor_all/c4|bin_30plus,2,cell
+tableS2,A. Runs,1,"Start time, minutes",1,session/start_minutes/c4|bin_25_30,1,cell
+tableS2,A. Runs,1,"Start time, minutes",2,session/start_minutes/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,1,"Start time, minutes",3,session/start_minutes/weather3|bin_30plus,1,cell
+tableS2,A. Runs,1,"Start time, minutes",4,session/start_minutes/c4|bin_30plus,1,cell
+tableS2,A. Runs,2,"Start before 09:00, pp",1,session/start_before_09/c4|bin_25_30,1,cell
+tableS2,A. Runs,2,"Start before 09:00, pp",2,session/start_before_09/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,2,"Start before 09:00, pp",3,session/start_before_09/weather3|bin_30plus,1,cell
+tableS2,A. Runs,2,"Start before 09:00, pp",4,session/start_before_09/c4|bin_30plus,1,cell
+tableS2,A. Runs,3,"Start at or after 19:00, pp",1,session/start_after_19/c4|bin_25_30,1,cell
+tableS2,A. Runs,3,"Start at or after 19:00, pp",2,session/start_after_19/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,3,"Start at or after 19:00, pp",3,session/start_after_19/weather3|bin_30plus,1,cell
+tableS2,A. Runs,3,"Start at or after 19:00, pp",4,session/start_after_19/c4|bin_30plus,1,cell
+tableS2,A. Runs,4,"Gap below the maximum, °C",1,session/gap/c4|bin_25_30,2,cell
+tableS2,A. Runs,4,"Gap below the maximum, °C",2,session/gap/noprecip|bin_30plus,2,cell
+tableS2,A. Runs,4,"Gap below the maximum, °C",3,session/gap/weather3|bin_30plus,2,cell
+tableS2,A. Runs,4,"Gap below the maximum, °C",4,session/gap/c4|bin_30plus,2,cell
+tableS2,A. Runs,5,  At a fixed start hour,1,session/gap_fixed_hour/c4|bin_25_30,2,cell
+tableS2,A. Runs,5,  At a fixed start hour,2,session/gap_fixed_hour/noprecip|bin_30plus,2,cell
+tableS2,A. Runs,5,  At a fixed start hour,3,session/gap_fixed_hour/weather3|bin_30plus,2,cell
+tableS2,A. Runs,5,  At a fixed start hour,4,session/gap_fixed_hour/c4|bin_30plus,2,cell
+tableS2,A. Runs,6,  Due to the start hour,1,session/gap_timing/c4|bin_25_30,2,cell
+tableS2,A. Runs,6,  Due to the start hour,2,session/gap_timing/noprecip|bin_30plus,2,cell
+tableS2,A. Runs,6,  Due to the start hour,3,session/gap_timing/weather3|bin_30plus,2,cell
+tableS2,A. Runs,6,  Due to the start hour,4,session/gap_timing/c4|bin_30plus,2,cell
+tableS2,A. Runs,7,"Rank within the day, pctl.",1,session/day_percentile/c4|bin_25_30,1,cell
+tableS2,A. Runs,7,"Rank within the day, pctl.",2,session/day_percentile/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,7,"Rank within the day, pctl.",3,session/day_percentile/weather3|bin_30plus,1,cell
+tableS2,A. Runs,7,"Rank within the day, pctl.",4,session/day_percentile/c4|bin_30plus,1,cell
+tableS2,A. Runs,8,"Median speed, m/s",1,session/speed/c4|bin_25_30,3,cell
+tableS2,A. Runs,8,"Median speed, m/s",2,session/speed/noprecip|bin_30plus,3,cell
+tableS2,A. Runs,8,"Median speed, m/s",3,session/speed/weather3|bin_30plus,3,cell
+tableS2,A. Runs,8,"Median speed, m/s",4,session/speed/c4|bin_30plus,3,cell
+tableS2,A. Runs,9,"Duration, %",1,session/log_duration/c4|bin_25_30,1,cell
+tableS2,A. Runs,9,"Duration, %",2,session/log_duration/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,9,"Duration, %",3,session/log_duration/weather3|bin_30plus,1,cell
+tableS2,A. Runs,9,"Duration, %",4,session/log_duration/c4|bin_30plus,1,cell
+tableS2,A. Runs,10,"Distance, %",1,session/log_distance/c4|bin_25_30,1,cell
+tableS2,A. Runs,10,"Distance, %",2,session/log_distance/noprecip|bin_30plus,1,cell
+tableS2,A. Runs,10,"Distance, %",3,session/log_distance/weather3|bin_30plus,1,cell
+tableS2,A. Runs,10,"Distance, %",4,session/log_distance/c4|bin_30plus,1,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,1,daily/same_day_run/c4|bin_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,2,daily/same_day_run/noprecip|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,3,daily/same_day_run/weather3|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,4,daily/same_day_run/c4|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,daily/same_day_run_any_recorded/c4|bin_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,daily/same_day_run_any_recorded/noprecip|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,daily/same_day_run_any_recorded/weather3|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,daily/same_day_run_any_recorded/c4|bin_30plus,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,lags/run/c4|day_0_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,lags/run/noprecip|day_0,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,lags/run/weather3|day_0,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,lags/run/c4|day_0,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,  following seven days,1,lags/run/c4|days_1_to_7_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,  following seven days,2,lags/run/noprecip|days_1_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,  following seven days,3,lags/run/weather3|days_1_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,  following seven days,4,lags/run/c4|days_1_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",1,lags/run/c4|cumulative_days_0_to_7_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",2,lags/run/noprecip|cumulative_days_0_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",3,lags/run/weather3|cumulative_days_0_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"  cumulative, days 0 to 7",4,lags/run/c4|cumulative_days_0_to_7,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,  three days before,1,lags/run/c4|leads_1_to_3_sum_25_30,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,  three days before,2,lags/run/noprecip|leads_1_to_3_sum,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,  three days before,3,lags/run/weather3|leads_1_to_3_sum,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,  three days before,4,lags/run/c4|leads_1_to_3_sum,2,cell
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",2,lags/run/noprecip|leads_joint_test,3,p
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",3,lags/run/weather3|leads_joint_test,3,p
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"  joint test of the leads, p",4,lags/run/c4|leads_joint_test,3,p
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,weekly/minutes/noprecip|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,weekly/minutes/weather3|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,weekly/minutes/c4|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,weekly/km/noprecip|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,weekly/km/weather3|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,weekly/runs/noprecip|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,weekly/runs/weather3|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,weekly/any_workouts/noprecip|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,weekly/any_workouts/weather3|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,weekly/any_workouts/c4|one_more_day_30plus,3,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,sports/any_sport/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,sports/any_sport/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,sports/any_sport/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,sports/any_sport/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,sports/outdoor_running/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,sports/outdoor_running/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,sports/outdoor_running/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,sports/outdoor_running/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,sports/treadmill_running/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,sports/treadmill_running/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,sports/treadmill_running/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,sports/treadmill_running/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,sports/outdoor_cycling/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,sports/outdoor_cycling/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,sports/outdoor_cycling/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,1,sports/cycling_recreation/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,2,sports/cycling_recreation/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,3,sports/cycling_recreation/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",26,  Logged as recreation,4,sports/cycling_recreation/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,1,sports/cycling_transport/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,2,sports/cycling_transport/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,3,sports/cycling_transport/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",27,  Logged as transport,4,sports/cycling_transport/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,sports/indoor_cycling/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,sports/indoor_cycling/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,sports/indoor_cycling/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,sports/indoor_cycling/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,sports/walking_hiking/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,sports/walking_hiking/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,sports/walking_hiking/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,sports/walking_hiking/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,sports/swimming/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,sports/swimming/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,sports/swimming/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,sports/swimming/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,sports/indoor_training/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,sports/indoor_training/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,sports/indoor_training/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,sports/indoor_training/c4|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,sports/indoor_all/c4|bin_25_30,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,sports/indoor_all/noprecip|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,sports/indoor_all/weather3|bin_30plus,2,cell
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,sports/indoor_all/c4|bin_30plus,2,cell
+tableS3,A. Runs,1,Main specification,1,session/start_minutes/c4|bin_30plus,1,cell
+tableS3,A. Runs,1,Main specification,2,session/start_before_09/c4|bin_30plus,1,cell
+tableS3,A. Runs,1,Main specification,3,session/start_after_19/c4|bin_30plus,1,cell
+tableS3,A. Runs,1,Main specification,4,session/gap/c4|bin_30plus,2,cell
+tableS3,A. Runs,1,Main specification,5,session/speed/c4|bin_30plus,3,cell
+tableS3,A. Runs,2,+ wind and solar radiation,1,session/start_minutes/weather3|bin_30plus,1,cell
+tableS3,A. Runs,2,+ wind and solar radiation,2,session/start_before_09/weather3|bin_30plus,1,cell
+tableS3,A. Runs,2,+ wind and solar radiation,3,session/start_after_19/weather3|bin_30plus,1,cell
+tableS3,A. Runs,2,+ wind and solar radiation,4,session/gap/weather3|bin_30plus,2,cell
+tableS3,A. Runs,2,+ wind and solar radiation,5,session/speed/weather3|bin_30plus,3,cell
+tableS3,A. Runs,3,+ daily maximum dew point,1,session/start_minutes/dew|bin_30plus,1,cell
+tableS3,A. Runs,3,+ daily maximum dew point,2,session/start_before_09/dew|bin_30plus,1,cell
+tableS3,A. Runs,3,+ daily maximum dew point,3,session/start_after_19/dew|bin_30plus,1,cell
+tableS3,A. Runs,3,+ daily maximum dew point,4,session/gap/dew|bin_30plus,2,cell
+tableS3,A. Runs,3,+ daily maximum dew point,5,session/speed/dew|bin_30plus,3,cell
+tableS3,A. Runs,4,+ sunrise and sunset,1,session/start_minutes/sun|bin_30plus,1,cell
+tableS3,A. Runs,4,+ sunrise and sunset,2,session/start_before_09/sun|bin_30plus,1,cell
+tableS3,A. Runs,4,+ sunrise and sunset,3,session/start_after_19/sun|bin_30plus,1,cell
+tableS3,A. Runs,4,+ sunrise and sunset,4,session/gap/sun|bin_30plus,2,cell
+tableS3,A. Runs,4,+ sunrise and sunset,5,session/speed/sun|bin_30plus,3,cell
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,1,session/start_minutes/months|bin_30plus,1,cell
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,2,session/start_before_09/months|bin_30plus,1,cell
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,3,session/start_after_19/months|bin_30plus,1,cell
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,4,session/gap/months|bin_30plus,2,cell
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,5,session/speed/months|bin_30plus,3,cell
+tableS3,A. Runs,6,Runner-specific seasonal cycles,1,session/start_minutes/runner_season|bin_30plus,1,cell
+tableS3,A. Runs,6,Runner-specific seasonal cycles,2,session/start_before_09/runner_season|bin_30plus,1,cell
+tableS3,A. Runs,6,Runner-specific seasonal cycles,3,session/start_after_19/runner_season|bin_30plus,1,cell
+tableS3,A. Runs,6,Runner-specific seasonal cycles,4,session/gap/runner_season|bin_30plus,2,cell
+tableS3,A. Runs,6,Runner-specific seasonal cycles,5,session/speed/runner_season|bin_30plus,3,cell
+tableS3,A. Runs,7,"Two-way clustering, runner and date",1,session/start_minutes/twoway|bin_30plus,1,cell
+tableS3,A. Runs,7,"Two-way clustering, runner and date",2,session/start_before_09/twoway|bin_30plus,1,cell
+tableS3,A. Runs,7,"Two-way clustering, runner and date",3,session/start_after_19/twoway|bin_30plus,1,cell
+tableS3,A. Runs,7,"Two-way clustering, runner and date",4,session/gap/twoway|bin_30plus,2,cell
+tableS3,A. Runs,7,"Two-way clustering, runner and date",5,session/speed/twoway|bin_30plus,3,cell
+tableS3,A. Runs,8,Runner-by-grid-cell effects,1,session/start_minutes/cell|bin_30plus,1,cell
+tableS3,A. Runs,8,Runner-by-grid-cell effects,2,session/start_before_09/cell|bin_30plus,1,cell
+tableS3,A. Runs,8,Runner-by-grid-cell effects,3,session/start_after_19/cell|bin_30plus,1,cell
+tableS3,A. Runs,8,Runner-by-grid-cell effects,4,session/gap/cell|bin_30plus,2,cell
+tableS3,A. Runs,8,Runner-by-grid-cell effects,5,session/speed/cell|bin_30plus,3,cell
+tableS3,A. Runs,9,Usual location only,1,session/start_minutes/usual|bin_30plus,1,cell
+tableS3,A. Runs,9,Usual location only,2,session/start_before_09/usual|bin_30plus,1,cell
+tableS3,A. Runs,9,Usual location only,3,session/start_after_19/usual|bin_30plus,1,cell
+tableS3,A. Runs,9,Usual location only,4,session/gap/usual|bin_30plus,2,cell
+tableS3,A. Runs,9,Usual location only,5,session/speed/usual|bin_30plus,3,cell
+tableS3,A. Runs,10,Equal weight per runner,1,session/start_minutes/equal|bin_30plus,1,cell
+tableS3,A. Runs,10,Equal weight per runner,2,session/start_before_09/equal|bin_30plus,1,cell
+tableS3,A. Runs,10,Equal weight per runner,3,session/start_after_19/equal|bin_30plus,1,cell
+tableS3,A. Runs,10,Equal weight per runner,4,session/gap/equal|bin_30plus,2,cell
+tableS3,A. Runs,10,Equal weight per runner,5,session/speed/equal|bin_30plus,3,cell
+tableS3,A. Runs,11,Restricted cubic spline,1,spline/session/start_minutes|spline_bin_30plus,1,cell
+tableS3,A. Runs,11,Restricted cubic spline,2,spline/session/start_before_09|spline_bin_30plus,1,cell
+tableS3,A. Runs,11,Restricted cubic spline,3,spline/session/start_after_19|spline_bin_30plus,1,cell
+tableS3,A. Runs,11,Restricted cubic spline,4,spline/session/gap|spline_bin_30plus,2,cell
+tableS3,A. Runs,11,Restricted cubic spline,5,spline/session/speed|spline_bin_30plus,3,cell
+tableS3,B. Runner-days and runner-weeks,12,Main specification,1,daily/same_day_run/c4|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,12,Main specification,2,lags/run/c4|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,12,Main specification,3,lags/run/c4|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,12,Main specification,4,sports/outdoor_cycling/c4|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,12,Main specification,5,weekly/minutes/c4|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,daily/same_day_run/weather3|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,lags/run/weather3|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,lags/run/weather3|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,sports/outdoor_cycling/weather3|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,weekly/minutes/weather3|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,daily/same_day_run/dew|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,lags/run/dew|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,lags/run/dew|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,sports/outdoor_cycling/dew|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,daily/same_day_run/sun|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,sports/outdoor_cycling/sun|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,daily/same_day_run/months|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,lags/run/months|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,lags/run/months|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,sports/outdoor_cycling/months|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,weekly/minutes/months|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,daily/same_day_run/runner_season|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,lags/run/runner_season|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,lags/run/runner_season|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,sports/outdoor_cycling/runner_season|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,weekly/minutes/runner_season|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,daily/same_day_run/twoway|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,lags/run/twoway|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,lags/run/twoway|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,sports/outdoor_cycling/twoway|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,weekly/minutes/twoway|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,1,daily/same_day_run/usual|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,2,lags/run/usual|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,3,lags/run/usual|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,4,sports/outdoor_cycling/usual|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,5,weekly/minutes/usual|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,1,daily/same_day_run/equal|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,2,lags/run/equal|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,3,lags/run/equal|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,4,sports/outdoor_cycling/equal|bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,5,weekly/minutes/equal|one_more_day_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,2,lags/run/plags|cumulative_days_0_to_7,2,cell
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days t-7 to t+3,3,lags/run/plags|leads_1_to_3_sum,2,cell
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,spline/daily/same_day_run|spline_bin_30plus,2,cell
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,spline/sports/outdoor_cycling|spline_bin_30plus,2,cell
+tableS4,,1,"Clocks go forward, minutes",1,clock/start_minutes/bins_precip|jump_forward,1,cell
+tableS4,,1,"Clocks go forward, minutes",2,clock/start_minutes/bins_noprecip|jump_forward,1,cell
+tableS4,,1,"Clocks go forward, minutes",3,clock/start_minutes/spline|jump_forward,1,cell
+tableS4,,2,"Clocks go back, minutes",1,clock/start_minutes/bins_precip|jump_back,1,cell
+tableS4,,2,"Clocks go back, minutes",2,clock/start_minutes/bins_noprecip|jump_back,1,cell
+tableS4,,2,"Clocks go back, minutes",3,clock/start_minutes/spline|jump_back,1,cell
+tableS4,,3,Share of the clock change followed,1,clock/start_minutes/bins_precip|share_of_clock_shift_followed,2,cell
+tableS4,,3,Share of the clock change followed,2,clock/start_minutes/bins_noprecip|share_of_clock_shift_followed,2,cell
+tableS4,,3,Share of the clock change followed,3,clock/start_minutes/spline|share_of_clock_shift_followed,2,cell
+tableS4,,4,"p-value, share equal to zero",1,clock/start_minutes/bins_precip|share_of_clock_shift_followed,3,p
+tableS4,,5,"p-value, share equal to one",1,clock/start_minutes/bins_precip|share_of_clock_shift_followed_vs_one,3,plt
+tableS4,,4,"p-value, share equal to zero",2,clock/start_minutes/bins_noprecip|share_of_clock_shift_followed,3,p
+tableS4,,5,"p-value, share equal to one",2,clock/start_minutes/bins_noprecip|share_of_clock_shift_followed_vs_one,3,plt
+tableS4,,4,"p-value, share equal to zero",3,clock/start_minutes/spline|share_of_clock_shift_followed,3,p
+tableS4,,5,"p-value, share equal to one",3,clock/start_minutes/spline|share_of_clock_shift_followed_vs_one,3,plt
+tableS4,,6,Sessions,1,clock/bins_precip/sessions_at_least,0,desc
+tableS4,,6,Sessions,2,clock/bins_noprecip/sessions_at_least,0,desc
+tableS4,,6,Sessions,3,clock/spline/sessions_at_least,0,desc
+tableS4,,7,Runners,1,clock/bins_precip/runners_at_least,0,desc
+tableS4,,7,Runners,2,clock/bins_noprecip/runners_at_least,0,desc
+tableS4,,7,Runners,3,clock/spline/runners_at_least,0,desc
+tableS4,,8,Time zones,1,clock/bins_precip/time_zones,0,desc
+tableS4,,8,Time zones,2,clock/bins_noprecip/time_zones,0,desc
+tableS4,,8,Time zones,3,clock/spline/time_zones,0,desc
+tableS4,,9,Clock switches,1,clock/bins_precip/switches,0,desc
+tableS4,,9,Clock switches,2,clock/bins_noprecip/switches,0,desc
+tableS4,,9,Clock switches,3,clock/spline/switches,0,desc

@@ -1,715 +1,751 @@
 table,panel,row_order,row,column,kind,printed,stars
-table2,,1,"Start time, minutes",1,estimate,−131.6,***
-table2,,1,"Start time, minutes",2,estimate,−145.7,***
-table2,,1,"Start time, minutes",3,estimate,−31.5,***
-table2,,1,"Start time, minutes",4,estimate,−30.5,***
-table2,,1,"Start time, minutes",1,se,(29.0),
-table2,,1,"Start time, minutes",2,se,(29.4),
-table2,,1,"Start time, minutes",3,se,(11.1),
-table2,,1,"Start time, minutes",4,se,(11.1),
-table2,,2,"Start before 09:00, pp",1,estimate,32.4,***
-table2,,2,"Start before 09:00, pp",2,estimate,34.3,***
-table2,,2,"Start before 09:00, pp",3,estimate,11.7,***
-table2,,2,"Start before 09:00, pp",4,estimate,11.6,***
-table2,,2,"Start before 09:00, pp",1,se,(3.8),
-table2,,2,"Start before 09:00, pp",2,se,(3.8),
-table2,,2,"Start before 09:00, pp",3,se,(1.4),
-table2,,2,"Start before 09:00, pp",4,se,(1.4),
-table2,,3,"Start at or after 19:00, pp",1,estimate,3.7,
-table2,,3,"Start at or after 19:00, pp",2,estimate,2.8,
-table2,,3,"Start at or after 19:00, pp",3,estimate,8.2,***
-table2,,3,"Start at or after 19:00, pp",4,estimate,8.2,***
-table2,,3,"Start at or after 19:00, pp",1,se,(2.7),
-table2,,3,"Start at or after 19:00, pp",2,se,(2.8),
-table2,,3,"Start at or after 19:00, pp",3,se,(1.8),
-table2,,3,"Start at or after 19:00, pp",4,se,(1.8),
-table2,,4,"Gap below the maximum, °C",1,estimate,3.62,***
-table2,,4,"Gap below the maximum, °C",2,estimate,3.83,***
-table2,,4,"Gap below the maximum, °C",3,estimate,3.07,***
-table2,,4,"Gap below the maximum, °C",4,estimate,3.06,***
-table2,,4,"Gap below the maximum, °C",1,se,(0.25),
-table2,,4,"Gap below the maximum, °C",2,se,(0.26),
-table2,,4,"Gap below the maximum, °C",3,se,(0.13),
-table2,,4,"Gap below the maximum, °C",4,se,(0.13),
-table2,,5,At a fixed start hour,1,estimate,1.94,***
-table2,,5,At a fixed start hour,2,estimate,2.10,***
-table2,,5,At a fixed start hour,3,estimate,2.34,***
-table2,,5,At a fixed start hour,4,estimate,2.33,***
-table2,,5,At a fixed start hour,1,se,(0.13),
-table2,,5,At a fixed start hour,2,se,(0.14),
-table2,,5,At a fixed start hour,3,se,(0.11),
-table2,,5,At a fixed start hour,4,se,(0.11),
-table2,,6,Due to the start hour,1,estimate,1.68,***
-table2,,6,Due to the start hour,2,estimate,1.73,***
-table2,,6,Due to the start hour,3,estimate,0.73,***
-table2,,6,Due to the start hour,4,estimate,0.72,***
-table2,,6,Due to the start hour,1,se,(0.19),
-table2,,6,Due to the start hour,2,se,(0.19),
-table2,,6,Due to the start hour,3,se,(0.07),
-table2,,6,Due to the start hour,4,se,(0.07),
-table2,,7,"Rank within the day, pctl.",1,estimate,−20.0,***
-table2,,7,"Rank within the day, pctl.",2,estimate,−21.2,***
-table2,,7,"Rank within the day, pctl.",3,estimate,−11.9,***
-table2,,7,"Rank within the day, pctl.",4,estimate,−11.8,***
-table2,,7,"Rank within the day, pctl.",1,se,(2.1),
-table2,,7,"Rank within the day, pctl.",2,se,(2.1),
-table2,,7,"Rank within the day, pctl.",3,se,(1.0),
-table2,,7,"Rank within the day, pctl.",4,se,(1.0),
-table2,,8,"Median speed, m/s",1,estimate,−0.454,***
-table2,,8,"Median speed, m/s",2,estimate,−0.481,***
-table2,,8,"Median speed, m/s",3,estimate,−0.067,***
-table2,,8,"Median speed, m/s",4,estimate,−0.064,***
-table2,,8,"Median speed, m/s",1,se,(0.050),
-table2,,8,"Median speed, m/s",2,se,(0.050),
-table2,,8,"Median speed, m/s",3,se,(0.020),
-table2,,8,"Median speed, m/s",4,se,(0.019),
-table2,,9,"Duration, %",1,estimate,12.9,*
-table2,,9,"Duration, %",2,estimate,13.6,*
-table2,,9,"Duration, %",3,estimate,−4.8,*
-table2,,9,"Duration, %",4,estimate,−5.3,*
-table2,,9,"Duration, %",1,se,(7.3),
-table2,,9,"Duration, %",2,se,(7.8),
-table2,,9,"Duration, %",3,se,(2.8),
-table2,,9,"Duration, %",4,se,(2.7),
-table2,,10,"Distance, %",1,estimate,−3.2,
-table2,,10,"Distance, %",2,estimate,−3.3,
-table2,,10,"Distance, %",3,estimate,−6.9,**
-table2,,10,"Distance, %",4,estimate,−7.2,***
-table2,,10,"Distance, %",1,se,(6.1),
-table2,,10,"Distance, %",2,se,(6.5),
-table2,,10,"Distance, %",3,se,(2.6),
-table2,,10,"Distance, %",4,se,(2.6),
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,estimate,−1.75,
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,estimate,−1.83,
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,estimate,−1.67,**
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,estimate,−1.72,**
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,se,(1.13),
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,se,(1.18),
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,se,(0.67),
-table3,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,se,(0.67),
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,estimate,−2.19,
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,estimate,−2.36,
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,estimate,−1.90,**
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,estimate,−1.95,***
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,se,(1.63),
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,se,(1.72),
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,se,(0.74),
-table3,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,se,(0.73),
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,estimate,−0.97,*
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,estimate,−1.69,***
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,estimate,−1.58,***
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,estimate,−1.59,***
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,se,(0.56),
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,se,(0.57),
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,se,(0.56),
-table3,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,se,(0.56),
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,1,estimate,−0.63,
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,2,estimate,0.40,
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,3,estimate,−0.37,
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,4,estimate,−0.42,
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,1,se,(1.08),
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,2,se,(1.08),
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,3,se,(0.89),
-table3,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,4,se,(0.89),
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",1,estimate,−1.59,
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",2,estimate,−1.29,
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",3,estimate,−1.94,*
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",4,estimate,−2.01,**
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",1,se,(1.16),
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",2,se,(1.17),
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",3,se,(1.00),
-table3,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",4,se,(1.00),
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,1,estimate,0.61,
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,2,estimate,0.19,
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,3,estimate,−0.07,
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,4,estimate,−0.10,
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,1,se,(0.75),
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,2,se,(0.75),
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,3,se,(0.64),
-table3,"A. Recorded a run with heart-rate data, percentage points",6,three days before,4,se,(0.64),
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",1,estimate,0.000,
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",2,estimate,0.014,
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",3,estimate,0.051,
-table3,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",4,estimate,0.061,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,estimate,−0.39,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,estimate,−0.43,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,estimate,−2.00,***
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,estimate,−2.13,***
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,se,(1.01),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,se,(1.03),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,se,(0.74),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,se,(0.74),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,estimate,−0.35,**
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,estimate,−0.37,**
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,estimate,−0.43,***
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,estimate,−0.45,***
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,se,(0.16),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,se,(0.17),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,se,(0.12),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,se,(0.12),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,estimate,−0.012,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,estimate,−0.013,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,estimate,−0.015,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,estimate,−0.017,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,se,(0.014),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,se,(0.014),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,se,(0.010),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,se,(0.010),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,estimate,−0.011,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,estimate,−0.018,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,estimate,0.037,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,estimate,0.029,
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,se,(0.056),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,se,(0.058),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,se,(0.024),
-table3,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,se,(0.024),
-table4,,1,Any workout,1,estimate,0.50,
-table4,,1,Any workout,2,estimate,−0.19,
-table4,,1,Any workout,3,estimate,0.56,
-table4,,1,Any workout,4,estimate,0.39,
-table4,,1,Any workout,1,se,(1.77),
-table4,,1,Any workout,2,se,(1.86),
-table4,,1,Any workout,3,se,(0.78),
-table4,,1,Any workout,4,se,(0.78),
-table4,,2,"Outdoor run, any record",1,estimate,−2.33,
-table4,,2,"Outdoor run, any record",2,estimate,−2.51,
-table4,,2,"Outdoor run, any record",3,estimate,−1.97,***
-table4,,2,"Outdoor run, any record",4,estimate,−2.02,***
-table4,,2,"Outdoor run, any record",1,se,(1.64),
-table4,,2,"Outdoor run, any record",2,se,(1.72),
-table4,,2,"Outdoor run, any record",3,se,(0.74),
-table4,,2,"Outdoor run, any record",4,se,(0.74),
-table4,,3,Treadmill run,1,estimate,−0.03,
-table4,,3,Treadmill run,2,estimate,0.00,
-table4,,3,Treadmill run,3,estimate,−0.11,
-table4,,3,Treadmill run,4,estimate,−0.13,
-table4,,3,Treadmill run,1,se,(0.11),
-table4,,3,Treadmill run,2,se,(0.11),
-table4,,3,Treadmill run,3,se,(0.09),
-table4,,3,Treadmill run,4,se,(0.09),
-table4,,4,Outdoor ride,1,estimate,2.32,
-table4,,4,Outdoor ride,2,estimate,1.79,
-table4,,4,Outdoor ride,3,estimate,1.34,**
-table4,,4,Outdoor ride,4,estimate,1.27,**
-table4,,4,Outdoor ride,1,se,(1.99),
-table4,,4,Outdoor ride,2,se,(2.14),
-table4,,4,Outdoor ride,3,se,(0.56),
-table4,,4,Outdoor ride,4,se,(0.56),
-table4,,5,Logged as recreation,1,estimate,2.74,
-table4,,5,Logged as recreation,2,estimate,2.27,
-table4,,5,Logged as recreation,3,estimate,0.83,
-table4,,5,Logged as recreation,4,estimate,0.74,
-table4,,5,Logged as recreation,1,se,(1.84),
-table4,,5,Logged as recreation,2,se,(1.97),
-table4,,5,Logged as recreation,3,se,(0.53),
-table4,,5,Logged as recreation,4,se,(0.53),
-table4,,6,Logged as transport,1,estimate,−0.46,
-table4,,6,Logged as transport,2,estimate,−0.56,
-table4,,6,Logged as transport,3,estimate,0.55,*
-table4,,6,Logged as transport,4,estimate,0.57,**
-table4,,6,Logged as transport,1,se,(0.66),
-table4,,6,Logged as transport,2,se,(0.69),
-table4,,6,Logged as transport,3,se,(0.29),
-table4,,6,Logged as transport,4,se,(0.29),
-table4,,7,Indoor cycling,1,estimate,1.06,**
-table4,,7,Indoor cycling,2,estimate,1.06,**
-table4,,7,Indoor cycling,3,estimate,0.65,***
-table4,,7,Indoor cycling,4,estimate,0.63,***
-table4,,7,Indoor cycling,1,se,(0.46),
-table4,,7,Indoor cycling,2,se,(0.47),
-table4,,7,Indoor cycling,3,se,(0.17),
-table4,,7,Indoor cycling,4,se,(0.17),
-table4,,8,Walking or hiking,1,estimate,−0.25,
-table4,,8,Walking or hiking,2,estimate,−0.35,
-table4,,8,Walking or hiking,3,estimate,0.25,
-table4,,8,Walking or hiking,4,estimate,0.20,
-table4,,8,Walking or hiking,1,se,(1.18),
-table4,,8,Walking or hiking,2,se,(1.22),
-table4,,8,Walking or hiking,3,se,(0.46),
-table4,,8,Walking or hiking,4,se,(0.46),
-table4,,9,Swimming,1,estimate,0.14,
-table4,,9,Swimming,2,estimate,−0.07,
-table4,,9,Swimming,3,estimate,0.41,**
-table4,,9,Swimming,4,estimate,0.34,*
-table4,,9,Swimming,1,se,(0.55),
-table4,,9,Swimming,2,se,(0.58),
-table4,,9,Swimming,3,se,(0.20),
-table4,,9,Swimming,4,se,(0.19),
-table4,,10,Indoor training,1,estimate,−0.19,
-table4,,10,Indoor training,2,estimate,−0.20,
-table4,,10,Indoor training,3,estimate,0.15,
-table4,,10,Indoor training,4,estimate,0.12,
-table4,,10,Indoor training,1,se,(0.49),
-table4,,10,Indoor training,2,se,(0.51),
-table4,,10,Indoor training,3,se,(0.27),
-table4,,10,Indoor training,4,se,(0.27),
-table4,,11,Any indoor session,1,estimate,0.89,
-table4,,11,Any indoor session,2,estimate,0.90,
-table4,,11,Any indoor session,3,estimate,0.61,*
-table4,,11,Any indoor session,4,estimate,0.54,
-table4,,11,Any indoor session,1,se,(0.66),
-table4,,11,Any indoor session,2,se,(0.68),
-table4,,11,Any indoor session,3,se,(0.34),
-table4,,11,Any indoor session,4,se,(0.34),
-tableA1,A. Runs,1,"Start time, minutes",1,estimate,−16.8,***
-tableA1,A. Runs,1,"Start time, minutes",2,estimate,−31.2,***
-tableA1,A. Runs,1,"Start time, minutes",3,estimate,−25.4,**
-tableA1,A. Runs,1,"Start time, minutes",4,estimate,−30.5,***
-tableA1,A. Runs,1,"Start time, minutes",1,se,(6.4),
-tableA1,A. Runs,1,"Start time, minutes",2,se,(11.1),
-tableA1,A. Runs,1,"Start time, minutes",3,se,(11.5),
-tableA1,A. Runs,1,"Start time, minutes",4,se,(11.1),
-tableA1,A. Runs,2,"Start before 09:00, pp",1,estimate,7.2,***
-tableA1,A. Runs,2,"Start before 09:00, pp",2,estimate,11.7,***
-tableA1,A. Runs,2,"Start before 09:00, pp",3,estimate,11.0,***
-tableA1,A. Runs,2,"Start before 09:00, pp",4,estimate,11.6,***
-tableA1,A. Runs,2,"Start before 09:00, pp",1,se,(0.9),
-tableA1,A. Runs,2,"Start before 09:00, pp",2,se,(1.4),
-tableA1,A. Runs,2,"Start before 09:00, pp",3,se,(1.4),
-tableA1,A. Runs,2,"Start before 09:00, pp",4,se,(1.4),
-tableA1,A. Runs,3,"Start at or after 19:00, pp",1,estimate,4.9,***
-tableA1,A. Runs,3,"Start at or after 19:00, pp",2,estimate,8.2,***
-tableA1,A. Runs,3,"Start at or after 19:00, pp",3,estimate,8.4,***
-tableA1,A. Runs,3,"Start at or after 19:00, pp",4,estimate,8.2,***
-tableA1,A. Runs,3,"Start at or after 19:00, pp",1,se,(0.9),
-tableA1,A. Runs,3,"Start at or after 19:00, pp",2,se,(1.8),
-tableA1,A. Runs,3,"Start at or after 19:00, pp",3,se,(1.9),
-tableA1,A. Runs,3,"Start at or after 19:00, pp",4,se,(1.8),
-tableA1,A. Runs,4,"Gap below the maximum, °C",1,estimate,1.66,***
-tableA1,A. Runs,4,"Gap below the maximum, °C",2,estimate,3.17,***
-tableA1,A. Runs,4,"Gap below the maximum, °C",3,estimate,2.55,***
-tableA1,A. Runs,4,"Gap below the maximum, °C",4,estimate,3.06,***
-tableA1,A. Runs,4,"Gap below the maximum, °C",1,se,(0.08),
-tableA1,A. Runs,4,"Gap below the maximum, °C",2,se,(0.14),
-tableA1,A. Runs,4,"Gap below the maximum, °C",3,se,(0.14),
-tableA1,A. Runs,4,"Gap below the maximum, °C",4,se,(0.13),
-tableA1,A. Runs,5,At a fixed start hour,1,estimate,1.23,***
-tableA1,A. Runs,5,At a fixed start hour,2,estimate,2.44,***
-tableA1,A. Runs,5,At a fixed start hour,3,estimate,1.85,***
-tableA1,A. Runs,5,At a fixed start hour,4,estimate,2.33,***
-tableA1,A. Runs,5,At a fixed start hour,1,se,(0.07),
-tableA1,A. Runs,5,At a fixed start hour,2,se,(0.12),
-tableA1,A. Runs,5,At a fixed start hour,3,se,(0.11),
-tableA1,A. Runs,5,At a fixed start hour,4,se,(0.11),
-tableA1,A. Runs,6,Due to the start hour,1,estimate,0.43,***
-tableA1,A. Runs,6,Due to the start hour,2,estimate,0.73,***
-tableA1,A. Runs,6,Due to the start hour,3,estimate,0.70,***
-tableA1,A. Runs,6,Due to the start hour,4,estimate,0.72,***
-tableA1,A. Runs,6,Due to the start hour,1,se,(0.04),
-tableA1,A. Runs,6,Due to the start hour,2,se,(0.07),
-tableA1,A. Runs,6,Due to the start hour,3,se,(0.07),
-tableA1,A. Runs,6,Due to the start hour,4,se,(0.07),
-tableA1,A. Runs,7,"Rank within the day, pctl.",1,estimate,−7.2,***
-tableA1,A. Runs,7,"Rank within the day, pctl.",2,estimate,−11.3,***
-tableA1,A. Runs,7,"Rank within the day, pctl.",3,estimate,−11.8,***
-tableA1,A. Runs,7,"Rank within the day, pctl.",4,estimate,−11.8,***
-tableA1,A. Runs,7,"Rank within the day, pctl.",1,se,(0.6),
-tableA1,A. Runs,7,"Rank within the day, pctl.",2,se,(1.0),
-tableA1,A. Runs,7,"Rank within the day, pctl.",3,se,(1.0),
-tableA1,A. Runs,7,"Rank within the day, pctl.",4,se,(1.0),
-tableA1,A. Runs,8,"Median speed, m/s",1,estimate,−0.051,***
-tableA1,A. Runs,8,"Median speed, m/s",2,estimate,−0.060,***
-tableA1,A. Runs,8,"Median speed, m/s",3,estimate,−0.074,***
-tableA1,A. Runs,8,"Median speed, m/s",4,estimate,−0.064,***
-tableA1,A. Runs,8,"Median speed, m/s",1,se,(0.012),
-tableA1,A. Runs,8,"Median speed, m/s",2,se,(0.019),
-tableA1,A. Runs,8,"Median speed, m/s",3,se,(0.020),
-tableA1,A. Runs,8,"Median speed, m/s",4,se,(0.019),
-tableA1,A. Runs,9,"Duration, %",1,estimate,0.6,
-tableA1,A. Runs,9,"Duration, %",2,estimate,−5.4,*
-tableA1,A. Runs,9,"Duration, %",3,estimate,−5.6,*
-tableA1,A. Runs,9,"Duration, %",4,estimate,−5.3,*
-tableA1,A. Runs,9,"Duration, %",1,se,(2.1),
-tableA1,A. Runs,9,"Duration, %",2,se,(2.7),
-tableA1,A. Runs,9,"Duration, %",3,se,(2.8),
-tableA1,A. Runs,9,"Duration, %",4,se,(2.7),
-tableA1,A. Runs,10,"Distance, %",1,estimate,−0.8,
-tableA1,A. Runs,10,"Distance, %",2,estimate,−7.2,***
-tableA1,A. Runs,10,"Distance, %",3,estimate,−7.8,***
-tableA1,A. Runs,10,"Distance, %",4,estimate,−7.2,***
-tableA1,A. Runs,10,"Distance, %",1,se,(1.9),
-tableA1,A. Runs,10,"Distance, %",2,se,(2.6),
-tableA1,A. Runs,10,"Distance, %",3,se,(2.7),
-tableA1,A. Runs,10,"Distance, %",4,se,(2.6),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,1,estimate,−0.80,*
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,2,estimate,−1.20,*
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,3,estimate,−1.98,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,4,estimate,−1.72,**
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,1,se,(0.43),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,2,se,(0.67),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,3,se,(0.71),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",11,Same day,4,se,(0.67),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,estimate,−0.56,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,estimate,−1.06,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,estimate,−2.39,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,estimate,−1.95,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,se,(0.51),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,se,(0.73),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,se,(0.77),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,se,(0.73),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,estimate,−1.17,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,estimate,−0.98,*
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,estimate,−1.97,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,estimate,−1.59,***
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,se,(0.41),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,se,(0.57),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,se,(0.59),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,se,(0.56),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,1,estimate,0.59,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,2,estimate,−1.10,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,3,estimate,−0.14,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,4,estimate,−0.42,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,1,se,(0.63),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,2,se,(0.89),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,3,se,(0.88),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,4,se,(0.89),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",1,estimate,−0.59,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",2,estimate,−2.09,**
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",3,estimate,−2.11,**
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",4,estimate,−2.01,**
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",1,se,(0.68),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",2,se,(1.00),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",3,se,(1.02),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",4,se,(1.00),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,1,estimate,0.03,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,2,estimate,0.39,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,3,estimate,−0.20,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,4,estimate,−0.10,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,1,se,(0.43),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,2,se,(0.64),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,3,se,(0.64),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",16,three days before,4,se,(0.64),
-tableA1,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",1,estimate,,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",2,estimate,0.009,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",3,estimate,0.116,
-tableA1,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",4,estimate,0.061,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,1,estimate,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,estimate,−2.08,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,estimate,−2.20,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,estimate,−2.13,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,1,se,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,se,(0.72),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,se,(0.79),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,se,(0.74),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,1,estimate,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,estimate,−0.44,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,estimate,−0.47,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,estimate,−0.45,***
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,1,se,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,se,(0.12),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,se,(0.13),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,se,(0.12),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,1,estimate,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,estimate,−0.016,*
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,estimate,−0.017,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,estimate,−0.017,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,1,se,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,se,(0.010),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,se,(0.011),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,se,(0.010),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,1,estimate,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,estimate,0.051,**
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,estimate,0.021,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,estimate,0.029,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,1,se,,
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,se,(0.023),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,se,(0.026),
-tableA1,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,se,(0.024),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,estimate,1.52,***
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,estimate,2.11,***
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,estimate,−1.07,
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,estimate,0.39,
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,se,(0.57),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,se,(0.78),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,se,(0.83),
-tableA1,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,se,(0.78),
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,estimate,−0.63,
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,estimate,−1.14,
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,estimate,−2.46,***
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,estimate,−2.02,***
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,se,(0.52),
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,se,(0.73),
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,se,(0.77),
-tableA1,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,se,(0.74),
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,estimate,−0.10,
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,estimate,−0.18,*
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,estimate,−0.10,
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,estimate,−0.13,
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,se,(0.08),
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,se,(0.10),
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,se,(0.10),
-tableA1,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,se,(0.09),
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,estimate,1.92,***
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,estimate,2.51,***
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,estimate,−0.38,
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,estimate,1.27,**
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,se,(0.46),
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,se,(0.57),
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,se,(0.61),
-tableA1,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,se,(0.56),
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,1,estimate,1.46,***
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,2,estimate,1.88,***
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,3,estimate,−0.84,
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,4,estimate,0.74,
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,1,se,(0.44),
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,2,se,(0.54),
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,3,se,(0.58),
-tableA1,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,4,se,(0.53),
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,1,estimate,0.54,***
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,2,estimate,0.71,**
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,3,estimate,0.45,
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,4,estimate,0.57,**
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,1,se,(0.19),
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,2,se,(0.28),
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,3,se,(0.32),
-tableA1,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,4,se,(0.29),
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,estimate,0.44,***
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,estimate,0.52,***
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,estimate,0.86,***
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,estimate,0.63,***
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,se,(0.14),
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,se,(0.17),
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,se,(0.20),
-tableA1,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,se,(0.17),
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,estimate,0.22,
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,estimate,0.39,
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,estimate,0.01,
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,estimate,0.20,
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,se,(0.28),
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,se,(0.46),
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,se,(0.50),
-tableA1,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,se,(0.46),
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,estimate,0.31,*
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,estimate,0.35,*
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,estimate,0.25,
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,estimate,0.34,*
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,se,(0.16),
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,se,(0.19),
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,se,(0.22),
-tableA1,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,se,(0.19),
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,estimate,−0.05,
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,estimate,0.06,
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,estimate,0.22,
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,estimate,0.12,
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,se,(0.16),
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,se,(0.27),
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,se,(0.30),
-tableA1,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,se,(0.27),
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,estimate,0.25,
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,estimate,0.36,
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,estimate,0.85,**
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,estimate,0.54,
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,se,(0.23),
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,se,(0.34),
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,se,(0.37),
-tableA1,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,se,(0.34),
-tableA2,A. Runs,1,Main specification,1,estimate,−30.5,***
-tableA2,A. Runs,1,Main specification,1,se,(11.1),
-tableA2,A. Runs,1,Main specification,2,estimate,11.6,***
-tableA2,A. Runs,1,Main specification,2,se,(1.4),
-tableA2,A. Runs,1,Main specification,3,estimate,8.2,***
-tableA2,A. Runs,1,Main specification,3,se,(1.8),
-tableA2,A. Runs,1,Main specification,4,estimate,3.06,***
-tableA2,A. Runs,1,Main specification,4,se,(0.13),
-tableA2,A. Runs,1,Main specification,5,estimate,−0.064,***
-tableA2,A. Runs,1,Main specification,5,se,(0.019),
-tableA2,A. Runs,2,+ wind and solar radiation,1,estimate,−25.4,**
-tableA2,A. Runs,2,+ wind and solar radiation,1,se,(11.5),
-tableA2,A. Runs,2,+ wind and solar radiation,2,estimate,11.0,***
-tableA2,A. Runs,2,+ wind and solar radiation,2,se,(1.4),
-tableA2,A. Runs,2,+ wind and solar radiation,3,estimate,8.4,***
-tableA2,A. Runs,2,+ wind and solar radiation,3,se,(1.9),
-tableA2,A. Runs,2,+ wind and solar radiation,4,estimate,2.55,***
-tableA2,A. Runs,2,+ wind and solar radiation,4,se,(0.14),
-tableA2,A. Runs,2,+ wind and solar radiation,5,estimate,−0.074,***
-tableA2,A. Runs,2,+ wind and solar radiation,5,se,(0.020),
-tableA2,A. Runs,3,+ daily maximum dew point,1,estimate,−27.9,**
-tableA2,A. Runs,3,+ daily maximum dew point,1,se,(11.2),
-tableA2,A. Runs,3,+ daily maximum dew point,2,estimate,10.5,***
-tableA2,A. Runs,3,+ daily maximum dew point,2,se,(1.4),
-tableA2,A. Runs,3,+ daily maximum dew point,3,estimate,7.9,***
-tableA2,A. Runs,3,+ daily maximum dew point,3,se,(1.7),
-tableA2,A. Runs,3,+ daily maximum dew point,4,estimate,3.76,***
-tableA2,A. Runs,3,+ daily maximum dew point,4,se,(0.15),
-tableA2,A. Runs,3,+ daily maximum dew point,5,estimate,−0.049,**
-tableA2,A. Runs,3,+ daily maximum dew point,5,se,(0.020),
-tableA2,A. Runs,4,+ sunrise and sunset,1,estimate,−26.4,**
-tableA2,A. Runs,4,+ sunrise and sunset,1,se,(10.7),
-tableA2,A. Runs,4,+ sunrise and sunset,2,estimate,11.1,***
-tableA2,A. Runs,4,+ sunrise and sunset,2,se,(1.3),
-tableA2,A. Runs,4,+ sunrise and sunset,3,estimate,8.5,***
-tableA2,A. Runs,4,+ sunrise and sunset,3,se,(1.7),
-tableA2,A. Runs,4,+ sunrise and sunset,4,estimate,3.12,***
-tableA2,A. Runs,4,+ sunrise and sunset,4,se,(0.14),
-tableA2,A. Runs,4,+ sunrise and sunset,5,estimate,−0.040,**
-tableA2,A. Runs,4,+ sunrise and sunset,5,se,(0.019),
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,estimate,−27.1,**
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,1,se,(11.4),
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,estimate,11.4,***
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,2,se,(1.4),
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,estimate,8.7,***
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,3,se,(1.8),
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,estimate,3.02,***
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,4,se,(0.14),
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,estimate,−0.063,***
-tableA2,A. Runs,5,Calendar-month effects by hemisphere,5,se,(0.020),
-tableA2,A. Runs,6,Runner-specific seasonal cycles,1,estimate,−23.2,***
-tableA2,A. Runs,6,Runner-specific seasonal cycles,1,se,(8.7),
-tableA2,A. Runs,6,Runner-specific seasonal cycles,2,estimate,8.3,***
-tableA2,A. Runs,6,Runner-specific seasonal cycles,2,se,(1.3),
-tableA2,A. Runs,6,Runner-specific seasonal cycles,3,estimate,5.3,***
-tableA2,A. Runs,6,Runner-specific seasonal cycles,3,se,(1.5),
-tableA2,A. Runs,6,Runner-specific seasonal cycles,4,estimate,3.16,***
-tableA2,A. Runs,6,Runner-specific seasonal cycles,4,se,(0.13),
-tableA2,A. Runs,6,Runner-specific seasonal cycles,5,estimate,−0.053,***
-tableA2,A. Runs,6,Runner-specific seasonal cycles,5,se,(0.015),
-tableA2,A. Runs,7,"Two-way clustering, runner and date",1,estimate,−30.5,***
-tableA2,A. Runs,7,"Two-way clustering, runner and date",1,se,(11.2),
-tableA2,A. Runs,7,"Two-way clustering, runner and date",2,estimate,11.6,***
-tableA2,A. Runs,7,"Two-way clustering, runner and date",2,se,(1.4),
-tableA2,A. Runs,7,"Two-way clustering, runner and date",3,estimate,8.2,***
-tableA2,A. Runs,7,"Two-way clustering, runner and date",3,se,(1.8),
-tableA2,A. Runs,7,"Two-way clustering, runner and date",4,estimate,3.06,***
-tableA2,A. Runs,7,"Two-way clustering, runner and date",4,se,(0.14),
-tableA2,A. Runs,7,"Two-way clustering, runner and date",5,estimate,−0.064,***
-tableA2,A. Runs,7,"Two-way clustering, runner and date",5,se,(0.020),
-tableA2,A. Runs,8,Runner-by-grid-cell effects,1,estimate,−26.0,**
-tableA2,A. Runs,8,Runner-by-grid-cell effects,1,se,(10.3),
-tableA2,A. Runs,8,Runner-by-grid-cell effects,2,estimate,9.9,***
-tableA2,A. Runs,8,Runner-by-grid-cell effects,2,se,(1.2),
-tableA2,A. Runs,8,Runner-by-grid-cell effects,3,estimate,8.7,***
-tableA2,A. Runs,8,Runner-by-grid-cell effects,3,se,(1.8),
-tableA2,A. Runs,8,Runner-by-grid-cell effects,4,estimate,3.13,***
-tableA2,A. Runs,8,Runner-by-grid-cell effects,4,se,(0.13),
-tableA2,A. Runs,8,Runner-by-grid-cell effects,5,estimate,−0.071,***
-tableA2,A. Runs,8,Runner-by-grid-cell effects,5,se,(0.015),
-tableA2,A. Runs,9,Usual location only,1,estimate,−27.7,**
-tableA2,A. Runs,9,Usual location only,1,se,(10.9),
-tableA2,A. Runs,9,Usual location only,2,estimate,9.8,***
-tableA2,A. Runs,9,Usual location only,2,se,(1.5),
-tableA2,A. Runs,9,Usual location only,3,estimate,7.3,***
-tableA2,A. Runs,9,Usual location only,3,se,(1.8),
-tableA2,A. Runs,9,Usual location only,4,estimate,3.10,***
-tableA2,A. Runs,9,Usual location only,4,se,(0.15),
-tableA2,A. Runs,9,Usual location only,5,estimate,−0.063,***
-tableA2,A. Runs,9,Usual location only,5,se,(0.017),
-tableA2,A. Runs,10,Equal weight per runner,1,estimate,−72.2,***
-tableA2,A. Runs,10,Equal weight per runner,1,se,(15.5),
-tableA2,A. Runs,10,Equal weight per runner,2,estimate,15.7,***
-tableA2,A. Runs,10,Equal weight per runner,2,se,(2.1),
-tableA2,A. Runs,10,Equal weight per runner,3,estimate,4.7,**
-tableA2,A. Runs,10,Equal weight per runner,3,se,(2.0),
-tableA2,A. Runs,10,Equal weight per runner,4,estimate,3.19,***
-tableA2,A. Runs,10,Equal weight per runner,4,se,(0.15),
-tableA2,A. Runs,10,Equal weight per runner,5,estimate,−0.116,***
-tableA2,A. Runs,10,Equal weight per runner,5,se,(0.029),
-tableA2,A. Runs,11,Restricted cubic spline,1,estimate,−29.5,***
-tableA2,A. Runs,11,Restricted cubic spline,1,se,(10.1),
-tableA2,A. Runs,11,Restricted cubic spline,2,estimate,11.6,***
-tableA2,A. Runs,11,Restricted cubic spline,2,se,(1.2),
-tableA2,A. Runs,11,Restricted cubic spline,3,estimate,7.7,***
-tableA2,A. Runs,11,Restricted cubic spline,3,se,(1.4),
-tableA2,A. Runs,11,Restricted cubic spline,4,estimate,3.14,***
-tableA2,A. Runs,11,Restricted cubic spline,4,se,(0.13),
-tableA2,A. Runs,11,Restricted cubic spline,5,estimate,−0.051,***
-tableA2,A. Runs,11,Restricted cubic spline,5,se,(0.016),
-tableA2,B. Runner-days and runner-weeks,12,Main specification,1,estimate,−1.72,**
-tableA2,B. Runner-days and runner-weeks,12,Main specification,1,se,(0.67),
-tableA2,B. Runner-days and runner-weeks,12,Main specification,2,estimate,−2.01,**
-tableA2,B. Runner-days and runner-weeks,12,Main specification,2,se,(1.00),
-tableA2,B. Runner-days and runner-weeks,12,Main specification,3,estimate,−0.10,
-tableA2,B. Runner-days and runner-weeks,12,Main specification,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,12,Main specification,4,estimate,1.27,**
-tableA2,B. Runner-days and runner-weeks,12,Main specification,4,se,(0.56),
-tableA2,B. Runner-days and runner-weeks,12,Main specification,5,estimate,−2.13,***
-tableA2,B. Runner-days and runner-weeks,12,Main specification,5,se,(0.74),
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,estimate,−1.98,***
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,se,(0.71),
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,estimate,−2.11,**
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,estimate,−0.20,
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,estimate,−0.38,
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,se,(0.61),
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,estimate,−2.20,***
-tableA2,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,se,(0.79),
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,estimate,−2.10,***
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,estimate,−2.37,**
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,estimate,−0.15,
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,se,(0.64),
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,estimate,1.65,***
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,se,(0.56),
-tableA2,B. Runner-days and runner-weeks,14,+ daily maximum dew point,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,estimate,−1.59,**
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,se,(0.66),
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,2,estimate,,
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,3,estimate,,
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,estimate,2.33,***
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,se,(0.51),
-tableA2,B. Runner-days and runner-weeks,15,+ sunrise and sunset,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,estimate,−1.77,***
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,se,(0.67),
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,estimate,−1.99,**
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,se,(0.99),
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,estimate,−0.05,
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,se,(0.65),
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,estimate,1.36,**
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,se,(0.56),
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,estimate,−2.14,***
-tableA2,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,se,(0.73),
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,estimate,−1.86,***
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,se,(0.52),
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,estimate,−2.75,***
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,se,(1.03),
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,estimate,−0.19,
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,estimate,2.39,***
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,se,(0.40),
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,estimate,−1.87,**
-tableA2,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,se,(0.85),
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,estimate,−1.72,**
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,estimate,−2.01,*
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,se,(1.03),
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,estimate,−0.10,
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,se,(0.70),
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,estimate,1.27,**
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,se,(0.58),
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,estimate,−2.13,***
-tableA2,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,se,(0.77),
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,estimate,−2.08,
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,1,se,(1.36),
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,estimate,−2.19,
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,2,se,(1.98),
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,estimate,−0.89,
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,3,se,(1.12),
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,estimate,1.79,**
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,4,se,(0.86),
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,estimate,−2.55,*
-tableA2,B. Runner-days and runner-weeks,19,Usual location only,5,se,(1.38),
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,estimate,−2.10,***
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,1,se,(0.68),
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,estimate,−2.50,**
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,2,se,(1.04),
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,estimate,0.28,
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,3,se,(0.77),
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,estimate,1.90,***
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,4,se,(0.57),
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,estimate,−1.68,**
-tableA2,B. Runner-days and runner-weeks,20,Equal weight per runner,5,se,(0.76),
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,1,estimate,,
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,estimate,−1.85,*
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,se,(1.02),
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,estimate,0.16,
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,se,(0.65),
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,4,estimate,,
-tableA2,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,5,estimate,,
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,estimate,−1.54,**
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,se,(0.62),
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,2,estimate,,
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,3,estimate,,
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,estimate,2.14,***
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,se,(0.62),
-tableA2,B. Runner-days and runner-weeks,22,Restricted cubic spline,5,estimate,,
+table1,,1,"Start time, minutes",1,estimate,−131.6,***
+table1,,1,"Start time, minutes",2,estimate,−145.7,***
+table1,,1,"Start time, minutes",3,estimate,−31.5,***
+table1,,1,"Start time, minutes",4,estimate,−30.5,***
+table1,,1,"Start time, minutes",1,se,(29.0),
+table1,,1,"Start time, minutes",2,se,(29.4),
+table1,,1,"Start time, minutes",3,se,(11.1),
+table1,,1,"Start time, minutes",4,se,(11.1),
+table1,,2,"Start before 09:00, pp",1,estimate,32.4,***
+table1,,2,"Start before 09:00, pp",2,estimate,34.3,***
+table1,,2,"Start before 09:00, pp",3,estimate,11.7,***
+table1,,2,"Start before 09:00, pp",4,estimate,11.6,***
+table1,,2,"Start before 09:00, pp",1,se,(3.8),
+table1,,2,"Start before 09:00, pp",2,se,(3.8),
+table1,,2,"Start before 09:00, pp",3,se,(1.4),
+table1,,2,"Start before 09:00, pp",4,se,(1.4),
+table1,,3,"Start at or after 19:00, pp",1,estimate,3.7,
+table1,,3,"Start at or after 19:00, pp",2,estimate,2.8,
+table1,,3,"Start at or after 19:00, pp",3,estimate,8.2,***
+table1,,3,"Start at or after 19:00, pp",4,estimate,8.2,***
+table1,,3,"Start at or after 19:00, pp",1,se,(2.7),
+table1,,3,"Start at or after 19:00, pp",2,se,(2.8),
+table1,,3,"Start at or after 19:00, pp",3,se,(1.8),
+table1,,3,"Start at or after 19:00, pp",4,se,(1.8),
+table1,,4,"Gap below the maximum, °C",1,estimate,3.62,***
+table1,,4,"Gap below the maximum, °C",2,estimate,3.83,***
+table1,,4,"Gap below the maximum, °C",3,estimate,3.07,***
+table1,,4,"Gap below the maximum, °C",4,estimate,3.06,***
+table1,,4,"Gap below the maximum, °C",1,se,(0.25),
+table1,,4,"Gap below the maximum, °C",2,se,(0.26),
+table1,,4,"Gap below the maximum, °C",3,se,(0.13),
+table1,,4,"Gap below the maximum, °C",4,se,(0.13),
+table1,,5,At a fixed start hour,1,estimate,1.94,***
+table1,,5,At a fixed start hour,2,estimate,2.10,***
+table1,,5,At a fixed start hour,3,estimate,2.34,***
+table1,,5,At a fixed start hour,4,estimate,2.33,***
+table1,,5,At a fixed start hour,1,se,(0.13),
+table1,,5,At a fixed start hour,2,se,(0.14),
+table1,,5,At a fixed start hour,3,se,(0.11),
+table1,,5,At a fixed start hour,4,se,(0.11),
+table1,,6,Due to the start hour,1,estimate,1.68,***
+table1,,6,Due to the start hour,2,estimate,1.73,***
+table1,,6,Due to the start hour,3,estimate,0.73,***
+table1,,6,Due to the start hour,4,estimate,0.72,***
+table1,,6,Due to the start hour,1,se,(0.19),
+table1,,6,Due to the start hour,2,se,(0.19),
+table1,,6,Due to the start hour,3,se,(0.07),
+table1,,6,Due to the start hour,4,se,(0.07),
+table1,,7,"Rank within the day, pctl.",1,estimate,−20.0,***
+table1,,7,"Rank within the day, pctl.",2,estimate,−21.2,***
+table1,,7,"Rank within the day, pctl.",3,estimate,−11.9,***
+table1,,7,"Rank within the day, pctl.",4,estimate,−11.8,***
+table1,,7,"Rank within the day, pctl.",1,se,(2.1),
+table1,,7,"Rank within the day, pctl.",2,se,(2.1),
+table1,,7,"Rank within the day, pctl.",3,se,(1.0),
+table1,,7,"Rank within the day, pctl.",4,se,(1.0),
+table1,,8,"Median speed, m/s",1,estimate,−0.454,***
+table1,,8,"Median speed, m/s",2,estimate,−0.481,***
+table1,,8,"Median speed, m/s",3,estimate,−0.067,***
+table1,,8,"Median speed, m/s",4,estimate,−0.064,***
+table1,,8,"Median speed, m/s",1,se,(0.050),
+table1,,8,"Median speed, m/s",2,se,(0.050),
+table1,,8,"Median speed, m/s",3,se,(0.020),
+table1,,8,"Median speed, m/s",4,se,(0.019),
+table1,,9,"Duration, %",1,estimate,12.9,*
+table1,,9,"Duration, %",2,estimate,13.6,*
+table1,,9,"Duration, %",3,estimate,−4.8,*
+table1,,9,"Duration, %",4,estimate,−5.3,*
+table1,,9,"Duration, %",1,se,(7.3),
+table1,,9,"Duration, %",2,se,(7.8),
+table1,,9,"Duration, %",3,se,(2.8),
+table1,,9,"Duration, %",4,se,(2.7),
+table1,,10,"Distance, %",1,estimate,−3.2,
+table1,,10,"Distance, %",2,estimate,−3.3,
+table1,,10,"Distance, %",3,estimate,−6.9,**
+table1,,10,"Distance, %",4,estimate,−7.2,***
+table1,,10,"Distance, %",1,se,(6.1),
+table1,,10,"Distance, %",2,se,(6.5),
+table1,,10,"Distance, %",3,se,(2.6),
+table1,,10,"Distance, %",4,se,(2.6),
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,estimate,−1.75,
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,estimate,−1.83,
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,estimate,−1.67,**
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,estimate,−1.72,**
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,1,se,(1.13),
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,2,se,(1.18),
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,3,se,(0.67),
+table2,"A. Recorded a run with heart-rate data, percentage points",1,Same day,4,se,(0.67),
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,estimate,−2.19,
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,estimate,−2.36,
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,estimate,−1.90,**
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,estimate,−1.95,***
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",1,se,(1.63),
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",2,se,(1.72),
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",3,se,(0.74),
+table2,"A. Recorded a run with heart-rate data, percentage points",2,"Same day, any recorded run",4,se,(0.73),
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,estimate,−0.97,*
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,estimate,−1.69,***
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,estimate,−1.58,***
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,estimate,−1.59,***
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,1,se,(0.56),
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,2,se,(0.57),
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,3,se,(0.56),
+table2,"A. Recorded a run with heart-rate data, percentage points",3,Distributed lags: hot day,4,se,(0.56),
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,1,estimate,−0.63,
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,2,estimate,0.40,
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,3,estimate,−0.37,
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,4,estimate,−0.42,
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,1,se,(1.08),
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,2,se,(1.08),
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,3,se,(0.89),
+table2,"A. Recorded a run with heart-rate data, percentage points",4,following seven days,4,se,(0.89),
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",1,estimate,−1.59,
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",2,estimate,−1.29,
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",3,estimate,−1.94,*
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",4,estimate,−2.01,**
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",1,se,(1.16),
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",2,se,(1.17),
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",3,se,(1.00),
+table2,"A. Recorded a run with heart-rate data, percentage points",5,"cumulative, days 0 to 7",4,se,(1.00),
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,1,estimate,0.61,
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,2,estimate,0.19,
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,3,estimate,−0.07,
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,4,estimate,−0.10,
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,1,se,(0.75),
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,2,se,(0.75),
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,3,se,(0.64),
+table2,"A. Recorded a run with heart-rate data, percentage points",6,three days before,4,se,(0.64),
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",1,estimate,0.000,
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",2,estimate,0.014,
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",3,estimate,0.051,
+table2,"A. Recorded a run with heart-rate data, percentage points",7,"joint test of the leads, $p$",4,estimate,0.061,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,estimate,−0.39,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,estimate,−0.43,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,estimate,−2.00,***
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,estimate,−2.13,***
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,1,se,(1.01),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,2,se,(1.03),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,3,se,(0.74),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",8,Minutes run,4,se,(0.74),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,estimate,−0.35,**
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,estimate,−0.37,**
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,estimate,−0.43,***
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,estimate,−0.45,***
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,1,se,(0.16),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,se,(0.17),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,se,(0.12),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,se,(0.12),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,estimate,−0.012,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,estimate,−0.013,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,estimate,−0.015,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,estimate,−0.017,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,se,(0.014),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,se,(0.014),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,se,(0.010),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,se,(0.010),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,estimate,−0.011,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,estimate,−0.018,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,estimate,0.037,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,estimate,0.029,
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,se,(0.056),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,se,(0.058),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,se,(0.024),
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,4,se,(0.024),
+table3,,1,Any workout,1,estimate,0.50,
+table3,,1,Any workout,2,estimate,−0.19,
+table3,,1,Any workout,3,estimate,0.56,
+table3,,1,Any workout,4,estimate,0.39,
+table3,,1,Any workout,1,se,(1.77),
+table3,,1,Any workout,2,se,(1.86),
+table3,,1,Any workout,3,se,(0.78),
+table3,,1,Any workout,4,se,(0.78),
+table3,,2,"Outdoor run, any record",1,estimate,−2.33,
+table3,,2,"Outdoor run, any record",2,estimate,−2.51,
+table3,,2,"Outdoor run, any record",3,estimate,−1.97,***
+table3,,2,"Outdoor run, any record",4,estimate,−2.02,***
+table3,,2,"Outdoor run, any record",1,se,(1.64),
+table3,,2,"Outdoor run, any record",2,se,(1.72),
+table3,,2,"Outdoor run, any record",3,se,(0.74),
+table3,,2,"Outdoor run, any record",4,se,(0.74),
+table3,,3,Treadmill run,1,estimate,−0.03,
+table3,,3,Treadmill run,2,estimate,0.00,
+table3,,3,Treadmill run,3,estimate,−0.11,
+table3,,3,Treadmill run,4,estimate,−0.13,
+table3,,3,Treadmill run,1,se,(0.11),
+table3,,3,Treadmill run,2,se,(0.11),
+table3,,3,Treadmill run,3,se,(0.09),
+table3,,3,Treadmill run,4,se,(0.09),
+table3,,4,Outdoor ride,1,estimate,2.32,
+table3,,4,Outdoor ride,2,estimate,1.79,
+table3,,4,Outdoor ride,3,estimate,1.34,**
+table3,,4,Outdoor ride,4,estimate,1.27,**
+table3,,4,Outdoor ride,1,se,(1.99),
+table3,,4,Outdoor ride,2,se,(2.14),
+table3,,4,Outdoor ride,3,se,(0.56),
+table3,,4,Outdoor ride,4,se,(0.56),
+table3,,5,Logged as recreation,1,estimate,2.74,
+table3,,5,Logged as recreation,2,estimate,2.27,
+table3,,5,Logged as recreation,3,estimate,0.83,
+table3,,5,Logged as recreation,4,estimate,0.74,
+table3,,5,Logged as recreation,1,se,(1.84),
+table3,,5,Logged as recreation,2,se,(1.97),
+table3,,5,Logged as recreation,3,se,(0.53),
+table3,,5,Logged as recreation,4,se,(0.53),
+table3,,6,Logged as transport,1,estimate,−0.46,
+table3,,6,Logged as transport,2,estimate,−0.56,
+table3,,6,Logged as transport,3,estimate,0.55,*
+table3,,6,Logged as transport,4,estimate,0.57,**
+table3,,6,Logged as transport,1,se,(0.66),
+table3,,6,Logged as transport,2,se,(0.69),
+table3,,6,Logged as transport,3,se,(0.29),
+table3,,6,Logged as transport,4,se,(0.29),
+table3,,7,Indoor cycling,1,estimate,1.06,**
+table3,,7,Indoor cycling,2,estimate,1.06,**
+table3,,7,Indoor cycling,3,estimate,0.65,***
+table3,,7,Indoor cycling,4,estimate,0.63,***
+table3,,7,Indoor cycling,1,se,(0.46),
+table3,,7,Indoor cycling,2,se,(0.47),
+table3,,7,Indoor cycling,3,se,(0.17),
+table3,,7,Indoor cycling,4,se,(0.17),
+table3,,8,Walking or hiking,1,estimate,−0.25,
+table3,,8,Walking or hiking,2,estimate,−0.35,
+table3,,8,Walking or hiking,3,estimate,0.25,
+table3,,8,Walking or hiking,4,estimate,0.20,
+table3,,8,Walking or hiking,1,se,(1.18),
+table3,,8,Walking or hiking,2,se,(1.22),
+table3,,8,Walking or hiking,3,se,(0.46),
+table3,,8,Walking or hiking,4,se,(0.46),
+table3,,9,Swimming,1,estimate,0.14,
+table3,,9,Swimming,2,estimate,−0.07,
+table3,,9,Swimming,3,estimate,0.41,**
+table3,,9,Swimming,4,estimate,0.34,*
+table3,,9,Swimming,1,se,(0.55),
+table3,,9,Swimming,2,se,(0.58),
+table3,,9,Swimming,3,se,(0.20),
+table3,,9,Swimming,4,se,(0.19),
+table3,,10,Indoor training,1,estimate,−0.19,
+table3,,10,Indoor training,2,estimate,−0.20,
+table3,,10,Indoor training,3,estimate,0.15,
+table3,,10,Indoor training,4,estimate,0.12,
+table3,,10,Indoor training,1,se,(0.49),
+table3,,10,Indoor training,2,se,(0.51),
+table3,,10,Indoor training,3,se,(0.27),
+table3,,10,Indoor training,4,se,(0.27),
+table3,,11,Any indoor session,1,estimate,0.89,
+table3,,11,Any indoor session,2,estimate,0.90,
+table3,,11,Any indoor session,3,estimate,0.61,*
+table3,,11,Any indoor session,4,estimate,0.54,
+table3,,11,Any indoor session,1,se,(0.66),
+table3,,11,Any indoor session,2,se,(0.68),
+table3,,11,Any indoor session,3,se,(0.34),
+table3,,11,Any indoor session,4,se,(0.34),
+tableS2,A. Runs,1,"Start time, minutes",1,estimate,−16.8,***
+tableS2,A. Runs,1,"Start time, minutes",2,estimate,−31.2,***
+tableS2,A. Runs,1,"Start time, minutes",3,estimate,−25.4,**
+tableS2,A. Runs,1,"Start time, minutes",4,estimate,−30.5,***
+tableS2,A. Runs,1,"Start time, minutes",1,se,(6.4),
+tableS2,A. Runs,1,"Start time, minutes",2,se,(11.1),
+tableS2,A. Runs,1,"Start time, minutes",3,se,(11.5),
+tableS2,A. Runs,1,"Start time, minutes",4,se,(11.1),
+tableS2,A. Runs,2,"Start before 09:00, pp",1,estimate,7.2,***
+tableS2,A. Runs,2,"Start before 09:00, pp",2,estimate,11.7,***
+tableS2,A. Runs,2,"Start before 09:00, pp",3,estimate,11.0,***
+tableS2,A. Runs,2,"Start before 09:00, pp",4,estimate,11.6,***
+tableS2,A. Runs,2,"Start before 09:00, pp",1,se,(0.9),
+tableS2,A. Runs,2,"Start before 09:00, pp",2,se,(1.4),
+tableS2,A. Runs,2,"Start before 09:00, pp",3,se,(1.4),
+tableS2,A. Runs,2,"Start before 09:00, pp",4,se,(1.4),
+tableS2,A. Runs,3,"Start at or after 19:00, pp",1,estimate,4.9,***
+tableS2,A. Runs,3,"Start at or after 19:00, pp",2,estimate,8.2,***
+tableS2,A. Runs,3,"Start at or after 19:00, pp",3,estimate,8.4,***
+tableS2,A. Runs,3,"Start at or after 19:00, pp",4,estimate,8.2,***
+tableS2,A. Runs,3,"Start at or after 19:00, pp",1,se,(0.9),
+tableS2,A. Runs,3,"Start at or after 19:00, pp",2,se,(1.8),
+tableS2,A. Runs,3,"Start at or after 19:00, pp",3,se,(1.9),
+tableS2,A. Runs,3,"Start at or after 19:00, pp",4,se,(1.8),
+tableS2,A. Runs,4,"Gap below the maximum, °C",1,estimate,1.66,***
+tableS2,A. Runs,4,"Gap below the maximum, °C",2,estimate,3.17,***
+tableS2,A. Runs,4,"Gap below the maximum, °C",3,estimate,2.55,***
+tableS2,A. Runs,4,"Gap below the maximum, °C",4,estimate,3.06,***
+tableS2,A. Runs,4,"Gap below the maximum, °C",1,se,(0.08),
+tableS2,A. Runs,4,"Gap below the maximum, °C",2,se,(0.14),
+tableS2,A. Runs,4,"Gap below the maximum, °C",3,se,(0.14),
+tableS2,A. Runs,4,"Gap below the maximum, °C",4,se,(0.13),
+tableS2,A. Runs,5,At a fixed start hour,1,estimate,1.23,***
+tableS2,A. Runs,5,At a fixed start hour,2,estimate,2.44,***
+tableS2,A. Runs,5,At a fixed start hour,3,estimate,1.85,***
+tableS2,A. Runs,5,At a fixed start hour,4,estimate,2.33,***
+tableS2,A. Runs,5,At a fixed start hour,1,se,(0.07),
+tableS2,A. Runs,5,At a fixed start hour,2,se,(0.12),
+tableS2,A. Runs,5,At a fixed start hour,3,se,(0.11),
+tableS2,A. Runs,5,At a fixed start hour,4,se,(0.11),
+tableS2,A. Runs,6,Due to the start hour,1,estimate,0.43,***
+tableS2,A. Runs,6,Due to the start hour,2,estimate,0.73,***
+tableS2,A. Runs,6,Due to the start hour,3,estimate,0.70,***
+tableS2,A. Runs,6,Due to the start hour,4,estimate,0.72,***
+tableS2,A. Runs,6,Due to the start hour,1,se,(0.04),
+tableS2,A. Runs,6,Due to the start hour,2,se,(0.07),
+tableS2,A. Runs,6,Due to the start hour,3,se,(0.07),
+tableS2,A. Runs,6,Due to the start hour,4,se,(0.07),
+tableS2,A. Runs,7,"Rank within the day, pctl.",1,estimate,−7.2,***
+tableS2,A. Runs,7,"Rank within the day, pctl.",2,estimate,−11.3,***
+tableS2,A. Runs,7,"Rank within the day, pctl.",3,estimate,−11.8,***
+tableS2,A. Runs,7,"Rank within the day, pctl.",4,estimate,−11.8,***
+tableS2,A. Runs,7,"Rank within the day, pctl.",1,se,(0.6),
+tableS2,A. Runs,7,"Rank within the day, pctl.",2,se,(1.0),
+tableS2,A. Runs,7,"Rank within the day, pctl.",3,se,(1.0),
+tableS2,A. Runs,7,"Rank within the day, pctl.",4,se,(1.0),
+tableS2,A. Runs,8,"Median speed, m/s",1,estimate,−0.051,***
+tableS2,A. Runs,8,"Median speed, m/s",2,estimate,−0.060,***
+tableS2,A. Runs,8,"Median speed, m/s",3,estimate,−0.074,***
+tableS2,A. Runs,8,"Median speed, m/s",4,estimate,−0.064,***
+tableS2,A. Runs,8,"Median speed, m/s",1,se,(0.012),
+tableS2,A. Runs,8,"Median speed, m/s",2,se,(0.019),
+tableS2,A. Runs,8,"Median speed, m/s",3,se,(0.020),
+tableS2,A. Runs,8,"Median speed, m/s",4,se,(0.019),
+tableS2,A. Runs,9,"Duration, %",1,estimate,0.6,
+tableS2,A. Runs,9,"Duration, %",2,estimate,−5.4,*
+tableS2,A. Runs,9,"Duration, %",3,estimate,−5.6,*
+tableS2,A. Runs,9,"Duration, %",4,estimate,−5.3,*
+tableS2,A. Runs,9,"Duration, %",1,se,(2.1),
+tableS2,A. Runs,9,"Duration, %",2,se,(2.7),
+tableS2,A. Runs,9,"Duration, %",3,se,(2.8),
+tableS2,A. Runs,9,"Duration, %",4,se,(2.7),
+tableS2,A. Runs,10,"Distance, %",1,estimate,−0.8,
+tableS2,A. Runs,10,"Distance, %",2,estimate,−7.2,***
+tableS2,A. Runs,10,"Distance, %",3,estimate,−7.8,***
+tableS2,A. Runs,10,"Distance, %",4,estimate,−7.2,***
+tableS2,A. Runs,10,"Distance, %",1,se,(1.9),
+tableS2,A. Runs,10,"Distance, %",2,se,(2.6),
+tableS2,A. Runs,10,"Distance, %",3,se,(2.7),
+tableS2,A. Runs,10,"Distance, %",4,se,(2.6),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,1,estimate,−0.80,*
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,2,estimate,−1.20,*
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,3,estimate,−1.98,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,4,estimate,−1.72,**
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,1,se,(0.43),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,2,se,(0.67),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,3,se,(0.71),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",11,Same day,4,se,(0.67),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,estimate,−0.56,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,estimate,−1.06,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,estimate,−2.39,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,estimate,−1.95,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",1,se,(0.51),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",2,se,(0.73),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",3,se,(0.77),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",12,"Same day, any recorded run",4,se,(0.73),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,estimate,−1.17,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,estimate,−0.98,*
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,estimate,−1.97,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,estimate,−1.59,***
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,1,se,(0.41),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,2,se,(0.57),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,3,se,(0.59),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",13,Distributed lags: hot day,4,se,(0.56),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,1,estimate,0.59,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,2,estimate,−1.10,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,3,estimate,−0.14,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,4,estimate,−0.42,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,1,se,(0.63),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,2,se,(0.89),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,3,se,(0.88),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",14,following seven days,4,se,(0.89),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",1,estimate,−0.59,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",2,estimate,−2.09,**
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",3,estimate,−2.11,**
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",4,estimate,−2.01,**
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",1,se,(0.68),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",2,se,(1.00),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",3,se,(1.02),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",15,"cumulative, days 0 to 7",4,se,(1.00),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,1,estimate,0.03,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,2,estimate,0.39,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,3,estimate,−0.20,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,4,estimate,−0.10,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,1,se,(0.43),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,2,se,(0.64),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,3,se,(0.64),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",16,three days before,4,se,(0.64),
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",1,estimate,,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",2,estimate,0.009,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",3,estimate,0.116,
+tableS2,"B. Recorded a run with heart-rate data, percentage points",17,"joint test of the leads, $p$",4,estimate,0.061,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,1,estimate,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,estimate,−2.08,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,estimate,−2.20,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,estimate,−2.13,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,1,se,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,2,se,(0.72),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,3,se,(0.79),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",18,Minutes run,4,se,(0.74),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,1,estimate,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,estimate,−0.44,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,estimate,−0.47,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,estimate,−0.45,***
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,1,se,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,se,(0.12),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,se,(0.13),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,se,(0.12),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,1,estimate,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,estimate,−0.016,*
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,estimate,−0.017,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,estimate,−0.017,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,1,se,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,se,(0.010),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,se,(0.011),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,se,(0.010),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,1,estimate,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,estimate,0.051,**
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,estimate,0.021,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,estimate,0.029,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,1,se,,
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,se,(0.023),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,se,(0.026),
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,se,(0.024),
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,estimate,1.52,***
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,estimate,2.11,***
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,estimate,−1.07,
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,estimate,0.39,
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,1,se,(0.57),
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,2,se,(0.78),
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,3,se,(0.83),
+tableS2,"D. Logged at least one workout of each type, percentage points",22,Any workout,4,se,(0.78),
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,estimate,−0.63,
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,estimate,−1.14,
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,estimate,−2.46,***
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,estimate,−2.02,***
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",1,se,(0.52),
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",2,se,(0.73),
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",3,se,(0.77),
+tableS2,"D. Logged at least one workout of each type, percentage points",23,"Outdoor run, any record",4,se,(0.74),
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,estimate,−0.10,
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,estimate,−0.18,*
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,estimate,−0.10,
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,estimate,−0.13,
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,1,se,(0.08),
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,2,se,(0.10),
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,3,se,(0.10),
+tableS2,"D. Logged at least one workout of each type, percentage points",24,Treadmill run,4,se,(0.09),
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,estimate,1.92,***
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,estimate,2.51,***
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,estimate,−0.38,
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,estimate,1.27,**
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,1,se,(0.46),
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,2,se,(0.57),
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,3,se,(0.61),
+tableS2,"D. Logged at least one workout of each type, percentage points",25,Outdoor ride,4,se,(0.56),
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,1,estimate,1.46,***
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,2,estimate,1.88,***
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,3,estimate,−0.84,
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,4,estimate,0.74,
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,1,se,(0.44),
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,2,se,(0.54),
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,3,se,(0.58),
+tableS2,"D. Logged at least one workout of each type, percentage points",26,Logged as recreation,4,se,(0.53),
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,1,estimate,0.54,***
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,2,estimate,0.71,**
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,3,estimate,0.45,
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,4,estimate,0.57,**
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,1,se,(0.19),
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,2,se,(0.28),
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,3,se,(0.32),
+tableS2,"D. Logged at least one workout of each type, percentage points",27,Logged as transport,4,se,(0.29),
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,estimate,0.44,***
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,estimate,0.52,***
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,estimate,0.86,***
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,estimate,0.63,***
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,1,se,(0.14),
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,2,se,(0.17),
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,3,se,(0.20),
+tableS2,"D. Logged at least one workout of each type, percentage points",28,Indoor cycling,4,se,(0.17),
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,estimate,0.22,
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,estimate,0.39,
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,estimate,0.01,
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,estimate,0.20,
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,1,se,(0.28),
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,2,se,(0.46),
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,3,se,(0.50),
+tableS2,"D. Logged at least one workout of each type, percentage points",29,Walking or hiking,4,se,(0.46),
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,estimate,0.31,*
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,estimate,0.35,*
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,estimate,0.25,
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,estimate,0.34,*
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,1,se,(0.16),
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,2,se,(0.19),
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,3,se,(0.22),
+tableS2,"D. Logged at least one workout of each type, percentage points",30,Swimming,4,se,(0.19),
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,estimate,−0.05,
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,estimate,0.06,
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,estimate,0.22,
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,estimate,0.12,
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,1,se,(0.16),
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,2,se,(0.27),
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,3,se,(0.30),
+tableS2,"D. Logged at least one workout of each type, percentage points",31,Indoor training,4,se,(0.27),
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,estimate,0.25,
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,estimate,0.36,
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,estimate,0.85,**
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,estimate,0.54,
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,1,se,(0.23),
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,2,se,(0.34),
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,3,se,(0.37),
+tableS2,"D. Logged at least one workout of each type, percentage points",32,Any indoor session,4,se,(0.34),
+tableS3,A. Runs,1,Main specification,1,estimate,−30.5,***
+tableS3,A. Runs,1,Main specification,1,se,(11.1),
+tableS3,A. Runs,1,Main specification,2,estimate,11.6,***
+tableS3,A. Runs,1,Main specification,2,se,(1.4),
+tableS3,A. Runs,1,Main specification,3,estimate,8.2,***
+tableS3,A. Runs,1,Main specification,3,se,(1.8),
+tableS3,A. Runs,1,Main specification,4,estimate,3.06,***
+tableS3,A. Runs,1,Main specification,4,se,(0.13),
+tableS3,A. Runs,1,Main specification,5,estimate,−0.064,***
+tableS3,A. Runs,1,Main specification,5,se,(0.019),
+tableS3,A. Runs,2,+ wind and solar radiation,1,estimate,−25.4,**
+tableS3,A. Runs,2,+ wind and solar radiation,1,se,(11.5),
+tableS3,A. Runs,2,+ wind and solar radiation,2,estimate,11.0,***
+tableS3,A. Runs,2,+ wind and solar radiation,2,se,(1.4),
+tableS3,A. Runs,2,+ wind and solar radiation,3,estimate,8.4,***
+tableS3,A. Runs,2,+ wind and solar radiation,3,se,(1.9),
+tableS3,A. Runs,2,+ wind and solar radiation,4,estimate,2.55,***
+tableS3,A. Runs,2,+ wind and solar radiation,4,se,(0.14),
+tableS3,A. Runs,2,+ wind and solar radiation,5,estimate,−0.074,***
+tableS3,A. Runs,2,+ wind and solar radiation,5,se,(0.020),
+tableS3,A. Runs,3,+ daily maximum dew point,1,estimate,−27.9,**
+tableS3,A. Runs,3,+ daily maximum dew point,1,se,(11.2),
+tableS3,A. Runs,3,+ daily maximum dew point,2,estimate,10.5,***
+tableS3,A. Runs,3,+ daily maximum dew point,2,se,(1.4),
+tableS3,A. Runs,3,+ daily maximum dew point,3,estimate,7.9,***
+tableS3,A. Runs,3,+ daily maximum dew point,3,se,(1.7),
+tableS3,A. Runs,3,+ daily maximum dew point,4,estimate,3.76,***
+tableS3,A. Runs,3,+ daily maximum dew point,4,se,(0.15),
+tableS3,A. Runs,3,+ daily maximum dew point,5,estimate,−0.049,**
+tableS3,A. Runs,3,+ daily maximum dew point,5,se,(0.020),
+tableS3,A. Runs,4,+ sunrise and sunset,1,estimate,−26.4,**
+tableS3,A. Runs,4,+ sunrise and sunset,1,se,(10.7),
+tableS3,A. Runs,4,+ sunrise and sunset,2,estimate,11.1,***
+tableS3,A. Runs,4,+ sunrise and sunset,2,se,(1.3),
+tableS3,A. Runs,4,+ sunrise and sunset,3,estimate,8.5,***
+tableS3,A. Runs,4,+ sunrise and sunset,3,se,(1.7),
+tableS3,A. Runs,4,+ sunrise and sunset,4,estimate,3.12,***
+tableS3,A. Runs,4,+ sunrise and sunset,4,se,(0.14),
+tableS3,A. Runs,4,+ sunrise and sunset,5,estimate,−0.040,**
+tableS3,A. Runs,4,+ sunrise and sunset,5,se,(0.019),
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,1,estimate,−27.1,**
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,1,se,(11.4),
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,2,estimate,11.4,***
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,2,se,(1.4),
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,3,estimate,8.7,***
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,3,se,(1.8),
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,4,estimate,3.02,***
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,4,se,(0.14),
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,5,estimate,−0.063,***
+tableS3,A. Runs,5,Calendar-month effects by hemisphere,5,se,(0.020),
+tableS3,A. Runs,6,Runner-specific seasonal cycles,1,estimate,−23.2,***
+tableS3,A. Runs,6,Runner-specific seasonal cycles,1,se,(8.7),
+tableS3,A. Runs,6,Runner-specific seasonal cycles,2,estimate,8.3,***
+tableS3,A. Runs,6,Runner-specific seasonal cycles,2,se,(1.3),
+tableS3,A. Runs,6,Runner-specific seasonal cycles,3,estimate,5.3,***
+tableS3,A. Runs,6,Runner-specific seasonal cycles,3,se,(1.5),
+tableS3,A. Runs,6,Runner-specific seasonal cycles,4,estimate,3.16,***
+tableS3,A. Runs,6,Runner-specific seasonal cycles,4,se,(0.13),
+tableS3,A. Runs,6,Runner-specific seasonal cycles,5,estimate,−0.053,***
+tableS3,A. Runs,6,Runner-specific seasonal cycles,5,se,(0.015),
+tableS3,A. Runs,7,"Two-way clustering, runner and date",1,estimate,−30.5,***
+tableS3,A. Runs,7,"Two-way clustering, runner and date",1,se,(11.2),
+tableS3,A. Runs,7,"Two-way clustering, runner and date",2,estimate,11.6,***
+tableS3,A. Runs,7,"Two-way clustering, runner and date",2,se,(1.4),
+tableS3,A. Runs,7,"Two-way clustering, runner and date",3,estimate,8.2,***
+tableS3,A. Runs,7,"Two-way clustering, runner and date",3,se,(1.8),
+tableS3,A. Runs,7,"Two-way clustering, runner and date",4,estimate,3.06,***
+tableS3,A. Runs,7,"Two-way clustering, runner and date",4,se,(0.14),
+tableS3,A. Runs,7,"Two-way clustering, runner and date",5,estimate,−0.064,***
+tableS3,A. Runs,7,"Two-way clustering, runner and date",5,se,(0.020),
+tableS3,A. Runs,8,Runner-by-grid-cell effects,1,estimate,−26.0,**
+tableS3,A. Runs,8,Runner-by-grid-cell effects,1,se,(10.3),
+tableS3,A. Runs,8,Runner-by-grid-cell effects,2,estimate,9.9,***
+tableS3,A. Runs,8,Runner-by-grid-cell effects,2,se,(1.2),
+tableS3,A. Runs,8,Runner-by-grid-cell effects,3,estimate,8.7,***
+tableS3,A. Runs,8,Runner-by-grid-cell effects,3,se,(1.8),
+tableS3,A. Runs,8,Runner-by-grid-cell effects,4,estimate,3.13,***
+tableS3,A. Runs,8,Runner-by-grid-cell effects,4,se,(0.13),
+tableS3,A. Runs,8,Runner-by-grid-cell effects,5,estimate,−0.071,***
+tableS3,A. Runs,8,Runner-by-grid-cell effects,5,se,(0.015),
+tableS3,A. Runs,9,Usual location only,1,estimate,−27.7,**
+tableS3,A. Runs,9,Usual location only,1,se,(10.9),
+tableS3,A. Runs,9,Usual location only,2,estimate,9.8,***
+tableS3,A. Runs,9,Usual location only,2,se,(1.5),
+tableS3,A. Runs,9,Usual location only,3,estimate,7.3,***
+tableS3,A. Runs,9,Usual location only,3,se,(1.8),
+tableS3,A. Runs,9,Usual location only,4,estimate,3.10,***
+tableS3,A. Runs,9,Usual location only,4,se,(0.15),
+tableS3,A. Runs,9,Usual location only,5,estimate,−0.063,***
+tableS3,A. Runs,9,Usual location only,5,se,(0.017),
+tableS3,A. Runs,10,Equal weight per runner,1,estimate,−72.2,***
+tableS3,A. Runs,10,Equal weight per runner,1,se,(15.5),
+tableS3,A. Runs,10,Equal weight per runner,2,estimate,15.7,***
+tableS3,A. Runs,10,Equal weight per runner,2,se,(2.1),
+tableS3,A. Runs,10,Equal weight per runner,3,estimate,4.7,**
+tableS3,A. Runs,10,Equal weight per runner,3,se,(2.0),
+tableS3,A. Runs,10,Equal weight per runner,4,estimate,3.19,***
+tableS3,A. Runs,10,Equal weight per runner,4,se,(0.15),
+tableS3,A. Runs,10,Equal weight per runner,5,estimate,−0.116,***
+tableS3,A. Runs,10,Equal weight per runner,5,se,(0.029),
+tableS3,A. Runs,11,Restricted cubic spline,1,estimate,−29.5,***
+tableS3,A. Runs,11,Restricted cubic spline,1,se,(10.1),
+tableS3,A. Runs,11,Restricted cubic spline,2,estimate,11.6,***
+tableS3,A. Runs,11,Restricted cubic spline,2,se,(1.2),
+tableS3,A. Runs,11,Restricted cubic spline,3,estimate,7.7,***
+tableS3,A. Runs,11,Restricted cubic spline,3,se,(1.4),
+tableS3,A. Runs,11,Restricted cubic spline,4,estimate,3.14,***
+tableS3,A. Runs,11,Restricted cubic spline,4,se,(0.13),
+tableS3,A. Runs,11,Restricted cubic spline,5,estimate,−0.051,***
+tableS3,A. Runs,11,Restricted cubic spline,5,se,(0.016),
+tableS3,B. Runner-days and runner-weeks,12,Main specification,1,estimate,−1.72,**
+tableS3,B. Runner-days and runner-weeks,12,Main specification,1,se,(0.67),
+tableS3,B. Runner-days and runner-weeks,12,Main specification,2,estimate,−2.01,**
+tableS3,B. Runner-days and runner-weeks,12,Main specification,2,se,(1.00),
+tableS3,B. Runner-days and runner-weeks,12,Main specification,3,estimate,−0.10,
+tableS3,B. Runner-days and runner-weeks,12,Main specification,3,se,(0.64),
+tableS3,B. Runner-days and runner-weeks,12,Main specification,4,estimate,1.27,**
+tableS3,B. Runner-days and runner-weeks,12,Main specification,4,se,(0.56),
+tableS3,B. Runner-days and runner-weeks,12,Main specification,5,estimate,−2.13,***
+tableS3,B. Runner-days and runner-weeks,12,Main specification,5,se,(0.74),
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,estimate,−1.98,***
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,1,se,(0.71),
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,estimate,−2.11,**
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,2,se,(1.02),
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,estimate,−0.20,
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,3,se,(0.64),
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,estimate,−0.38,
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,4,se,(0.61),
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,estimate,−2.20,***
+tableS3,B. Runner-days and runner-weeks,13,+ wind and solar radiation,5,se,(0.79),
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,estimate,−2.10,***
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,1,se,(0.68),
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,estimate,−2.37,**
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,2,se,(1.02),
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,estimate,−0.15,
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,3,se,(0.64),
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,estimate,1.65,***
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,4,se,(0.56),
+tableS3,B. Runner-days and runner-weeks,14,+ daily maximum dew point,5,estimate,,
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,estimate,−1.59,**
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,1,se,(0.66),
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,2,estimate,,
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,3,estimate,,
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,estimate,2.33,***
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,4,se,(0.51),
+tableS3,B. Runner-days and runner-weeks,15,+ sunrise and sunset,5,estimate,,
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,estimate,−1.77,***
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,1,se,(0.67),
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,estimate,−1.99,**
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,2,se,(0.99),
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,estimate,−0.05,
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,3,se,(0.65),
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,estimate,1.36,**
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,4,se,(0.56),
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,estimate,−2.14,***
+tableS3,B. Runner-days and runner-weeks,16,Calendar-month effects by hemisphere,5,se,(0.73),
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,estimate,−1.86,***
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,1,se,(0.52),
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,estimate,−2.75,***
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,2,se,(1.03),
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,estimate,−0.19,
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,3,se,(0.68),
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,estimate,2.39,***
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,4,se,(0.40),
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,estimate,−1.87,**
+tableS3,B. Runner-days and runner-weeks,17,Runner-specific seasonal cycles,5,se,(0.85),
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,estimate,−1.72,**
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",1,se,(0.68),
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,estimate,−2.01,*
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",2,se,(1.03),
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,estimate,−0.10,
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",3,se,(0.70),
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,estimate,1.27,**
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",4,se,(0.58),
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,estimate,−2.13,***
+tableS3,B. Runner-days and runner-weeks,18,"Two-way clustering, runner and date",5,se,(0.77),
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,1,estimate,−2.08,
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,1,se,(1.36),
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,2,estimate,−2.19,
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,2,se,(1.98),
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,3,estimate,−0.89,
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,3,se,(1.12),
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,4,estimate,1.79,**
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,4,se,(0.86),
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,5,estimate,−2.55,*
+tableS3,B. Runner-days and runner-weeks,19,Usual location only,5,se,(1.38),
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,1,estimate,−2.10,***
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,1,se,(0.68),
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,2,estimate,−2.50,**
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,2,se,(1.04),
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,3,estimate,0.28,
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,3,se,(0.77),
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,4,estimate,1.90,***
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,4,se,(0.57),
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,5,estimate,−1.68,**
+tableS3,B. Runner-days and runner-weeks,20,Equal weight per runner,5,se,(0.76),
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,1,estimate,,
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,estimate,−1.85,*
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,2,se,(1.02),
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,estimate,0.16,
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,3,se,(0.65),
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,4,estimate,,
+tableS3,B. Runner-days and runner-weeks,21,Precipitation on days $t-7$ to $t+3$,5,estimate,,
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,estimate,−1.54,**
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,1,se,(0.62),
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,2,estimate,,
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,3,estimate,,
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,estimate,2.14,***
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,4,se,(0.62),
+tableS3,B. Runner-days and runner-weeks,22,Restricted cubic spline,5,estimate,,
+tableS4,,1,"Clocks go forward, minutes",1,estimate,19.6,*
+tableS4,,1,"Clocks go forward, minutes",2,estimate,19.6,*
+tableS4,,1,"Clocks go forward, minutes",3,estimate,19.2,*
+tableS4,,1,"Clocks go forward, minutes",1,se,(10.5),
+tableS4,,1,"Clocks go forward, minutes",2,se,(10.5),
+tableS4,,1,"Clocks go forward, minutes",3,se,(10.4),
+tableS4,,2,"Clocks go back, minutes",1,estimate,−21.0,**
+tableS4,,2,"Clocks go back, minutes",2,estimate,−21.3,**
+tableS4,,2,"Clocks go back, minutes",3,estimate,−21.3,**
+tableS4,,2,"Clocks go back, minutes",1,se,(10.1),
+tableS4,,2,"Clocks go back, minutes",2,se,(10.0),
+tableS4,,2,"Clocks go back, minutes",3,se,(10.0),
+tableS4,,3,Share of the clock change followed,1,estimate,0.34,***
+tableS4,,3,Share of the clock change followed,2,estimate,0.34,***
+tableS4,,3,Share of the clock change followed,3,estimate,0.34,***
+tableS4,,3,Share of the clock change followed,1,se,(0.13),
+tableS4,,3,Share of the clock change followed,2,se,(0.13),
+tableS4,,3,Share of the clock change followed,3,se,(0.12),
+tableS4,,4,"$p$-value, share equal to zero",1,estimate,0.007,
+tableS4,,4,"$p$-value, share equal to zero",2,estimate,0.007,
+tableS4,,4,"$p$-value, share equal to zero",3,estimate,0.007,
+tableS4,,5,"$p$-value, share equal to one",1,estimate,<0.001,
+tableS4,,5,"$p$-value, share equal to one",2,estimate,<0.001,
+tableS4,,5,"$p$-value, share equal to one",3,estimate,<0.001,
+tableS4,,6,Sessions,1,estimate,"23,040",
+tableS4,,6,Sessions,2,estimate,"23,040",
+tableS4,,6,Sessions,3,estimate,"23,080",
+tableS4,,7,Runners,1,estimate,660,
+tableS4,,7,Runners,2,estimate,660,
+tableS4,,7,Runners,3,estimate,660,
+tableS4,,8,Time zones,1,estimate,60,
+tableS4,,8,Time zones,2,estimate,60,
+tableS4,,8,Time zones,3,estimate,60,
+tableS4,,9,Clock switches,1,estimate,339,
+tableS4,,9,Clock switches,2,estimate,339,
+tableS4,,9,Clock switches,3,estimate,339,

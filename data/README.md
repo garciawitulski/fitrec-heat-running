@@ -2,8 +2,8 @@
 
 | Directory | Contents |
 |---|---|
-| [aggregate](aggregate/README.md) | Moments of the 293 models, cross-moments of the paired gap models, spline averages by bin, descriptive rates by bin and the Lee-type bounds. The scripts recompute every estimate of the paper from these files. |
-| [published](published/README.md) | The printed values of the paper (table cells, Table 1 and the numbers of the text) used to check the reproduction, and the aggregate series plotted in Figure 1. |
+| [aggregate](aggregate/README.md) | Moments of the 294 models, cross-moments of the paired gap models, spline averages by bin, descriptive rates by bin and the Lee-type bounds. The scripts recompute every estimate of the paper from these files. |
+| [published](published/README.md) | The printed values of the paper (table cells, Table S1 and the numbers of the text) used to check the reproduction, the aggregate series plotted in Figure 1 and the map of Figure S1. |
 | `record_level/` | Not distributed. Place the prepared panels here to run the [record-level scripts](../record_level/README.md). |
 
 The files contain sums, means and cross-products over many runners. They hold no individual runs, runner identifiers, routes or timestamps. Every temperature term of every model is supported by at least 134 runners. Counts of observations are lower bounds rounded down to a multiple of ten, and runner counts are given as the interval between that bound and the smaller of the bound plus nine and the size of the parent cohort (820 runners with runs, also for the clock-change models, and 729 runners in the daily panel).

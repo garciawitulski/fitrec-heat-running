@@ -1,213 +1,113 @@
 macro,style,expr,expr_high,digits
 StartPnfAbs,num,-{E:session/start_minutes/c4|bin_30plus},,1
-StartPnfCIAbs,ci,-{H:session/start_minutes/c4|bin_30plus},-{L:session/start_minutes/c4|bin_30plus},1
 EarlyPnf,num,{E:session/start_before_09/c4|bin_30plus},,1
-EarlyPnfCI,ci,{L:session/start_before_09/c4|bin_30plus},{H:session/start_before_09/c4|bin_30plus},1
 LatePnf,num,{E:session/start_after_19/c4|bin_30plus},,1
-LatePnfCI,ci,{L:session/start_after_19/c4|bin_30plus},{H:session/start_after_19/c4|bin_30plus},1
 GapPnfAbs,num,{E:session/gap/c4|bin_30plus},,2
-GapPnfCIAbs,ci,{L:session/gap/c4|bin_30plus},{H:session/gap/c4|bin_30plus},2
 GapFixedHour,num,{E:session/gap_fixed_hour/c4|bin_30plus},,2
-GapFixedHourCI,ci,{L:session/gap_fixed_hour/c4|bin_30plus},{H:session/gap_fixed_hour/c4|bin_30plus},2
 GapTiming,num,{E:session/gap_timing/c4|bin_30plus},,2
-GapTimingCI,ci,{L:session/gap_timing/c4|bin_30plus},{H:session/gap_timing/c4|bin_30plus},2
 GapTimingShare,num,100 * {E:session/gap_timing/c4|bin_30plus} / {E:session/gap/c4|bin_30plus},,0
-BinMeanRef,num,{D:sessions/15_20/mean_daily_maximum},,1
 BinMeanTop,num,{D:sessions/30plus/mean_daily_maximum},,1
 BinMeanDiff,num,({D:sessions/30plus/mean_daily_maximum} - {D:sessions/15_20/mean_daily_maximum}),,1
 SessRiseFixedHour,num,({D:sessions/30plus/mean_daily_maximum} - {D:sessions/15_20/mean_daily_maximum}) - {E:session/gap_fixed_hour/c4|bin_30plus},,1
 SessRiseObserved,num,({D:sessions/30plus/mean_daily_maximum} - {D:sessions/15_20/mean_daily_maximum}) - {E:session/gap/c4|bin_30plus},,1
 TimingOffsetShare,num,100 * {E:session/gap_timing/c4|bin_30plus} / (({D:sessions/30plus/mean_daily_maximum} - {D:sessions/15_20/mean_daily_maximum}) - {E:session/gap_fixed_hour/c4|bin_30plus}),,0
-ContrastResidSD,num,({D:sessions/30plus/mean_daily_maximum} - {D:sessions/15_20/mean_daily_maximum}) / {N:ResidSDMain},,1
 RankPnf,num,{E:session/day_percentile/c4|bin_30plus},,1
-RankPnfCI,ci,{L:session/day_percentile/c4|bin_30plus},{H:session/day_percentile/c4|bin_30plus},1
 SpeedPnfAbs,num,-{E:session/speed/c4|bin_30plus},,3
-SpeedPnfCIAbs,ci,-{H:session/speed/c4|bin_30plus},-{L:session/speed/c4|bin_30plus},3
 SpeedPnfPct,num,100 * -{E:session/speed/c4|bin_30plus} / {M:session/speed/c4},,1
-DurPnf,num,{E:session/log_duration/c4|bin_30plus},,1
-DurPnfCI,ci,{L:session/log_duration/c4|bin_30plus},{H:session/log_duration/c4|bin_30plus},1
 DurPnfAbs,num,-{E:session/log_duration/c4|bin_30plus},,1
-DistPnf,num,{E:session/log_distance/c4|bin_30plus},,1
-DistPnfCI,ci,{L:session/log_distance/c4|bin_30plus},{H:session/log_distance/c4|bin_30plus},1
 DistPnfAbs,num,-{E:session/log_distance/c4|bin_30plus},,1
 StartNext,num,-{E:session/start_minutes/c4|bin_25_30},,1
 EarlyNext,num,{E:session/start_before_09/c4|bin_25_30},,1
 LateNext,num,{E:session/start_after_19/c4|bin_25_30},,1
 PartNext,num,-{E:daily/same_day_run/c4|bin_25_30},,2
-PartNextCIAbs,ci,-{H:daily/same_day_run/c4|bin_25_30},-{L:daily/same_day_run/c4|bin_25_30},2
 StartNoPrecip,num,-{E:session/start_minutes/noprecip|bin_30plus},,1
-GapNoPrecip,num,{E:session/gap/noprecip|bin_30plus},,2
-SpeedNoPrecip,num,-{E:session/speed/noprecip|bin_30plus},,3
 StartWthree,num,-{E:session/start_minutes/weather3|bin_30plus},,1
-GapWthree,num,{E:session/gap/weather3|bin_30plus},,2
 GapFixedWthree,num,{E:session/gap_fixed_hour/weather3|bin_30plus},,2
 SpeedWthree,num,-{E:session/speed/weather3|bin_30plus},,3
 TimingWthree,num,{E:session/gap_timing/weather3|bin_30plus},,2
-RunRateTop,num,{D:runner_days/30plus/run_rate_percent},,1
 ShareDaysRefBin,num,100 * {D:runner_days/15_20/share_of_runner_days},,1
 ShareDaysTopBin,num,100 * {D:runner_days/30plus/share_of_runner_days},,1
 EarlyShareRef,num,{D:sessions/15_20/share_start_before_09},,1
 LateShareRef,num,{D:sessions/15_20/share_start_after_19},,1
 EarlyShareTop,num,{D:sessions/30plus/share_start_before_09},,1
-LateShareTop,num,{D:sessions/30plus/share_start_after_19},,1
 ShareSessRefBin,num,100 * {D:sessions/15_20/share_of_sessions},,1
 PartAbs,num,-{E:daily/same_day_run/c4|bin_30plus},,2
-PartCIAbs,ci,-{H:daily/same_day_run/c4|bin_30plus},-{L:daily/same_day_run/c4|bin_30plus},2
 PartShare,num,100 * -{E:daily/same_day_run/c4|bin_30plus} / {D:runner_days/15_20/run_rate_percent},,0
 RefRunRate,num,{D:runner_days/15_20/run_rate_percent},,1
 PartNoPrecipAbs,num,-{E:daily/same_day_run/noprecip|bin_30plus},,2
-PartNoPrecipCIAbs,ci,-{H:daily/same_day_run/noprecip|bin_30plus},-{L:daily/same_day_run/noprecip|bin_30plus},2
-PartNoPrecipCI,ci,{L:daily/same_day_run/noprecip|bin_30plus},{H:daily/same_day_run/noprecip|bin_30plus},2
-PartWthreeAbs,num,-{E:daily/same_day_run/weather3|bin_30plus},,2
 PartAnyRunAbs,num,-{E:daily/same_day_run_any_recorded/c4|bin_30plus},,2
-PartAnyRunCIAbs,ci,-{H:daily/same_day_run_any_recorded/c4|bin_30plus},-{L:daily/same_day_run_any_recorded/c4|bin_30plus},2
-PartAnyRunCI,ci,{L:daily/same_day_run_any_recorded/c4|bin_30plus},{H:daily/same_day_run_any_recorded/c4|bin_30plus},2
 DLDayZero,num,{E:lags/run/c4|day_0},,2
-DLDayZeroCI,ci,{L:lags/run/c4|day_0},{H:lags/run/c4|day_0},2
 DLAfter,num,{E:lags/run/c4|days_1_to_7},,2
-DLAfterCI,ci,{L:lags/run/c4|days_1_to_7},{H:lags/run/c4|days_1_to_7},2
 DLCum,num,{E:lags/run/c4|cumulative_days_0_to_7},,2
-DLCumCI,ci,{L:lags/run/c4|cumulative_days_0_to_7},{H:lags/run/c4|cumulative_days_0_to_7},2
 DLLeads,num,{E:lags/run/c4|leads_1_to_3_sum},,2
-DLLeadsCI,ci,{L:lags/run/c4|leads_1_to_3_sum},{H:lags/run/c4|leads_1_to_3_sum},2
-DLLeadsP,num,{P:lags/run/c4|leads_joint_test},,2
+DLLeadsP,num,{P:lags/run/c4|leads_joint_test},,3
 DLLeadsNoPrecip,num,{E:lags/run/noprecip|leads_1_to_3_sum},,2
 DLLeadsNoPrecipP,num,{P:lags/run/noprecip|leads_joint_test},,3
 DLExpectedDays,num,8 * {D:runner_days/15_20/run_rate_percent},,0
 DLLostDays,num,-{E:lags/run/c4|cumulative_days_0_to_7},,1
 DLLostShare,num,100 * -{E:lags/run/c4|cumulative_days_0_to_7} / (8 * {D:runner_days/15_20/run_rate_percent}),,1
 WkMinutes,num,-{E:weekly/minutes/c4|one_more_day_30plus},,2
-WkMinutesCI,ci,-{H:weekly/minutes/c4|one_more_day_30plus},-{L:weekly/minutes/c4|one_more_day_30plus},2
-WkMinutesMean,num,{M:weekly/minutes/c4},,0
 WkMinutesShare,num,100 * -{E:weekly/minutes/c4|one_more_day_30plus} / {M:weekly/minutes/c4},,1
 WkKm,num,-{E:weekly/km/c4|one_more_day_30plus},,2
-WkKmCI,ci,-{H:weekly/km/c4|one_more_day_30plus},-{L:weekly/km/c4|one_more_day_30plus},2
-WkKmMean,num,{M:weekly/km/c4},,1
 WkKmShare,num,100 * -{E:weekly/km/c4|one_more_day_30plus} / {M:weekly/km/c4},,1
-WkRuns,num,{E:weekly/runs/c4|one_more_day_30plus},,3
-WkRunsCI,ci,{L:weekly/runs/c4|one_more_day_30plus},{H:weekly/runs/c4|one_more_day_30plus},3
-WkAnyWorkouts,num,{E:weekly/any_workouts/c4|one_more_day_30plus},,3
-WkAnyWorkoutsCI,ci,{L:weekly/any_workouts/c4|one_more_day_30plus},{H:weekly/any_workouts/c4|one_more_day_30plus},3
-ActAny,num,{E:sports/any_sport/c4|bin_30plus},,2
-ActAnyCI,ci,{L:sports/any_sport/c4|bin_30plus},{H:sports/any_sport/c4|bin_30plus},2
 ActCyc,num,{E:sports/outdoor_cycling/c4|bin_30plus},,2
-ActCycCI,ci,{L:sports/outdoor_cycling/c4|bin_30plus},{H:sports/outdoor_cycling/c4|bin_30plus},2
-ActCycRec,num,{E:sports/cycling_recreation/c4|bin_30plus},,2
-ActCycRecCI,ci,{L:sports/cycling_recreation/c4|bin_30plus},{H:sports/cycling_recreation/c4|bin_30plus},2
-ActCycTrans,num,{E:sports/cycling_transport/c4|bin_30plus},,2
-ActCycTransCI,ci,{L:sports/cycling_transport/c4|bin_30plus},{H:sports/cycling_transport/c4|bin_30plus},2
 ActRun,num,{E:sports/outdoor_running/c4|bin_30plus},,2
-ActRunCI,ci,{L:sports/outdoor_running/c4|bin_30plus},{H:sports/outdoor_running/c4|bin_30plus},2
-ActTread,num,{E:sports/treadmill_running/c4|bin_30plus},,2
-ActTreadCI,ci,{L:sports/treadmill_running/c4|bin_30plus},{H:sports/treadmill_running/c4|bin_30plus},2
-ActSwim,num,{E:sports/swimming/c4|bin_30plus},,2
-ActSwimCI,ci,{L:sports/swimming/c4|bin_30plus},{H:sports/swimming/c4|bin_30plus},2
 ActIndoorCyc,num,{E:sports/indoor_cycling/c4|bin_30plus},,2
-ActIndoorCycCI,ci,{L:sports/indoor_cycling/c4|bin_30plus},{H:sports/indoor_cycling/c4|bin_30plus},2
 ActCycNext,num,{E:sports/outdoor_cycling/c4|bin_25_30},,2
-ActCycNextCI,ci,{L:sports/outdoor_cycling/c4|bin_25_30},{H:sports/outdoor_cycling/c4|bin_25_30},2
 ActIndoorCycSeason,num,{E:sports/indoor_cycling/runner_season|bin_30plus},,2
 ActAnyNext,num,{E:sports/any_sport/c4|bin_25_30},,2
-ActAnyNextCI,ci,{L:sports/any_sport/c4|bin_25_30},{H:sports/any_sport/c4|bin_25_30},2
-ActAnyNoPrecip,num,{E:sports/any_sport/noprecip|bin_30plus},,2
-ActCycNoPrecip,num,{E:sports/outdoor_cycling/noprecip|bin_30plus},,2
-ActAnyWthree,num,{E:sports/any_sport/weather3|bin_30plus},,2
 ActCycWthree,num,{E:sports/outdoor_cycling/weather3|bin_30plus},,2
-ActCycWthreeCI,ci,{L:sports/outdoor_cycling/weather3|bin_30plus},{H:sports/outdoor_cycling/weather3|bin_30plus},2
-ActCycTransWthree,num,{E:sports/cycling_transport/weather3|bin_30plus},,2
-ActCycTransWthreeCI,ci,{L:sports/cycling_transport/weather3|bin_30plus},{H:sports/cycling_transport/weather3|bin_30plus},2
-ActCycNoFE,num,{E:sports/outdoor_cycling/c1|bin_30plus},,2
 StartSun,num,-{E:session/start_minutes/sun|bin_30plus},,1
-StartSunCI,ci,-{H:session/start_minutes/sun|bin_30plus},-{L:session/start_minutes/sun|bin_30plus},1
 SpeedSun,num,-{E:session/speed/sun|bin_30plus},,3
-SpeedSunCI,ci,-{H:session/speed/sun|bin_30plus},-{L:session/speed/sun|bin_30plus},3
 EarlySun,num,{E:session/start_before_09/sun|bin_30plus},,1
 LateSun,num,{E:session/start_after_19/sun|bin_30plus},,1
 WeekendGapDiff,num,{E:session/gap/weekend|weekend_minus_weekday_30plus},,2
-WeekendGapDiffCI,ci,{L:session/gap/weekend|weekend_minus_weekday_30plus},{H:session/gap/weekend|weekend_minus_weekday_30plus},2
 WeekendEarlyDiff,num,{E:session/start_before_09/weekend|weekend_minus_weekday_30plus},,1
-WeekendEarlyDiffCI,ci,{L:session/start_before_09/weekend|weekend_minus_weekday_30plus},{H:session/start_before_09/weekend|weekend_minus_weekday_30plus},1
 WeekendEarlyWeekday,num,{E:session/start_before_09/weekend|weekday_30plus},,1
 WeekendEarlyWeekend,num,{E:session/start_before_09/weekend|weekend_30plus},,1
 WeekendStartWeekday,num,-{E:session/start_minutes/weekend|weekday_30plus},,1
-WeekendStartWeekdayCI,ci,-{H:session/start_minutes/weekend|weekday_30plus},-{L:session/start_minutes/weekend|weekday_30plus},1
 WeekendStartWeekend,num,-{E:session/start_minutes/weekend|weekend_30plus},,1
-WeekendStartWeekendCI,ci,-{H:session/start_minutes/weekend|weekend_30plus},-{L:session/start_minutes/weekend|weekend_30plus},1
 WeekendGapP,pval,{P:session/gap/weekend|weekend_joint_test},,3
-WeekendEarlyP,pval,{P:session/start_before_09/weekend|weekend_joint_test},,3
-WeekendEarlyDiffTwCI,ci,{L:session/start_before_09/weekend_twoway|weekend_minus_weekday_30plus},{H:session/start_before_09/weekend_twoway|weekend_minus_weekday_30plus},1
-WeekendGapDiffTwCI,ci,{L:session/gap/weekend_twoway|weekend_minus_weekday_30plus},{H:session/gap/weekend_twoway|weekend_minus_weekday_30plus},2
 WeekendTwP,pval,"max({P:session/start_before_09/weekend_twoway|weekend_joint_test}, {P:session/gap/weekend_twoway|weekend_joint_test})",,3
 WinEarly,num,abs({E:daily/window_before_09/c4|bin_30plus}),,2
 WinEarlyBase,num,{D:runner_days/15_20/window_before_09_rate_percent},,2
 WinMorning,num,abs({E:daily/window_09_12/c4|bin_30plus}),,2
-WinMorningBase,num,{D:runner_days/15_20/window_09_12_rate_percent},,2
 WinMidday,num,abs({E:daily/window_12_17/c4|bin_30plus}),,2
-WinMiddayBase,num,{D:runner_days/15_20/window_12_17_rate_percent},,2
 WinEvening,num,abs({E:daily/window_17_19/c4|bin_30plus}),,2
-WinEveningBase,num,{D:runner_days/15_20/window_17_19_rate_percent},,2
 WinLate,num,abs({E:daily/window_after_19/c4|bin_30plus}),,2
 WinLateBase,num,{D:runner_days/15_20/window_after_19_rate_percent},,2
 WinLostSum,num,-({E:daily/window_09_12/c4|bin_30plus} + {E:daily/window_12_17/c4|bin_30plus} + {E:daily/window_17_19/c4|bin_30plus}),,1
 WinGainSum,num,{E:daily/window_before_09/c4|bin_30plus} + {E:daily/window_after_19/c4|bin_30plus},,1
 DSTForward,num,{E:clock/start_minutes/bins_precip|jump_forward},,1
-DSTForwardCI,ci,{L:clock/start_minutes/bins_precip|jump_forward},{H:clock/start_minutes/bins_precip|jump_forward},1
 DSTBack,num,-{E:clock/start_minutes/bins_precip|jump_back},,1
-DSTBackCI,ci,-{H:clock/start_minutes/bins_precip|jump_back},-{L:clock/start_minutes/bins_precip|jump_back},1
 DSTShare,num,{E:clock/start_minutes/bins_precip|share_of_clock_shift_followed},,2
-DSTShareCI,ci,{L:clock/start_minutes/bins_precip|share_of_clock_shift_followed},{H:clock/start_minutes/bins_precip|share_of_clock_shift_followed},2
-DSTShareSpline,num,{E:clock/start_minutes/spline|share_of_clock_shift_followed},,2
-DSTSessions,num,{D:clock/bins_precip/sessions_at_least},,0
+DSTSessionsAbout,num,floor({D:clock/bins_precip/sessions_at_least} / 1000 + 0.5) * 1000,,0
+DSTShareOnePv,pval,{P:clock/start_minutes/bins_precip|share_of_clock_shift_followed_vs_one},,3
 DSTRunners,num,{D:clock/bins_precip/runners_at_least},,0
 DSTZones,num,{D:clock/bins_precip/time_zones},,0
-StartCell,num,-{E:session/start_minutes/cell|bin_30plus},,1
-StartUsual,num,-{E:session/start_minutes/usual|bin_30plus},,1
-StartDew,num,-{E:session/start_minutes/dew|bin_30plus},,1
 StartEqual,num,-{E:session/start_minutes/equal|bin_30plus},,1
-StartEqualCI,ci,-{H:session/start_minutes/equal|bin_30plus},-{L:session/start_minutes/equal|bin_30plus},1
-StartTwoWayCI,ci,-{H:session/start_minutes/twoway|bin_30plus},-{L:session/start_minutes/twoway|bin_30plus},1
 StartMinRobust,num,"min(-{E:session/start_minutes/c4|bin_30plus}, -{E:session/start_minutes/weather3|bin_30plus}, -{E:session/start_minutes/dew|bin_30plus}, -{E:session/start_minutes/sun|bin_30plus}, -{E:session/start_minutes/months|bin_30plus}, -{E:session/start_minutes/runner_season|bin_30plus}, -{E:session/start_minutes/twoway|bin_30plus}, -{E:session/start_minutes/cell|bin_30plus}, -{E:session/start_minutes/usual|bin_30plus})",,1
 StartMaxRobust,num,"max(-{E:session/start_minutes/c4|bin_30plus}, -{E:session/start_minutes/weather3|bin_30plus}, -{E:session/start_minutes/dew|bin_30plus}, -{E:session/start_minutes/sun|bin_30plus}, -{E:session/start_minutes/months|bin_30plus}, -{E:session/start_minutes/runner_season|bin_30plus}, -{E:session/start_minutes/twoway|bin_30plus}, -{E:session/start_minutes/cell|bin_30plus}, -{E:session/start_minutes/usual|bin_30plus})",,1
-EarlySeason,num,{E:session/start_before_09/runner_season|bin_30plus},,1
-LateSeason,num,{E:session/start_after_19/runner_season|bin_30plus},,1
 EarlyMinRobust,num,"min({E:session/start_before_09/c4|bin_30plus}, {E:session/start_before_09/weather3|bin_30plus}, {E:session/start_before_09/dew|bin_30plus}, {E:session/start_before_09/sun|bin_30plus}, {E:session/start_before_09/months|bin_30plus}, {E:session/start_before_09/runner_season|bin_30plus}, {E:session/start_before_09/twoway|bin_30plus}, {E:session/start_before_09/cell|bin_30plus}, {E:session/start_before_09/usual|bin_30plus}, {E:session/start_before_09/equal|bin_30plus})",,1
 EarlyMaxRobust,num,"max({E:session/start_before_09/c4|bin_30plus}, {E:session/start_before_09/weather3|bin_30plus}, {E:session/start_before_09/dew|bin_30plus}, {E:session/start_before_09/sun|bin_30plus}, {E:session/start_before_09/months|bin_30plus}, {E:session/start_before_09/runner_season|bin_30plus}, {E:session/start_before_09/twoway|bin_30plus}, {E:session/start_before_09/cell|bin_30plus}, {E:session/start_before_09/usual|bin_30plus}, {E:session/start_before_09/equal|bin_30plus})",,1
 LateMinRobust,num,"min({E:session/start_after_19/c4|bin_30plus}, {E:session/start_after_19/weather3|bin_30plus}, {E:session/start_after_19/dew|bin_30plus}, {E:session/start_after_19/sun|bin_30plus}, {E:session/start_after_19/months|bin_30plus}, {E:session/start_after_19/runner_season|bin_30plus}, {E:session/start_after_19/twoway|bin_30plus}, {E:session/start_after_19/cell|bin_30plus}, {E:session/start_after_19/usual|bin_30plus}, {E:session/start_after_19/equal|bin_30plus})",,1
 LateMaxRobust,num,"max({E:session/start_after_19/c4|bin_30plus}, {E:session/start_after_19/weather3|bin_30plus}, {E:session/start_after_19/dew|bin_30plus}, {E:session/start_after_19/sun|bin_30plus}, {E:session/start_after_19/months|bin_30plus}, {E:session/start_after_19/runner_season|bin_30plus}, {E:session/start_after_19/twoway|bin_30plus}, {E:session/start_after_19/cell|bin_30plus}, {E:session/start_after_19/usual|bin_30plus}, {E:session/start_after_19/equal|bin_30plus})",,1
 GapMinRobust,num,"min({E:session/gap/c4|bin_30plus}, {E:session/gap/weather3|bin_30plus}, {E:session/gap/dew|bin_30plus}, {E:session/gap/sun|bin_30plus}, {E:session/gap/months|bin_30plus}, {E:session/gap/runner_season|bin_30plus}, {E:session/gap/twoway|bin_30plus}, {E:session/gap/cell|bin_30plus}, {E:session/gap/usual|bin_30plus}, {E:session/gap/equal|bin_30plus})",,2
 GapMaxRobust,num,"max({E:session/gap/c4|bin_30plus}, {E:session/gap/weather3|bin_30plus}, {E:session/gap/dew|bin_30plus}, {E:session/gap/sun|bin_30plus}, {E:session/gap/months|bin_30plus}, {E:session/gap/runner_season|bin_30plus}, {E:session/gap/twoway|bin_30plus}, {E:session/gap/cell|bin_30plus}, {E:session/gap/usual|bin_30plus}, {E:session/gap/equal|bin_30plus})",,2
-GapDew,num,{E:session/gap/dew|bin_30plus},,2
 SpeedDew,num,-{E:session/speed/dew|bin_30plus},,3
-SpeedDewCI,ci,-{H:session/speed/dew|bin_30plus},-{L:session/speed/dew|bin_30plus},3
 SpeedEqualW,num,-{E:session/speed/equal|bin_30plus},,3
-SpeedEqualWCI,ci,-{H:session/speed/equal|bin_30plus},-{L:session/speed/equal|bin_30plus},3
 PartMinRobust,num,"min(-{E:daily/same_day_run/c4|bin_30plus}, -{E:daily/same_day_run/weather3|bin_30plus}, -{E:daily/same_day_run/dew|bin_30plus}, -{E:daily/same_day_run/sun|bin_30plus}, -{E:daily/same_day_run/months|bin_30plus}, -{E:daily/same_day_run/runner_season|bin_30plus}, -{E:daily/same_day_run/twoway|bin_30plus}, -{E:daily/same_day_run/usual|bin_30plus}, -{E:daily/same_day_run/equal|bin_30plus})",,2
 PartMaxRobust,num,"max(-{E:daily/same_day_run/c4|bin_30plus}, -{E:daily/same_day_run/weather3|bin_30plus}, -{E:daily/same_day_run/dew|bin_30plus}, -{E:daily/same_day_run/sun|bin_30plus}, -{E:daily/same_day_run/months|bin_30plus}, -{E:daily/same_day_run/runner_season|bin_30plus}, -{E:daily/same_day_run/twoway|bin_30plus}, -{E:daily/same_day_run/usual|bin_30plus}, -{E:daily/same_day_run/equal|bin_30plus})",,2
-PartTwoWayCI,ci,-{H:daily/same_day_run/twoway|bin_30plus},-{L:daily/same_day_run/twoway|bin_30plus},2
-PartUsual,num,-{E:daily/same_day_run/usual|bin_30plus},,2
-PartUsualCIAbs,ci,-{H:daily/same_day_run/usual|bin_30plus},-{L:daily/same_day_run/usual|bin_30plus},2
-PartUsualCI,ci,{L:daily/same_day_run/usual|bin_30plus},{H:daily/same_day_run/usual|bin_30plus},2
-PartEqual,num,-{E:daily/same_day_run/equal|bin_30plus},,2
 DLCumSmallRobust,num,"max({E:lags/run/c4|cumulative_days_0_to_7}, {E:lags/run/weather3|cumulative_days_0_to_7}, {E:lags/run/dew|cumulative_days_0_to_7}, {E:lags/run/months|cumulative_days_0_to_7}, {E:lags/run/runner_season|cumulative_days_0_to_7}, {E:lags/run/twoway|cumulative_days_0_to_7}, {E:lags/run/usual|cumulative_days_0_to_7}, {E:lags/run/equal|cumulative_days_0_to_7}, {E:lags/run/plags|cumulative_days_0_to_7})",,2
 DLCumLargeRobust,num,"min({E:lags/run/c4|cumulative_days_0_to_7}, {E:lags/run/weather3|cumulative_days_0_to_7}, {E:lags/run/dew|cumulative_days_0_to_7}, {E:lags/run/months|cumulative_days_0_to_7}, {E:lags/run/runner_season|cumulative_days_0_to_7}, {E:lags/run/twoway|cumulative_days_0_to_7}, {E:lags/run/usual|cumulative_days_0_to_7}, {E:lags/run/equal|cumulative_days_0_to_7}, {E:lags/run/plags|cumulative_days_0_to_7})",,2
-DLCumUsual,num,{E:lags/run/usual|cumulative_days_0_to_7},,2
-DLCumUsualCI,ci,{L:lags/run/usual|cumulative_days_0_to_7},{H:lags/run/usual|cumulative_days_0_to_7},2
-DLCumPlags,num,{E:lags/run/plags|cumulative_days_0_to_7},,2
-DLCumPlagsCI,ci,{L:lags/run/plags|cumulative_days_0_to_7},{H:lags/run/plags|cumulative_days_0_to_7},2
-DLCumTwoWay,num,{E:lags/run/twoway|cumulative_days_0_to_7},,2
-DLCumTwoWayCI,ci,{L:lags/run/twoway|cumulative_days_0_to_7},{H:lags/run/twoway|cumulative_days_0_to_7},2
 DLLeadsMinRobust,num,"min({E:lags/run/c4|leads_1_to_3_sum}, {E:lags/run/weather3|leads_1_to_3_sum}, {E:lags/run/dew|leads_1_to_3_sum}, {E:lags/run/months|leads_1_to_3_sum}, {E:lags/run/runner_season|leads_1_to_3_sum}, {E:lags/run/twoway|leads_1_to_3_sum}, {E:lags/run/usual|leads_1_to_3_sum}, {E:lags/run/equal|leads_1_to_3_sum}, {E:lags/run/plags|leads_1_to_3_sum})",,2
 DLLeadsMaxRobust,num,"max({E:lags/run/c4|leads_1_to_3_sum}, {E:lags/run/weather3|leads_1_to_3_sum}, {E:lags/run/dew|leads_1_to_3_sum}, {E:lags/run/months|leads_1_to_3_sum}, {E:lags/run/runner_season|leads_1_to_3_sum}, {E:lags/run/twoway|leads_1_to_3_sum}, {E:lags/run/usual|leads_1_to_3_sum}, {E:lags/run/equal|leads_1_to_3_sum}, {E:lags/run/plags|leads_1_to_3_sum})",,2
-CycDew,num,{E:sports/outdoor_cycling/dew|bin_30plus},,2
-CycUsual,num,{E:sports/outdoor_cycling/usual|bin_30plus},,2
 CycMaxRobust,num,"max({E:sports/outdoor_cycling/c4|bin_30plus}, {E:sports/outdoor_cycling/dew|bin_30plus}, {E:sports/outdoor_cycling/sun|bin_30plus}, {E:sports/outdoor_cycling/months|bin_30plus}, {E:sports/outdoor_cycling/runner_season|bin_30plus}, {E:sports/outdoor_cycling/twoway|bin_30plus}, {E:sports/outdoor_cycling/usual|bin_30plus}, {E:sports/outdoor_cycling/equal|bin_30plus})",,2
 CycMinRobust,num,"min({E:sports/outdoor_cycling/c4|bin_30plus}, {E:sports/outdoor_cycling/dew|bin_30plus}, {E:sports/outdoor_cycling/sun|bin_30plus}, {E:sports/outdoor_cycling/months|bin_30plus}, {E:sports/outdoor_cycling/runner_season|bin_30plus}, {E:sports/outdoor_cycling/twoway|bin_30plus}, {E:sports/outdoor_cycling/usual|bin_30plus}, {E:sports/outdoor_cycling/equal|bin_30plus})",,2
 HotDaysYear,num,(365.25 * {D:runner_days/30plus/share_of_runner_days}),,0
 AnnualLossMin,num,-{E:weekly/minutes/c4|one_more_day_30plus} * (365.25 * {D:runner_days/30plus/share_of_runner_days}),,0
-AnnualLossMinCI,ci,-{H:weekly/minutes/c4|one_more_day_30plus} * (365.25 * {D:runner_days/30plus/share_of_runner_days}),-{L:weekly/minutes/c4|one_more_day_30plus} * (365.25 * {D:runner_days/30plus/share_of_runner_days}),0
 AnnualLossShare,num,100 * -{E:weekly/minutes/c4|one_more_day_30plus} * (365.25 * {D:runner_days/30plus/share_of_runner_days}) / (365.25 / 7 * {M:weekly/minutes/c4}),,1
 HRShareChange,num,{E:selection/hr_recorded/c4|bin_30plus},,2
-HRShareChangeCI,ci,{L:selection/hr_recorded/c4|bin_30plus},{H:selection/hr_recorded/c4|bin_30plus},2
 LeeShare,num,100 * {B:start_minutes/point_estimate/trimming_share},,1
 LeeShareLow,num,100 * {B:start_minutes/lower_95_limit/trimming_share},,1
 SpeedLeeLow,num,{B:speed/point_estimate/lower_bound},,3
@@ -221,26 +121,62 @@ SelEarlyMaxLow,num,{D:sessions/15_20/share_start_before_09} * {B:start_minutes/l
 SelLateMax,num,{D:sessions/15_20/share_start_after_19} * {B:start_minutes/point_estimate/trimming_share} / (1 - {B:start_minutes/point_estimate/trimming_share}),,1
 SelLateMaxLow,num,{D:sessions/15_20/share_start_after_19} * {B:start_minutes/lower_95_limit/trimming_share} / (1 - {B:start_minutes/lower_95_limit/trimming_share}),,1
 PrecipCoefRun,num,-{E:daily/same_day_run/c4_precipitation|precipitation_per_mm},,2
-PrecipCoefRunCI,ci,-{H:daily/same_day_run/c4_precipitation|precipitation_per_mm},-{L:daily/same_day_run/c4_precipitation|precipitation_per_mm},2
 SplStart,num,-{E:spline/session/start_minutes|spline_bin_30plus},,1
-SplStartCI,ci,-{H:spline/session/start_minutes|spline_bin_30plus},-{L:spline/session/start_minutes|spline_bin_30plus},1
 SplEarly,num,{E:spline/session/start_before_09|spline_bin_30plus},,1
 SplLate,num,{E:spline/session/start_after_19|spline_bin_30plus},,1
 SplGap,num,{E:spline/session/gap|spline_bin_30plus},,2
-SplSpeed,num,-{E:spline/session/speed|spline_bin_30plus},,3
 SplDur,num,{E:spline/session/log_duration|spline_bin_30plus},,1
 SplDist,num,{E:spline/session/log_distance|spline_bin_30plus},,1
 SplPart,num,-{E:spline/daily/same_day_run|spline_bin_30plus},,2
-SplPartCI,ci,-{H:spline/daily/same_day_run|spline_bin_30plus},-{L:spline/daily/same_day_run|spline_bin_30plus},2
 SplCyc,num,{E:spline/sports/outdoor_cycling|spline_bin_30plus},,2
-SplCycCI,ci,{L:spline/sports/outdoor_cycling|spline_bin_30plus},{H:spline/sports/outdoor_cycling|spline_bin_30plus},2
 LadderStartOne,num,-{E:session/start_minutes/c1|bin_30plus},,1
 LadderSpeedOne,num,-{E:session/speed/c1|bin_30plus},,3
 LadderStartTwo,num,-{E:session/start_minutes/c2|bin_30plus},,1
 LadderSpeedTwo,num,-{E:session/speed/c2|bin_30plus},,3
 LadderStartThree,num,-{E:session/start_minutes/c3|bin_30plus},,1
 LadderSpeedThree,num,-{E:session/speed/c3|bin_30plus},,3
-LadderTimingOne,num,{E:session/gap_timing/c1|bin_30plus},,2
-LadderTimingTwo,num,{E:session/gap_timing/c2|bin_30plus},,2
 LadderPartMin,num,"min(-{E:daily/same_day_run/c1|bin_30plus}, -{E:daily/same_day_run/c2|bin_30plus}, -{E:daily/same_day_run/c3|bin_30plus}, -{E:daily/same_day_run/c4|bin_30plus})",,2
 LadderPartMax,num,"max(-{E:daily/same_day_run/c1|bin_30plus}, -{E:daily/same_day_run/c2|bin_30plus}, -{E:daily/same_day_run/c3|bin_30plus}, -{E:daily/same_day_run/c4|bin_30plus})",,2
+ActAnyNextPv,pval,{P:sports/any_sport/c4|bin_25_30},,3
+ActAnyPv,pval,{P:sports/any_sport/c4|bin_30plus},,3
+ActCycNextPv,pval,{P:sports/outdoor_cycling/c4|bin_25_30},,3
+ActCycPv,pval,{P:sports/outdoor_cycling/c4|bin_30plus},,3
+ActCycWthreePv,pval,{P:sports/outdoor_cycling/weather3|bin_30plus},,3
+ActIndoorCycPv,pval,{P:sports/indoor_cycling/c4|bin_30plus},,3
+ActRunPv,pval,{P:sports/outdoor_running/c4|bin_30plus},,3
+DLAfterPv,pval,{P:lags/run/c4|days_1_to_7},,3
+DLCumPlagsPv,pval,{P:lags/run/plags|cumulative_days_0_to_7},,3
+DLCumPv,pval,{P:lags/run/c4|cumulative_days_0_to_7},,3
+DLCumTwoWayPv,pval,{P:lags/run/twoway|cumulative_days_0_to_7},,3
+DLCumUsualPv,pval,{P:lags/run/usual|cumulative_days_0_to_7},,3
+DLDayZeroPv,pval,{P:lags/run/c4|day_0},,3
+DLLeadsPv,pval,{P:lags/run/c4|leads_1_to_3_sum},,3
+DSTBackPv,pval,{P:clock/start_minutes/bins_precip|jump_back},,3
+DSTForwardPv,pval,{P:clock/start_minutes/bins_precip|jump_forward},,3
+DSTSharePv,pval,{P:clock/start_minutes/bins_precip|share_of_clock_shift_followed},,3
+DistPnfPv,pval,{P:session/log_distance/c4|bin_30plus},,3
+DurPnfPv,pval,{P:session/log_duration/c4|bin_30plus},,3
+HRShareChangePv,pval,{P:selection/hr_recorded/c4|bin_30plus},,3
+PartAnyRunPv,pval,{P:daily/same_day_run_any_recorded/c4|bin_30plus},,3
+PartNextPv,pval,{P:daily/same_day_run/c4|bin_25_30},,3
+PartNoPrecipPv,pval,{P:daily/same_day_run/noprecip|bin_30plus},,3
+PartPv,pval,{P:daily/same_day_run/c4|bin_30plus},,3
+PartUsualPv,pval,{P:daily/same_day_run/usual|bin_30plus},,3
+PrecipCoefRunPv,pval,{P:daily/same_day_run/c4_precipitation|precipitation_per_mm},,3
+RankPnfPv,pval,{P:session/day_percentile/c4|bin_30plus},,3
+SpeedDewPv,pval,{P:session/speed/dew|bin_30plus},,3
+SpeedEqualWPv,pval,{P:session/speed/equal|bin_30plus},,3
+SpeedPnfPv,pval,{P:session/speed/c4|bin_30plus},,3
+SpeedSunPv,pval,{P:session/speed/sun|bin_30plus},,3
+SplPartPv,pval,{P:spline/daily/same_day_run|spline_bin_30plus},,3
+StartEqualPv,pval,{P:session/start_minutes/equal|bin_30plus},,3
+StartPnfPv,pval,{P:session/start_minutes/c4|bin_30plus},,3
+StartSunPv,pval,{P:session/start_minutes/sun|bin_30plus},,3
+WeekendEarlyDiffPv,pval,{P:session/start_before_09/weekend|weekend_minus_weekday_30plus},,3
+WeekendEarlyDiffTwPv,pval,{P:session/start_before_09/weekend_twoway|weekend_minus_weekday_30plus},,3
+WeekendGapDiffPv,pval,{P:session/gap/weekend|weekend_minus_weekday_30plus},,3
+WeekendGapDiffTwPv,pval,{P:session/gap/weekend_twoway|weekend_minus_weekday_30plus},,3
+WeekendStartWeekdayPv,pval,{P:session/start_minutes/weekend|weekday_30plus},,3
+WeekendStartWeekendPv,pval,{P:session/start_minutes/weekend|weekend_30plus},,3
+WkKmPv,pval,{P:weekly/km/c4|one_more_day_30plus},,3
+WkMinutesPv,pval,{P:weekly/minutes/c4|one_more_day_30plus},,3

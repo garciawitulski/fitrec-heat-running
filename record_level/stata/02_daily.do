@@ -1,5 +1,5 @@
-* Runner-days: same-day participation and workout types (Tables 3 and 4, A1 panels B and D, A2 panel B, Figures 3b, A1
-* and A2b) and the daily probability of a run starting in each window of the day. Writes
+* Runner-days: same-day participation and workout types (Tables 2 and 3, S2 panels B and D, S3 panel B, Figures 3b, S2
+* and S3b) and the daily probability of a run starting in each window of the day. Writes
 * outputs/record_level_stata/estimates_daily.dta and .csv.
 
 use runner_id date_key year_month usual_runner year dow season_sin1 season_cos1 season_sin2 season_cos2 day_max_c ///

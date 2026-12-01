@@ -1,6 +1,6 @@
-* Runs: Tables 2, A1 (panel A) and A2 (panel A), the weekend interaction, the spline (Figures 2 and A1) and the
-* start times around the clock changes. Writes outputs/record_level_stata/estimates_sessions.dta and .csv (raw-scale
-* contrasts, identifiers as in scripts/spec/contrasts.csv).
+* Runs: Tables 1, S2 (panel A) and S3 (panel A), the weekend interaction, the spline (Figures 2 and S2) and the
+* start times around the clock changes (Table S4). Writes outputs/record_level_stata/estimates_sessions.dta and .csv
+* (raw-scale contrasts, identifiers as in scripts/spec/contrasts.csv).
 
 use "$HEAT_IN/sessions.dta", clear
 heat_make_bins day_max_c D
@@ -71,7 +71,7 @@ foreach o of local outcomes {
 			heat_timing, y(`y') terms($HEAT_BINS) nuis(`nuis') hours(`hours') touse(touse) id(session/gap_timing/c`c') `stackfe' keys(`keys')
 		}
 	}
-	* Weather variants of the main specification (Table A1).
+	* Weather variants of the main specification (Table S2).
 	heat_fit `y' $HEAT_BINS `n4np' if touse, fe(runner_id)
 	heat_post_bins "session/`o'/noprecip" two
 	if "`o'" == "gap" {
@@ -88,7 +88,7 @@ foreach o of local outcomes {
 		heat_post_bins "session/gap_fixed_hour/weather3" two
 		heat_timing, y(`y') terms($HEAT_BINS) nuis(`n4' a3_wind_ms a3_rad_mj) hours(`hours') touse(touse3) id(session/gap_timing/weather3) fe
 	}
-	* Robustness checks (Table A2, panel A) and the weekend interaction.
+	* Robustness checks (Table S3, panel A) and the weekend interaction.
 	if `: list o in robust' {
 		quietly bysort runner_id touse: generate double w_equal = 1 / _N if touse
 		heat_fit `y' $HEAT_BINS `n4' day_max_dew_c if touse & !missing(day_max_dew_c), fe(runner_id)
@@ -122,7 +122,7 @@ foreach o of local outcomes {
 			heat_test "session/`o'/weekend_twoway|weekend_joint_test" "`weekend_bins'"
 		}
 	}
-	* Restricted cubic spline in place of the bins (Table A2 and Figures A1 and A2).
+	* Restricted cubic spline in place of the bins (Table S3 and Figure S2).
 	heat_fit `y' S1 S2 `n4' if touse, fe(runner_id)
 	heat_post_spline "spline/session/`o'" touse day_max_c ""
 	if "`o'" == "gap" {
@@ -136,7 +136,8 @@ foreach o of local outcomes {
 * the run (a run in the windows of two switches goes to the most recent past switch, or to the nearer one if both lie
 * ahead); jumps after forward and backward switches, separate linear trends before and after each type of switch, fixed
 * effects for each runner, zone and switch, errors clustered by runner. The main version holds the temperature bins, the
-* daily precipitation and weekday indicators fixed; the earlier version used the spline and no precipitation.
+* daily precipitation and weekday indicators fixed; the second drops the precipitation on the same runs; the third uses
+* the spline and no precipitation (Table S4).
 display as text "  sessions: clock changes"
 use gps_iana_zone change forward using "$HEAT_IN/clock_changes.dta", clear
 quietly expand 42
@@ -167,9 +168,16 @@ heat_make_rcs day_max_c ""
 heat_dow_dummies
 local dow "`r(names)'"
 local trends "forward_before forward_after back_before back_after"
-foreach v in bins_precip spline {
-	if "`v'" == "bins_precip" heat_fit start_minutes_local forward_jump back_jump `trends' $HEAT_BINS `dow' a3_precip_mm if !missing(a3_precip_mm), fe(clock_fe)
-	else heat_fit start_minutes_local forward_jump back_jump `trends' S1 S2 `dow', fe(clock_fe)
+foreach v in bins_precip bins_noprecip spline {
+	if "`v'" == "bins_precip" {
+		heat_fit start_minutes_local forward_jump back_jump `trends' $HEAT_BINS `dow' a3_precip_mm if !missing(a3_precip_mm), fe(clock_fe)
+	}
+	else if "`v'" == "bins_noprecip" {
+		heat_fit start_minutes_local forward_jump back_jump `trends' $HEAT_BINS `dow' if !missing(a3_precip_mm), fe(clock_fe)
+	}
+	else {
+		heat_fit start_minutes_local forward_jump back_jump `trends' S1 S2 `dow', fe(clock_fe)
+	}
 	heat_lc "clock/start_minutes/`v'|jump_forward" "forward_jump"
 	heat_lc "clock/start_minutes/`v'|jump_back" "back_jump"
 	heat_lc "clock/start_minutes/`v'|share_of_clock_shift_followed" "(forward_jump - back_jump) / 120"

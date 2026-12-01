@@ -10,7 +10,7 @@ The repository contains the aggregate data and the R and Stata code that reprodu
 
 ### R
 
-[run.R](run.R) recomputes from the moments of 293 models the 1,798 contrasts behind the tables, figures and text of the paper, writes the tables, draws the figures and checks every printed value. You need R 4.0 or later with the packages `data.table`, `ggplot2` and `patchwork`.
+[run.R](run.R) recomputes from the moments of 294 models the 1,804 contrasts behind the tables, figures and text of the paper, writes the tables, draws the figures and checks every printed value. You need R 4.0 or later with the packages `data.table`, `ggplot2` and `patchwork`.
 
 1. On GitHub, choose **Code → Download ZIP** and extract it, or clone the repository.
 2. Open a terminal in the folder that contains `run.R` and run the command below. With `--install` the script installs the three packages into `.R-library/` if they are missing; if they are installed, the same command works offline.
@@ -29,11 +29,11 @@ The repository contains the aggregate data and the R and Stata code that reprodu
 
 | Where to look | Contents |
 |---|---|
-| `tables/` | Tables 1–4, A1 and A2 as HTML and CSV, with the layout of the paper. `table_cells.csv` holds every cell of the regression tables. |
-| `figures/` | Figures 1–3, A1 and A2 as PDF and PNG (R only). |
+| `tables/` | Tables 1–3 and S1–S4 as HTML and CSV, with the layout of the paper. `table_cells.csv` holds every cell of the regression tables. |
+| `figures/` | Figures 1–3 and S1–S4 as PDF and PNG (R only). The map of Figure S1 is copied as published, because it is drawn from the positions of the individual runs. |
 | `estimates/contrasts.csv` | Each contrast with its estimate, clustered standard error, 95% confidence interval and p value, on the raw and the displayed scale. |
-| `text/text_numbers.csv` | The 245 numbers quoted in the text that come from the models, the rates by bin, the released counts or the bounds, formatted as printed. |
-| `validation/` | The comparison of every table cell (695) and every number (245) with the paper. Both the R and the Stata runs reproduce all of them. |
+| `text/text_numbers.csv` | The 181 numbers quoted in the text that come from the models, the rates by bin, the released counts or the bounds, formatted as printed. |
+| `validation/` | The comparison of every table cell (731) and every number (181) with the paper. Both the R and the Stata runs reproduce all of them. |
 
 The run stops with an error if any reproduced value differs from the paper. [Guide to the outputs](outputs/README.md).
 
@@ -42,8 +42,8 @@ The run stops with an error if any reproduced value differs from the paper. [Gui
 | Step | R script | Stata do-file | What it does |
 |---|---|---|---|
 | 1 | [estimates.R](scripts/R/estimates.R) | [estimates.do](scripts/stata/estimates.do) | Rebuilds each model from its moments and computes the contrasts listed in [contrasts.csv](scripts/spec/contrasts.csv). |
-| 2 | [tables.R](scripts/R/tables.R) | [tables.do](scripts/stata/tables.do) | Fills Tables 2–4, A1 and A2 following [tables.csv](scripts/spec/tables.csv) and renders Table 1 from its printed values. |
-| 3 | [figures.R](scripts/R/figures.R) | | Draws Figures 1–3, A1 and A2 with ggplot2. |
+| 2 | [tables.R](scripts/R/tables.R) | [tables.do](scripts/stata/tables.do) | Fills Tables 1–3 and S2–S4 following [tables.csv](scripts/spec/tables.csv) and renders Table S1 from its printed values. |
+| 3 | [figures.R](scripts/R/figures.R) | | Draws Figures 1–3 and S2–S4 with ggplot2 and copies the map of Figure S1. |
 | 4 | [text_numbers.R](scripts/R/text_numbers.R) | [text_numbers.do](scripts/stata/text_numbers.do) | Evaluates the numbers of the text defined in [text_numbers.csv](scripts/spec/text_numbers.csv). |
 | 5 | [checks.R](scripts/R/checks.R) | [checks.do](scripts/stata/checks.do) | Compares every table cell and number with the printed values in [data/published](data/published/README.md). |
 
@@ -57,9 +57,9 @@ Counts of runs, runner-days and runners are released as lower bounds rounded dow
 
 ## Analyses with individual records
 
-The [record-level scripts](record_level/README.md) fit the 293 models from the prepared panels of runs, runner-days, runner-weeks and recorded runs and from the time zones of the runs, in R ([record_level/R](record_level/R)) and in Stata with `reghdfe` ([record_level/stata](record_level/stata)). They also compute the Lee-type bounds and the descriptive rates by bin. The R estimates match those of the paper to within $2\times10^{-12}$ for the coefficients and $4\times10^{-10}$ in relative terms for the standard errors ([validation/record_level_vs_paper.csv](validation/record_level_vs_paper.csv)). The Stata coefficients match to within $10^{-10}$ standard errors and the standard errors clustered by runner to within $10^{-4}$ in relative terms, except where `reghdfe` departs from the paper's estimator. Two-way clustered standard errors differ by up to 0.9%, and in the check with runner-specific seasonal cycles the standard errors are 0.3% to 2.1% larger, because `reghdfe` counts each runner's slopes in the small-sample factor, while the coefficients differ by up to $10^{-3}$ standard errors ([validation/record_level_stata_vs_paper.csv](validation/record_level_stata_vs_paper.csv)). The panels derive from the licensed FitRec records and are not distributed. The [source scripts](source_workflow/README.md) rebuild the running cohort from the original FitRec files and prepare the weather requests.
+The [record-level scripts](record_level/README.md) fit the 294 models from the prepared panels of runs, runner-days, runner-weeks and recorded runs and from the time zones of the runs, in R ([record_level/R](record_level/R)) and in Stata with `reghdfe` ([record_level/stata](record_level/stata)). They also compute the Lee-type bounds and the descriptive rates by bin. The R estimates match those of the paper to within $2\times10^{-12}$ for the coefficients and $4\times10^{-10}$ in relative terms for the standard errors ([validation/record_level_vs_paper.csv](validation/record_level_vs_paper.csv)). The Stata coefficients match to within $10^{-10}$ standard errors and the standard errors clustered by runner to within $10^{-4}$ in relative terms, except where `reghdfe` departs from the paper's estimator. Two-way clustered standard errors differ by up to 0.9%, and in the check with runner-specific seasonal cycles the standard errors are 0.3% to 2.1% larger, because `reghdfe` counts each runner's slopes in the small-sample factor, while the coefficients differ by up to $10^{-3}$ standard errors ([validation/record_level_stata_vs_paper.csv](validation/record_level_stata_vs_paper.csv)). The panels derive from the licensed FitRec records and are not distributed. The [source scripts](source_workflow/README.md) rebuild the running cohort from the original FitRec files and prepare the weather requests.
 
-Table 1 and the sample counts come from the descriptive analysis of the earlier version of this project, which also studied heart rate; its code and aggregate data remain available at the tag [`v1.0`](https://github.com/garciawitulski/fitrec-heat-running/tree/v1.0). The scripts render Table 1 from its printed values and do not recompute it, the sample counts or the few other descriptive statistics of the text that come directly from the individual records, such as the countries of the runs on days of 30 °C or more. The clock-change estimates of Section 4.6 and Appendix B are fitted from the individual records like the other models and reproduced from their moments.
+Table S1 and the sample counts come from the descriptive analysis of the earlier version of this project, which also studied heart rate; its code and aggregate data remain available at the tag [`v1.0`](https://github.com/garciawitulski/fitrec-heat-running/tree/v1.0). The scripts render Table S1 from its printed values and do not recompute it, the sample counts or the few other descriptive statistics of the text that come directly from the individual records, such as the countries of the runs on days of 30 °C or more. The clock-change estimates of Section 4.6, Supplementary Section S3 and Table S4 are fitted from the individual records like the other models and reproduced from their moments.
 
 ## Data sources
 

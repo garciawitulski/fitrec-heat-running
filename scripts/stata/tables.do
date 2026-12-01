@@ -1,28 +1,68 @@
-* Step 2. Tables 1 to 4, A1 and A2.
-* Tables 2 to 4, A1 and A2 are filled from the contrasts following scripts/spec/tables.csv: coefficient with stars and,
-* below it, the standard error in parentheses. Table 1 reproduces the printed descriptive statistics
-* (data/published/table1_cells.csv). Each table is written as CSV (the layout of the paper) and HTML; all cells of the
-* regression tables are also written to tables/table_cells.csv, which checks.do compares with the paper.
+* Step 2. Tables 1 to 3 and S1 to S4.
+* Tables 1 to 3 and S2 to S4 are filled from the contrasts following scripts/spec/tables.csv: coefficient with stars and,
+* below it, the standard error in parentheses; p values of tests (kind p, or plt with values below 0.001 printed as <0.001);
+* and, in Table S4, the released counts and the numbers of time zones and switches from data/aggregate/descriptives.csv
+* (kind desc). Table S1 reproduces the printed descriptive statistics (data/published/tableS1_cells.csv). Each table is
+* written as CSV (the layout of the paper) and HTML; all cells of the regression tables are also written to
+* tables/table_cells.csv, which checks.do compares with the paper.
 
 capture mkdir "$HEAT_OUT/tables"
 
 mata:
-// Cells of the regression tables: table, panel, row_order, row, column, kind, printed, stars, alternative printed and stars.
-string matrix heat_cells(string scalar layoutfile)
+// Values of data/aggregate/descriptives.csv by key table/bin/quantity (the count rows of Table S4).
+transmorphic heat_desc_map(string scalar path)
 {
+	transmorphic A
+	string matrix X
+	string rowvector vn
+	real scalar i
+	A = asarray_create()
+	X = heat_read(path, vn)
+	for (i = 1; i <= rows(X); i++) {
+		asarray(A, X[i, heat_col(vn, "table")] + "/" + X[i, heat_col(vn, "bin")] + "/" + X[i, heat_col(vn, "quantity")],
+		        strtoreal(X[i, heat_col(vn, "value")]))
+	}
+	return(A)
+}
+
+// p value in a table cell, with values below 0.001 printed as <0.001.
+string scalar heat_plt(real scalar p, real scalar d)
+{
+	if (missing(p)) return("")
+	if (p < 0.001) return("<0.001")
+	return(heat_num(p, d))
+}
+
+// Cells of the regression tables: table, panel, row_order, row, column, kind, printed, stars, alternative printed and stars.
+string matrix heat_cells(string scalar layoutfile, string scalar descfile)
+{
+	transmorphic D
 	string matrix L, C
 	string rowvector vn
-	real scalar i, d, n
+	real scalar i, d, n, v
 	real rowvector r
+	string scalar kind, key
+	D = heat_desc_map(descfile)
 	L = heat_read(layoutfile, vn)
 	C = J(0, 10, "")
 	for (i = 1; i <= rows(L); i++) {
-		r = heat_get(L[i, heat_col(vn, "contrast_id")])
 		d = strtoreal(L[i, heat_col(vn, "digits")])
+		kind = L[i, heat_col(vn, "kind")]
 		base = (L[i, heat_col(vn, "table")], L[i, heat_col(vn, "panel")], L[i, heat_col(vn, "row_order")],
 		        L[i, heat_col(vn, "row")], L[i, heat_col(vn, "column")])
-		if (L[i, heat_col(vn, "kind")] == "p") {
+		if (kind == "desc") {
+			key = L[i, heat_col(vn, "contrast_id")]
+			if (!asarray_contains(D, key)) _error(3498, "no descriptive value for " + key)
+			v = asarray(D, key)
+			C = C \ (base, "estimate", heat_num(v, d), "", heat_num(v, d), "")
+			continue
+		}
+		r = heat_get(L[i, heat_col(vn, "contrast_id")])
+		if (kind == "p") {
 			C = C \ (base, "estimate", heat_num(r[9], d), "", heat_num(r[10], d), "")
+		}
+		else if (kind == "plt") {
+			C = C \ (base, "estimate", heat_plt(r[9], d), "", heat_plt(r[10], d), "")
 		}
 		else {
 			C = C \ (base, "estimate", heat_num(r[3], d), heat_stars(r[9]), heat_num(r[3], d), heat_stars(r[10]))
@@ -159,7 +199,7 @@ void heat_table1(string scalar cellsfile, string matrix M, string scalar outdir)
 	real scalar o
 	string scalar pn
 	T = heat_read(cellsfile, vn)
-	hdr = tokens(heat_meta(M, "table1", "header"), "|")
+	hdr = tokens(heat_meta(M, "tableS1", "header"), "|")
 	hdr = select(hdr, hdr :!= "|")
 	body = "<thead>" \ heat_th(hdr) \ "</thead>" \ "<tbody>"
 	csv = heat_csvline(("row", hdr))
@@ -180,8 +220,8 @@ void heat_table1(string scalar cellsfile, string matrix M, string scalar outdir)
 	body[rows(body)] = subinstr(body[rows(body)], "<tr", "<tr class=" + char(34) + "last" + char(34), 1)
 	body = body \ "</tbody>"
 	csv[1] = uchar(65279) + csv[1]
-	heat_write_lines(outdir + "/table_1.csv", csv)
-	heat_write_lines(outdir + "/table_1.html", heat_page(heat_meta(M, "table1", "title"), body, heat_meta(M, "table1", "note")))
+	heat_write_lines(outdir + "/table_S1.csv", csv)
+	heat_write_lines(outdir + "/table_S1.html", heat_page(heat_meta(M, "tableS1", "title"), body, heat_meta(M, "tableS1", "note")))
 }
 
 void heat_cells_to_data(string matrix C)
@@ -205,15 +245,15 @@ void heat_cells_to_data(string matrix C)
 end
 
 mata:
-HEAT_CELLS = heat_cells(st_global("HEAT_REPO") + "/scripts/spec/tables.csv")
+HEAT_CELLS = heat_cells(st_global("HEAT_REPO") + "/scripts/spec/tables.csv", st_global("HEAT_REPO") + "/data/aggregate/descriptives.csv")
 vn = J(1, 0, "")
 META = heat_read(st_global("HEAT_REPO") + "/scripts/spec/table_meta.csv", vn)
 META = META[., (heat_col(vn, "table"), heat_col(vn, "item"), heat_col(vn, "value"))]
 tabs = uniqrows(HEAT_CELLS[., 1])
 for (t = 1; t <= rows(tabs); t++) heat_render(HEAT_CELLS, META, tabs[t], st_global("HEAT_OUT") + "/tables")
-heat_table1(st_global("HEAT_REPO") + "/data/published/table1_cells.csv", META, st_global("HEAT_OUT") + "/tables")
+heat_table1(st_global("HEAT_REPO") + "/data/published/tableS1_cells.csv", META, st_global("HEAT_OUT") + "/tables")
 heat_cells_to_data(HEAT_CELLS)
 end
 sort table row_order column kind
 export delimited using "$HEAT_OUT/tables/table_cells.csv", replace
-noisily display as text "  tables 1-4, A1 and A2 written"
+noisily display as text "  tables 1-3 and S1-S4 written"

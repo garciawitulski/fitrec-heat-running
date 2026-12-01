@@ -1,7 +1,9 @@
-# Step 3. Figures 1 to 3, A1 and A2 (PDF and PNG), drawn with ggplot2 and patchwork.
+# Step 3. Figures 1 to 3 and S1 to S4 (PDF and PNG), drawn with ggplot2 and patchwork.
 # Figure 1 uses the aggregate series in data/published/figures/ and the distribution of runs and runner-days across the
-# 5 degree C bins (data/aggregate/descriptives.csv). The other figures plot the contrasts of step 1: the coefficients on
-# the bins of the main specification, the distributed-lag profile, the workout types and the restricted cubic spline.
+# 5 degree C bins (data/aggregate/descriptives.csv). Figures 2, 3 and S2 to S4 plot the contrasts of step 1: the coefficients
+# on the bins of the main specification, the distributed-lag profile, the workout types, the restricted cubic spline and the
+# jumps in start time after the clock changes. Figure S1, the map of where the runs were recorded, is built from the GPS
+# positions of the individual runs and is copied as published (data/published/figures/figure_S1_map.pdf and .png).
 # Colours: three categorical slots (deep blue, burnt orange, teal) that keep every pair apart under the three common
 # colour-vision deficiencies (smallest simulated difference 11.5 Delta E, OKLab x 100) and a five-step heat scale for the
 # bands of the daily maximum (cool blue, neutral grey, three warm steps), checked the same way for neighbouring steps.
@@ -193,7 +195,7 @@ local({
     theme_pub() + inside(0.02, 0.97)
   save_fig(p2a | p2b | p2c, "figure_2_timing", 7.4, 2.75)
 
-  # ---------------------------------------------------------------- Figures 3 and A2: runs around a hot day, other workouts
+  # ---------------------------------------------------------------- Figures 3 and S3: runs around a hot day, other workouts
   acts <- c(any_sport = "Any workout", outdoor_running = "Outdoor run, any record", treadmill_running = "Treadmill run",
             outdoor_cycling = "Outdoor ride", cycling_recreation = "Logged as recreation",
             cycling_transport = "Logged as transport", indoor_cycling = "Indoor cycling", walking_hiking = "Walking or hiking",
@@ -253,15 +255,15 @@ local({
                                     title("b", paste0("Workouts logged on a day of 30 ", DEG, " or more"))),
                       xlab_b = paste0("Change from a day of 15\u201320 ", DEG, " (pp)"))
   save_fig(f3, "figure_3_participation_activities", 7.4, 3.25)
-  fa2 <- participation(single = paste0("spline/lags/run|spline_P95_day_", -3:7),
+  fs3 <- participation(single = paste0("spline/lags/run|spline_P95_day_", -3:7),
                        cumulative = paste0("spline/lags/run|spline_P95_cumulative_0_to_", 0:7),
                        activities = paste0("spline/sports/", names(acts), "|spline_P95"),
                        titles = list(title("a", "Runs around a day at the 95th percentile (spline)"),
                                      title("b", "Workouts logged at the 95th percentile (spline)")),
                        xlab_b = "Change at P95 relative to P50 (pp)")
-  save_fig(fa2, "figure_A2_participation_spline", 7.4, 3.25)
+  save_fig(fs3, "figure_S3_participation_spline", 7.4, 3.25)
 
-  # ---------------------------------------------------------------- Figure A1: bins against the restricted cubic spline
+  # ---------------------------------------------------------------- Figure S2: bins against the restricted cubic spline
   panels <- data.table(model = c("session/start_minutes", "session/start_before_09", "session/start_after_19", "session/gap",
                                  "session/speed", "session/log_distance", "daily/same_day_run", "sports/outdoor_cycling",
                                  "sports/outdoor_running"),
@@ -280,7 +282,7 @@ local({
   pts[, series := factor(series, levels = panels$title)]
   cur[, series := factor(series, levels = panels$title)]
   lv <- c("5 \u00b0C bins (main specification)", "Restricted cubic spline")
-  fa1 <- ggplot() +
+  fs2 <- ggplot() +
     annotate("rect", xmin = 15, xmax = 20, ymin = -Inf, ymax = Inf, fill = SHADE) +
     zero() +
     geom_ribbon(data = cur, aes(t, ymin = lo, ymax = hi), fill = ORANGE, alpha = 0.13) +
@@ -298,6 +300,56 @@ local({
     labs(x = paste0("Daily maximum (", DEG, ")"), y = NULL) +
     theme_pub() + theme(legend.position = "top", legend.justification = "left", panel.spacing.x = unit(14, "pt"),
                         panel.spacing.y = unit(10, "pt"), legend.box.margin = margin(0, 0, 2, -4))
-  save_fig(fa1, "figure_A1_bins_spline", 7.4, 6.4)
-  message("  figures 1-3, A1 and A2 written (PDF and PNG)")
+  save_fig(fs2, "figure_S2_bins_spline", 7.4, 6.4)
+
+  # ---------------------------------------------------------------- Figure S4: start times around the clock changes
+  versions <- c(bins_precip = "Main specification", bins_noprecip = "Without precipitation",
+                spline = "Spline, without precipitation")
+  vcol <- setNames(c(BLUE, ORANGE, TEAL), versions)
+  vshape <- setNames(c(21, 22, 24), versions)
+  jumps <- rbindlist(lapply(names(versions), function(v) {
+    j <- pick(paste0("clock/start_minutes/", v, "|", c("jump_forward", "jump_back")))
+    j[, .(version = versions[[v]], x = c(1, 2) + (match(v, names(versions)) - 2) * 0.16, est = display_estimate,
+          lo = ci_low, hi = ci_high)]
+  }))
+  jumps[, version := factor(version, levels = versions)]
+  ref_lab <- function(x, y, label, hjust) annotate("text", x = x, y = y, label = label, hjust = hjust, vjust = -0.45, size = 2.15,
+                                                   colour = MUTED, family = FONT)
+  ps4a <- ggplot(jumps) +
+    geom_hline(yintercept = c(-60, 60), colour = "#8f8f8f", linewidth = 0.32, linetype = "dashed") +
+    zero() +
+    ref_lab(0.55, 60, "Follows the sun", 0) + ref_lab(2.45, -60, "Follows the sun", 1) + ref_lab(1.5, 0, "Follows the clock", 0.5) +
+    geom_errorbar(aes(x, ymin = lo, ymax = hi, colour = version), width = 0, linewidth = 0.55, show.legend = FALSE) +
+    geom_point(aes(x, est, fill = version, shape = version), colour = "white", size = 2, stroke = 0.4) +
+    scale_colour_manual(values = vcol, aesthetics = c("colour", "fill")) +
+    scale_shape_manual(values = vshape) +
+    scale_x_continuous(breaks = c(1, 2), labels = c("Clocks go forward", "Clocks go back"), limits = c(0.5, 2.5)) +
+    scale_y_continuous(breaks = seq(-60, 60, 20), labels = num, limits = c(-75, 75)) +
+    labs(title = title("a", "Jumps in start time after the switch"), x = NULL, y = "Change in clock start time (minutes)") +
+    theme_pub() + inside(0.99, 0.8, c(1, 1))
+  share <- rbindlist(lapply(names(versions), function(v) {
+    s <- pick(paste0("clock/start_minutes/", v, "|share_of_clock_shift_followed"))
+    s[, .(version = versions[[v]], x = match(v, names(versions)), est = display_estimate, lo = ci_low, hi = ci_high)]
+  }))
+  share[, version := factor(version, levels = versions)]
+  ps4b <- ggplot(share) +
+    geom_hline(yintercept = 1, colour = "#8f8f8f", linewidth = 0.32, linetype = "dashed") +
+    zero() +
+    ref_lab(0.55, 1, "Follows the sun", 0) + ref_lab(0.55, 0, "Follows the clock", 0) +
+    geom_errorbar(aes(x, ymin = lo, ymax = hi, colour = version), width = 0, linewidth = 0.55, show.legend = FALSE) +
+    geom_point(aes(x, est, fill = version, shape = version), colour = "white", size = 2, stroke = 0.4, show.legend = FALSE) +
+    scale_colour_manual(values = vcol, aesthetics = c("colour", "fill")) +
+    scale_shape_manual(values = vshape) +
+    scale_x_continuous(breaks = 1:3, labels = c("Main", "Without\nprecipitation", "Spline, without\nprecipitation"),
+                       limits = c(0.5, 3.5)) +
+    scale_y_continuous(breaks = seq(0, 1, 0.2), labels = num, limits = c(-0.15, 1.15)) +
+    labs(title = title("b", "Share of the clock change followed"), x = NULL, y = "Share of the one-hour change") +
+    theme_pub()
+  save_fig((ps4a | ps4b) + plot_layout(widths = c(1.45, 1)), "figure_S4_clock_changes", 7.4, 2.9)
+
+  # ---------------------------------------------------------------- Figure S1: map (copied as published)
+  for (ext in c("pdf", "png")) {
+    stopifnot(file.copy(file.path(fig, paste0("figure_S1_map.", ext)), file.path(out, paste0("figure_S1_map.", ext)), overwrite = TRUE))
+  }
+  message("  figures 1-3 and S1-S4 written (PDF and PNG)")
 })

@@ -1,6 +1,8 @@
 table,bin,quantity,value
 clock,bins_precip,time_zones,60
 clock,bins_precip,switches,339
+clock,bins_noprecip,time_zones,60
+clock,bins_noprecip,switches,339
 clock,spline,time_zones,60
 clock,spline,switches,339
 runner_days,lt0,run_rate_percent,14.590797003675601
@@ -91,6 +93,8 @@ runner_days,15_20,window_after_19_rate_percent,3.1747253381563501
 runner_days,20_25,window_after_19_rate_percent,3.90079180251514
 runner_days,25_30,window_after_19_rate_percent,3.7819711490763299
 runner_days,30plus,window_after_19_rate_percent,3.25625439105599
+clock,bins_noprecip,sessions_at_least,23040
+clock,bins_noprecip,runners_at_least,660
 clock,bins_precip,sessions_at_least,23040
 clock,bins_precip,runners_at_least,660
 clock,spline,sessions_at_least,23080

@@ -79,18 +79,19 @@ aligned <- function(m, w) {
 }
 
 # t-based summaries at both ends of the released interval of runner counts (df[1] fewer, df[2] more degrees of freedom).
-summarise_t <- function(est, se, df, scale) {
+# The p value tests the value `null` (zero except for the share of the clock change tested against one).
+summarise_t <- function(est, se, df, scale, null = 0) {
   q <- qt(0.975, df)
-  p <- 2 * pt(-abs(est / se), df)
+  p <- 2 * pt(-abs((est - null) / se), df)
   data.table(estimate = est, se = se, display_estimate = display_value(est, scale), display_se = display_se(est, se, scale),
              ci_low = display_value(est - q[1] * se, scale), ci_high = display_value(est + q[1] * se, scale),
              ci_low_narrow = display_value(est - q[2] * se, scale), ci_high_narrow = display_value(est + q[2] * se, scale),
              p_value = p[1], p_value_min = p[2], df_min = df[1], df_max = df[2])
 }
 
-linear_contrast <- function(m, w) {
+linear_contrast <- function(m, w, null = 0) {
   v <- aligned(m, w)
-  summarise_t(sum(v * m$beta), sqrt(drop(t(v) %*% m$V %*% v)), m$df, m$scale)
+  summarise_t(sum(v * m$beta), sqrt(drop(t(v) %*% m$V %*% v)), m$df, m$scale, null)
 }
 
 timing_contrast <- function(m1, m2, C, w) {
@@ -127,6 +128,9 @@ fmt_num <- function(x, d) {
 fmt_ci <- function(lo, hi, d) paste(fmt_num(lo, d), "to", fmt_num(hi, d))
 
 fmt_p <- function(p) if (p < 0.001) "< 0.001" else paste("=", formatC(p, format = "f", digits = 3))
+
+# p value in a table cell, with values below 0.001 printed as <0.001 (Table S4).
+fmt_p_cell <- function(p, d = 3) if (is.na(p)) "" else if (p < 0.001) "<0.001" else fmt_num(p, d)
 
 stars_of <- function(p) ifelse(is.na(p), "", ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", ""))))
 

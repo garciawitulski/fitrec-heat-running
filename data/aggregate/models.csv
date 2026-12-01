@@ -1,4 +1,5 @@
 model_id,family,outcome,specification,scale,terms,observations_at_least,runners_at_least,runners_at_most,second_clusters,two_way,outcome_mean,note
+clock/start_minutes/bins_noprecip,clock,start_minutes,"bins of the daily maximum and weekday indicators, no precipitation",level,forward_jump back_jump,23040,660,669,,False,857.58699709214,the runs of clock/start_minutes/bins_precip
 clock/start_minutes/bins_precip,clock,start_minutes,"bins of the daily maximum, precipitation and weekday indicators",level,forward_jump back_jump,23040,660,669,,False,857.58699709214,
 clock/start_minutes/spline,clock,start_minutes,"restricted cubic spline and weekday indicators, no precipitation",level,forward_jump back_jump,23080,660,669,,False,857.22896629408206,
 daily/same_day_run/c1,daily,same_day_run,column 1,x100,Dlt0 D0_5 D5_10 D10_15 D20_25 D25_30 D30plus,503120,720,729,,False,17.673107730469098,

@@ -1,7 +1,9 @@
-# Step 2. Tables 1 to 4, A1 and A2.
-# Tables 2 to 4, A1 and A2 are filled from estimates/contrasts.csv following scripts/spec/tables.csv: coefficient with stars
-# and, below it, the standard error in parentheses. Table 1 reproduces the printed descriptive statistics
-# (data/published/table1_cells.csv). Each table is written as CSV (the layout of the paper) and HTML; all cells of the
+# Step 2. Tables 1 to 3 and S1 to S4.
+# Tables 1 to 3 and S2 to S4 are filled from estimates/contrasts.csv following scripts/spec/tables.csv: coefficient with stars
+# and, below it, the standard error in parentheses; p values of tests (kind p, or plt with values below 0.001 printed as
+# <0.001); and, in Table S4, the released counts of sessions and runners and the numbers of time zones and switches from
+# data/aggregate/descriptives.csv (kind desc). Table S1 reproduces the printed descriptive statistics
+# (data/published/tableS1_cells.csv). Each table is written as CSV (the layout of the paper) and HTML; all cells of the
 # regression tables are also written to tables/table_cells.csv, which scripts/R/checks.R compares with the paper.
 local({
   out <- file.path(public_out, "tables")
@@ -9,11 +11,28 @@ local({
   layout <- read_csv(file.path(repo, "scripts", "spec", "tables.csv"), colClasses = list(character = c("panel", "row")))
   layout[is.na(panel), panel := ""]
   meta <- read_csv(file.path(repo, "scripts", "spec", "table_meta.csv"))
+  desc <- read_csv(file.path(repo, "data", "aggregate", "descriptives.csv"))
+  desc_value <- function(key) {
+    k <- strsplit(key, "/", fixed = TRUE)[[1]]
+    v <- desc[table == k[1] & bin == k[2] & quantity == k[3], value]
+    if (length(v) != 1L) stop("No descriptive value for ", key)
+    v
+  }
   est <- ESTIMATES
   x <- merge(layout, est, by.x = "contrast_id", by.y = "id", all.x = TRUE, sort = FALSE)
   if (anyNA(x$estimate) && any(is.na(x$estimate) & x$kind == "cell")) stop("Missing estimates for table cells")
   cells <- rbindlist(lapply(seq_len(nrow(x)), function(i) {
     r <- x[i]
+    if (r$kind == "desc") {
+      v <- fmt_num(desc_value(r$contrast_id), r$digits)
+      return(data.table(table = r$table, panel = r$panel, row_order = r$row_order, row = r$row, column = r$column,
+                        kind = "estimate", printed = v, stars = "", printed_alternative = v, stars_alternative = ""))
+    }
+    if (r$kind == "plt") {
+      return(data.table(table = r$table, panel = r$panel, row_order = r$row_order, row = r$row, column = r$column,
+                        kind = "estimate", printed = fmt_p_cell(r$p_value, r$digits), stars = "",
+                        printed_alternative = fmt_p_cell(r$p_value_min, r$digits), stars_alternative = ""))
+    }
     if (r$kind == "p") {
       return(data.table(table = r$table, panel = r$panel, row_order = r$row_order, row = r$row, column = r$column,
                         kind = "estimate", printed = fmt_num(r$p_value, r$digits), stars = "",
@@ -93,10 +112,10 @@ local({
     writeLines(page(item(tab, "title"), body, item(tab, "note")), file.path(out, paste0(name, ".html")), useBytes = TRUE)
   }
 
-  # Table 1: printed descriptive statistics.
-  t1 <- read_csv(file.path(repo, "data", "published", "table1_cells.csv"), colClasses = list(character = c("panel", "row", "printed")))
+  # Table S1: printed descriptive statistics.
+  t1 <- read_csv(file.path(repo, "data", "published", "tableS1_cells.csv"), colClasses = list(character = c("panel", "row", "printed")))
   t1[is.na(printed), printed := ""]
-  hdr <- strsplit(item("table1", "header"), "|", fixed = TRUE)[[1]]
+  hdr <- strsplit(item("tableS1", "header"), "|", fixed = TRUE)[[1]]
   body <- c("<thead>", header_row(hdr), "</thead>", "<tbody>")
   rows_csv <- list()
   for (pn in unique(t1$panel)) {
@@ -111,7 +130,7 @@ local({
   body[length(body)] <- sub("^<tr", "<tr class=\"last\"", body[length(body)])
   body <- c(body, "</tbody>")
   csv <- rbindlist(lapply(rows_csv, function(r) as.data.table(setNames(r, c("row", hdr)))))
-  fwrite(csv, file.path(out, "table_1.csv"), bom = TRUE)
-  writeLines(page(item("table1", "title"), body, item("table1", "note")), file.path(out, "table_1.html"), useBytes = TRUE)
-  message("  tables 1-4, A1 and A2 written")
+  fwrite(csv, file.path(out, "table_S1.csv"), bom = TRUE)
+  writeLines(page(item("tableS1", "title"), body, item("tableS1", "note")), file.path(out, "table_S1.html"), useBytes = TRUE)
+  message("  tables 1-3 and S1-S4 written")
 })

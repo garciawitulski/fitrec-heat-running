@@ -11,186 +11,90 @@ ShareIncompleteWeather,5.5
 SessPerRunnerMed,79
 SpanMed,678
 ShareMale,87.3
-ShareFourCountries,51.1
-ShareSH,3.0
 TmaxMean,15.3
 Tpfifty,15.40
-Tpninety,27.64
 Tpnf,30.51
-TpnfMinusPfifty,15.11
 KnotLow,4.1
 KnotMid,15.4
 KnotHigh,27.6
-ERALandRes,9
 ShareGeThirty,5.8
 ShareRunnersGeThirty,41.5
-StartMed,14:45
-ShareBeforeNine,19.7
-ShareAfterNineteen,17.3
-DurMed,45.9
-DistMed,8.1
 SpeedMean,3.14
-SessTempMean,12.6
-GapMean,2.7
 PanelRunners,729
 PanelDays,"503,410"
-ShareRunDays,17.7
-ShareAnySport,48.9
-ShareCycling,14.3
-ShareCyclingRec,12.2
-ShareCyclingTrans,2.4
-ShareOutdoorRun,31.7
-ShareSwim,1.9
-ShareIndoorCyc,1.3
 WeatherAvailSessions,99.8
 WeatherAvailDays,99.9
 ResidSDRunnerMeans,7.3
 ResidSDMain,4.1
-ContrastResidSD,3.7
 UnadjRunTempHot,26.7
 UnadjGapHot,6.0
 UnadjGapCold,1.8
 RangePnf,9.4
 RangePfifty,6.7
-PrecipMean,2.1
-PrecipSD,4.3
 PrecipMed,0.4
-PrecipQone,0.0
-PrecipQthree,2.4
 ShareRunsWet,37.5
 PrecipCoefRun,0.13
-PrecipCoefRunCI,0.11 to 0.16
 StartPnfAbs,30.5
-StartPnfCIAbs,8.7 to 52.4
 EarlyPnf,11.6
-EarlyPnfCI,8.9 to 14.2
 LatePnf,8.2
-LatePnfCI,4.7 to 11.7
 GapPnfAbs,3.06
-GapPnfCIAbs,2.80 to 3.32
 GapFixedHour,2.33
-GapFixedHourCI,2.11 to 2.56
 GapTiming,0.72
-GapTimingCI,0.59 to 0.86
 GapTimingShare,24
 SessRiseFixedHour,12.9
 SessRiseObserved,12.2
 TimingOffsetShare,6
 RankPnf,−11.8
-RankPnfCI,−13.7 to −9.9
 SpeedPnfAbs,0.064
-SpeedPnfCIAbs,0.026 to 0.102
 SpeedPnfPct,2.1
-DurPnf,−5.3
-DurPnfCI,−10.5 to 0.2
-DistPnf,−7.2
-DistPnfCI,−12.2 to −2.0
 StartNoPrecip,31.2
-GapNoPrecip,3.17
-SpeedNoPrecip,0.060
 StartWthree,25.4
-GapWthree,2.55
 GapFixedWthree,1.85
 SpeedWthree,0.074
 TimingWthree,0.70
 PartAbs,1.72
-PartCIAbs,0.41 to 3.04
 PartShare,9
 PartNoPrecipAbs,1.20
-PartNoPrecipCI,−2.51 to 0.11
-PartWthreeAbs,1.98
 PartAnyRunAbs,1.95
-PartAnyRunCI,−3.39 to −0.51
 DLDayZero,−1.59
-DLDayZeroCI,−2.70 to −0.48
 DLAfter,−0.42
-DLAfterCI,−2.17 to 1.33
 DLCum,−2.01
-DLCumCI,−3.98 to −0.04
 DLLeads,−0.10
-DLLeadsCI,−1.36 to 1.16
-DLLeadsP,0.06
+DLLeadsP,0.061
 DLLeadsNoPrecip,0.39
 DLLeadsNoPrecipP,0.009
 DLExpectedDays,146
 DLLostDays,2.0
 DLLostShare,1.4
 WkMinutes,2.13
-WkMinutesCI,0.67 to 3.58
 WkKm,0.45
-WkKmCI,0.21 to 0.69
-WkMinutesMean,81
-WkKmMean,13.8
 WkMinutesShare,2.6
 WkKmShare,3.3
-ActAny,0.39
-ActAnyCI,−1.13 to 1.92
 ActCyc,1.27
-ActCycCI,0.16 to 2.37
-ActCycRec,0.74
-ActCycRecCI,−0.30 to 1.78
-ActCycTrans,0.57
-ActCycTransCI,0.00 to 1.13
 ActRun,−2.02
-ActRunCI,−3.47 to −0.58
-ActTread,−0.13
-ActTreadCI,−0.32 to 0.06
-ActSwim,0.34
-ActSwimCI,−0.03 to 0.72
 ActIndoorCyc,0.63
-ActIndoorCycCI,0.29 to 0.97
-ActAnyNoPrecip,2.11
-ActCycNoPrecip,2.51
-ActAnyWthree,−1.07
 ActCycWthree,−0.38
-ActCycWthreeCI,−1.58 to 0.82
-ActCycNoFE,2.32
 StartSun,26.4
-StartSunCI,5.4 to 47.3
 SpeedSun,0.040
-SpeedSunCI,0.002 to 0.079
 DSTForward,19.6
-DSTForwardCI,−0.9 to 40.2
 DSTBack,21.0
-DSTBackCI,1.1 to 40.8
 DSTShare,0.34
-DSTShareCI,0.09 to 0.58
-DSTSessions,"23,040"
+DSTSessionsAbout,"23,000"
 DSTRunners,660
 DSTZones,60
 WeekendGapDiff,0.37
-WeekendGapDiffCI,0.03 to 0.72
 WeekendEarlyDiff,9.9
-WeekendEarlyDiffCI,5.0 to 14.9
 WeekendEarlyWeekday,8.6
 WeekendEarlyWeekend,18.5
-StartCell,26.0
-StartUsual,27.7
-StartDew,27.9
 StartEqual,72.2
-StartEqualCI,41.9 to 102.6
-StartTwoWayCI,8.5 to 52.6
-GapDew,3.76
 SpeedDew,0.049
-SpeedDewCI,0.010 to 0.088
 SpeedEqualW,0.116
-SpeedEqualWCI,0.059 to 0.174
-PartTwoWayCI,0.38 to 3.06
-PartUsual,2.08
-PartUsualCI,−4.77 to 0.61
-PartEqual,2.10
-DLCumUsual,−2.19
-DLCumUsualCI,−6.10 to 1.71
-DLCumPlags,−1.85
-DLCumPlagsCI,−3.86 to 0.15
 DLLeadsMaxRobust,0.28
-CycDew,1.65
-CycUsual,1.79
 UsualCellRunners,230
 NRecordedRuns,"197,580"
+NRecordedRunsAbout,"197,600"
 ShareRunsWithHR,55.0
 HRShareChange,−1.31
-HRShareChangeCI,−4.31 to 1.70
 LeeShare,9.4
 LeeShareLow,16.6
 SpeedLeeLow,−0.167
@@ -203,38 +107,20 @@ SelEarlyMax,1.6
 SelLateMax,1.8
 SelEarlyMaxLow,3.1
 SelLateMaxLow,3.5
-PartNoPrecipCIAbs,−0.11 to 2.51
-PartUsualCIAbs,−0.61 to 4.77
-PartAnyRunCIAbs,0.51 to 3.39
 BaseAnyRun,31.4
-BaseAnySport,48.8
 BaseCycling,14.2
-BaseCyclingRec,12.2
-BaseCyclingTrans,2.3
-BaseSwim,1.9
-WkRuns,−0.017
-WkRunsCI,−0.037 to 0.003
-WkAnyWorkouts,0.029
-WkAnyWorkoutsCI,−0.018 to 0.075
 WeekendStartWeekday,38.6
-WeekendStartWeekdayCI,14.2 to 62.9
 WeekendStartWeekend,12.6
-WeekendStartWeekendCI,−21.2 to 46.4
 EarlyMinRobust,8.3
 EarlyMaxRobust,15.7
-ActCycTransWthree,0.45
-ActCycTransWthreeCI,−0.17 to 1.07
 LadderStartOne,131.6
 LadderStartTwo,145.7
 LadderStartThree,31.5
 LadderSpeedOne,0.454
 LadderSpeedTwo,0.481
 LadderSpeedThree,0.067
-LadderTimingOne,1.68
-LadderTimingTwo,1.73
 LadderPartMin,1.67
 LadderPartMax,1.83
-BinMeanRef,17.5
 BinMeanTop,32.8
 BinMeanDiff,15.2
 DurPnfAbs,5.3
@@ -243,29 +129,21 @@ StartNext,16.8
 EarlyNext,7.2
 LateNext,4.9
 PartNext,0.80
-PartNextCIAbs,−0.05 to 1.64
-RunRateTop,16.5
 ShareDaysRefBin,20.7
 ShareDaysTopBin,6.5
 EarlyShareRef,15.6
 LateShareRef,17.5
 EarlyShareTop,48.0
-LateShareTop,21.2
 ShareSessRefBin,21.5
 RefRunRate,18.3
 ActCycNext,1.92
-ActCycNextCI,1.02 to 2.83
 ActIndoorCycSeason,−0.14
 ActAnyNext,1.52
-ActAnyNextCI,0.40 to 2.65
 EarlySun,11.1
 LateSun,8.5
 WeekendGapP,< 0.001
-WeekendEarlyP,< 0.001
 StartMinRobust,23.2
 StartMaxRobust,30.5
-EarlySeason,8.3
-LateSeason,5.3
 LateMinRobust,4.7
 LateMaxRobust,8.7
 GapMinRobust,2.55
@@ -274,47 +152,77 @@ PartMinRobust,1.59
 PartMaxRobust,2.10
 DLCumSmallRobust,−1.85
 DLCumLargeRobust,−2.75
-DLCumTwoWay,−2.01
-DLCumTwoWayCI,−4.03 to 0.01
 DLLeadsMinRobust,−0.89
 CycMaxRobust,2.39
 CycMinRobust,1.27
 WinEarly,1.86
 WinEarlyBase,3.14
 WinMorning,0.98
-WinMorningBase,3.53
 WinMidday,2.50
-WinMiddayBase,4.77
 WinEvening,1.34
-WinEveningBase,3.81
 WinLate,1.12
 WinLateBase,3.17
 WinLostSum,4.8
 WinGainSum,3.0
-WeekendEarlyDiffTwCI,4.9 to 15.0
-WeekendGapDiffTwCI,0.01 to 0.73
 WeekendTwP,< 0.001
-DSTShareSpline,0.34
 TopBinRunners,340
-TopBinRuns,"6,133"
-TopBinRunnersShare,41.5
+TopBinRuns,"6,134"
 TopBinShareTH,27
 TopBinShareUS,17
 TopBinShareES,12
 TopBinRunnersTH,34
 HotDaysYear,24
 AnnualLossMin,51
-AnnualLossMinCI,16 to 85
 AnnualLossShare,1.2
 SplStart,29.5
-SplStartCI,9.7 to 49.3
 SplEarly,11.6
 SplLate,7.7
 SplGap,3.14
-SplSpeed,0.051
 SplDur,−1.8
 SplDist,−3.4
 SplPart,1.54
-SplPartCI,0.32 to 2.76
 SplCyc,2.14
-SplCycCI,0.92 to 3.36
+ActAnyNextPv,= 0.008
+ActAnyPv,= 0.611
+ActCycNextPv,< 0.001
+ActCycPv,= 0.025
+ActCycWthreePv,= 0.534
+ActIndoorCycPv,< 0.001
+ActRunPv,= 0.006
+DLAfterPv,= 0.636
+DLCumPlagsPv,= 0.070
+DLCumPv,= 0.045
+DLCumTwoWayPv,= 0.051
+DLCumUsualPv,= 0.269
+DLDayZeroPv,= 0.005
+DLLeadsPv,= 0.871
+DSTBackPv,= 0.038
+DSTForwardPv,= 0.061
+DSTSharePv,= 0.007
+DistPnfPv,= 0.007
+DurPnfPv,= 0.059
+HRShareChangePv,= 0.393
+PartAnyRunPv,= 0.008
+PartNextPv,= 0.064
+PartNoPrecipPv,= 0.073
+PartPv,= 0.010
+PartUsualPv,= 0.128
+PrecipCoefRunPv,< 0.001
+RankPnfPv,< 0.001
+SpeedDewPv,= 0.014
+SpeedEqualWPv,< 0.001
+SpeedPnfPv,< 0.001
+SpeedSunPv,= 0.039
+SplPartPv,= 0.013
+StartEqualPv,< 0.001
+StartPnfPv,= 0.006
+StartSunPv,= 0.014
+WeekendEarlyDiffPv,< 0.001
+WeekendEarlyDiffTwPv,< 0.001
+WeekendGapDiffPv,= 0.036
+WeekendGapDiffTwPv,= 0.042
+WeekendStartWeekdayPv,= 0.002
+WeekendStartWeekendPv,= 0.463
+WkKmPv,< 0.001
+WkMinutesPv,= 0.004
+DSTShareOnePv,< 0.001

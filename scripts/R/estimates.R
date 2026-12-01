@@ -14,12 +14,13 @@ local({
     m <- models[[s$model_id]]
     if (is.null(m)) stop("Unknown model ", s$model_id)
     r <- switch(s$type,
-      linear = linear_contrast(m, weights_of(s$terms, s$weights)),
+      linear = linear_contrast(m, weights_of(s$terms, s$weights), if (is.na(s$null_value)) 0 else as.numeric(s$null_value)),
       joint = joint_test(m, strsplit(s$terms, " ", fixed = TRUE)[[1]]),
       timing = timing_contrast(m, models[[s$model_2]], cross[[paste(s$model_id, s$model_2, sep = "|")]],
                                weights_of(s$terms, s$weights)),
       stop("Unknown contrast type ", s$type))
-    rows[[i]] <- cbind(data.table(id = s$id, model_id = s$model_id, quantity = s$quantity, type = s$type, scale = m$scale), r)
+    rows[[i]] <- cbind(data.table(id = s$id, model_id = s$model_id, quantity = s$quantity, type = s$type, scale = m$scale,
+                                  null_value = if (is.na(s$null_value)) 0 else as.numeric(s$null_value)), r)
   }
   est <- rbindlist(rows, fill = TRUE)
   fwrite(est, file.path(out, "contrasts.csv"))

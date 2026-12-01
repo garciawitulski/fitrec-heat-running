@@ -3,15 +3,18 @@
 
 scripts/spec/contrasts.csv     every contrast reported in the tables, figures and text: the model, the terms and weights of a
                                linear combination of its temperature coefficients (or of the two jump terms of the clock-change
-                               models), a Wald test of several terms, or the difference between two models fitted on the same
-                               runs (timing component);
-scripts/spec/tables.csv        the cells of Tables 2, 3, 4, A1 and A2 (row, column, contrast and decimals);
-scripts/spec/text_numbers.csv  the numbers in the text, as expressions in the estimates (see scripts/spec/README.md).
+                               models), with the value under the null hypothesis when it is not zero, a Wald test of several
+                               terms, or the difference between two models fitted on the same runs (timing component);
+scripts/spec/tables.csv        the cells of Tables 1 to 3 and S2 to S4 (row, column, contrast or descriptive value, decimals);
+scripts/spec/text_numbers.csv  the numbers printed in the text, as expressions in the estimates (see scripts/spec/README.md);
+                               only the macros listed in data/published/numbers.csv are kept.
 
 The spline weights use the basis of the paper (record_level/R/00_setup.R): x = (t - 20)/10, a linear term and one natural
 cubic term divided by (k3 - k1)^2, centred at 20 C, with knots at the 10th, 50th and 90th percentiles of the daily maximum.
-Usage: python maintainer/build_specs.py   (reads data/aggregate/spline_bins.csv for the bin averages of the spline)
+Usage: python maintainer/build_specs.py   (reads data/aggregate/spline_bins.csv for the bin averages of the spline and
+       data/published/numbers.csv for the numbers printed in the text)
 """
+import re
 from pathlib import Path
 
 import numpy as np
@@ -42,17 +45,17 @@ def g(x):
 ROWS = []
 
 
-def add(model, quantity, terms, weights=None, kind="linear", model_2=""):
+def add(model, quantity, terms, weights=None, kind="linear", model_2="", null_value=""):
     weights = [1.0] * len(terms) if weights is None else weights
     ROWS.append({"id": f"{model}|{quantity}", "model_id": model, "quantity": quantity, "type": kind,
                  "terms": " ".join(terms), "weights": " ".join(g(w) for w in weights) if kind != "joint" else "",
-                 "model_2": model_2})
+                 "model_2": model_2, "null_value": null_value})
 
 
 def add_timing(model, fixed, quantity, terms, weights=None, name=None):
     weights = [1.0] * len(terms) if weights is None else weights
     ROWS.append({"id": f"{name}|{quantity}", "model_id": model, "quantity": quantity, "type": "timing",
-                 "terms": " ".join(terms), "weights": " ".join(g(w) for w in weights), "model_2": fixed})
+                 "terms": " ".join(terms), "weights": " ".join(g(w) for w in weights), "model_2": fixed, "null_value": ""})
 
 
 SESSION = ["start_minutes", "start_before_09", "start_after_19", "gap", "day_percentile", "speed", "log_duration", "log_distance"]
@@ -156,12 +159,14 @@ def contrasts():
             add(f"weekly/{o}/{spec}", "one_more_day_30plus", ["wbin_30plus"])
     add("selection/hr_recorded/c4", "bin_30plus", ["D30plus"])
     # Clock changes: shifts of the start time after the spring and autumn changes, and the share of the one-hour shift that
-    # runners follow, (forward - back) / 120 minutes. bins_precip is the version reported in the text; spline is the earlier one.
-    for v in ["bins_precip", "spline"]:
+    # runners follow, (forward - back) / 120 minutes, tested against zero and against one. bins_precip is the version reported
+    # in the text; bins_noprecip drops the precipitation and spline uses the spline without precipitation (Table S4).
+    for v in ["bins_precip", "bins_noprecip", "spline"]:
         m = f"clock/start_minutes/{v}"
         add(m, "jump_forward", ["forward_jump"])
         add(m, "jump_back", ["back_jump"])
         add(m, "share_of_clock_shift_followed", ["forward_jump", "back_jump"], [1 / 120, -1 / 120])
+        add(m, "share_of_clock_shift_followed_vs_one", ["forward_jump", "back_jump"], [1 / 120, -1 / 120], null_value=1)
     out = pd.DataFrame(ROWS)
     assert out.id.is_unique, out.loc[out.id.duplicated(), "id"].tolist()[:5]
     return out
@@ -183,65 +188,66 @@ def tables():
     lags = [("day_0", "Distributed lags: hot day"), ("days_1_to_7", "  following seven days"),
             ("cumulative_days_0_to_7", "  cumulative, days 0 to 7"), ("leads_1_to_3_sum", "  three days before")]
     weekly = [("minutes", "Minutes run", 2), ("km", "Kilometres run", 2), ("runs", "Runs", 3), ("any_workouts", "Workouts in any sport", 3)]
-    sports = [("any_sport", "Any sport"), ("outdoor_running", "Outdoor run, any record"), ("treadmill_running", "Treadmill run"),
+    sports = [("any_sport", "Any workout"), ("outdoor_running", "Outdoor run, any record"), ("treadmill_running", "Treadmill run"),
               ("outdoor_cycling", "Outdoor ride"), ("cycling_recreation", "  Logged as recreation"),
               ("cycling_transport", "  Logged as transport"), ("indoor_cycling", "Indoor cycling"),
               ("walking_hiking", "Walking or hiking"), ("swimming", "Swimming"), ("indoor_training", "Indoor training"),
               ("indoor_all", "Any indoor session")]
     pa, pb = "A. Recorded a run with heart-rate data, percentage points", "B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C"
-    # Table 2
+    # Table 1
     for i, (o, label, d) in enumerate(sess, start=1):
         for c in range(1, 5):
-            put("table2", "", i, label, c, f"session/{o}/c{c}|bin_30plus", d)
-    # Table 3
+            put("table1", "", i, label, c, f"session/{o}/c{c}|bin_30plus", d)
+    # Table 2
     order = 0
     for o, label in (("same_day_run", "Same day"), ("same_day_run_any_recorded", "Same day, any recorded run")):
         order += 1
         for c in range(1, 5):
-            put("table3", pa, order, label, c, f"daily/{o}/c{c}|bin_30plus", 2)
+            put("table2", pa, order, label, c, f"daily/{o}/c{c}|bin_30plus", 2)
     for q, label in lags:
         order += 1
         for c in range(1, 5):
-            put("table3", pa, order, label, c, f"lags/run/c{c}|{q}", 2)
+            put("table2", pa, order, label, c, f"lags/run/c{c}|{q}", 2)
     order += 1
     for c in range(1, 5):
-        put("table3", pa, order, "  joint test of the leads, p", c, f"lags/run/c{c}|leads_joint_test", 3, "p")
+        put("table2", pa, order, "  joint test of the leads, p", c, f"lags/run/c{c}|leads_joint_test", 3, "p")
     for o, label, d in weekly:
         order += 1
         for c in range(1, 5):
-            put("table3", pb, order, label, c, f"weekly/{o}/c{c}|one_more_day_30plus", d)
-    # Table 4
+            put("table2", pb, order, label, c, f"weekly/{o}/c{c}|one_more_day_30plus", d)
+    # Table 3
     for i, (o, label) in enumerate(sports, start=1):
         for c in range(1, 5):
-            put("table4", "", i, label, c, f"sports/{o}/c{c}|bin_30plus", 2)
-    # Table A1: 25 to 30 bin of the main specification, without precipitation, with wind and radiation, main.
+            put("table3", "", i, label, c, f"sports/{o}/c{c}|bin_30plus", 2)
+    # Table S2: 25 to 30 bin of the main specification, without precipitation, with wind and radiation, main.
     order = 0
     for o, label, d in sess:
         order += 1
         for c, (spec, q) in enumerate((("c4", "bin_25_30"), ("noprecip", "bin_30plus"), ("weather3", "bin_30plus"), ("c4", "bin_30plus")), 1):
-            put("tableA1", "A. Runs", order, label, c, f"session/{o}/{spec}|{q}", d)
+            put("tableS2", "A. Runs", order, label, c, f"session/{o}/{spec}|{q}", d)
+    pb2 = "B. Recorded a run with heart-rate data, percentage points"
     for o, label in (("same_day_run", "Same day"), ("same_day_run_any_recorded", "Same day, any recorded run")):
         order += 1
         for c, (spec, q) in enumerate((("c4", "bin_25_30"), ("noprecip", "bin_30plus"), ("weather3", "bin_30plus"), ("c4", "bin_30plus")), 1):
-            put("tableA1", pa, order, label, c, f"daily/{o}/{spec}|{q}", 2)
+            put("tableS2", pb2, order, label, c, f"daily/{o}/{spec}|{q}", 2)
     for q, label in lags:
         order += 1
         for c, (spec, qq) in enumerate((("c4", q + "_25_30"), ("noprecip", q), ("weather3", q), ("c4", q)), 1):
-            put("tableA1", pa, order, label, c, f"lags/run/{spec}|{qq}", 2)
+            put("tableS2", pb2, order, label, c, f"lags/run/{spec}|{qq}", 2)
     order += 1
     for c, spec in ((2, "noprecip"), (3, "weather3"), (4, "c4")):
-        put("tableA1", pa, order, "  joint test of the leads, p", c, f"lags/run/{spec}|leads_joint_test", 3, "p")
+        put("tableS2", pb2, order, "  joint test of the leads, p", c, f"lags/run/{spec}|leads_joint_test", 3, "p")
     pc = "C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C"
     for o, label, d in weekly:
         order += 1
         for c, spec in ((2, "noprecip"), (3, "weather3"), (4, "c4")):
-            put("tableA1", pc, order, label, c, f"weekly/{o}/{spec}|one_more_day_30plus", d)
+            put("tableS2", pc, order, label, c, f"weekly/{o}/{spec}|one_more_day_30plus", d)
     pd_ = "D. Logged at least one workout of each type, percentage points"
     for o, label in sports:
         order += 1
         for c, (spec, q) in enumerate((("c4", "bin_25_30"), ("noprecip", "bin_30plus"), ("weather3", "bin_30plus"), ("c4", "bin_30plus")), 1):
-            put("tableA1", pd_, order, label, c, f"sports/{o}/{spec}|{q}", 2)
-    # Table A2
+            put("tableS2", pd_, order, label, c, f"sports/{o}/{spec}|{q}", 2)
+    # Table S3
     checks_a = [("c4", "Main specification"), ("weather3", "+ wind and solar radiation"), ("dew", "+ daily maximum dew point"),
                 ("sun", "+ sunrise and sunset"), ("months", "Calendar-month effects by hemisphere"),
                 ("runner_season", "Runner-specific seasonal cycles"), ("twoway", "Two-way clustering, runner and date"),
@@ -252,7 +258,7 @@ def tables():
         order += 1
         for c, (o, d) in enumerate((("start_minutes", 1), ("start_before_09", 1), ("start_after_19", 1), ("gap", 2), ("speed", 3)), 1):
             cid = f"spline/session/{o}|spline_bin_30plus" if check == "spline" else f"session/{o}/{check}|bin_30plus"
-            put("tableA2", "A. Runs", order, label, c, cid, d)
+            put("tableS3", "A. Runs", order, label, c, cid, d)
     checks_b = [c for c in checks_a if c[0] not in ("cell", "spline")] + [("plags", "Precipitation on days t-7 to t+3"),
                                                                         ("spline", "Restricted cubic spline")]
     pbb = "B. Runner-days and runner-weeks"
@@ -270,7 +276,20 @@ def tables():
             row[5] = f"weekly/minutes/{check}|one_more_day_30plus"
         for c in range(1, 6):
             if row[c]:
-                put("tableA2", pbb, order, label, c, row[c], 2)
+                put("tableS3", pbb, order, label, c, row[c], 2)
+    # Table S4: clock changes in the three versions; the counts are the released floors and the descriptive values.
+    versions = ("bins_precip", "bins_noprecip", "spline")
+    for order, (q, label, d) in enumerate((("jump_forward", "Clocks go forward, minutes", 1), ("jump_back", "Clocks go back, minutes", 1),
+                                           ("share_of_clock_shift_followed", "Share of the clock change followed", 2)), 1):
+        for c, v in enumerate(versions, 1):
+            put("tableS4", "", order, label, c, f"clock/start_minutes/{v}|{q}", d)
+    for c, v in enumerate(versions, 1):
+        put("tableS4", "", 4, "p-value, share equal to zero", c, f"clock/start_minutes/{v}|share_of_clock_shift_followed", 3, "p")
+        put("tableS4", "", 5, "p-value, share equal to one", c, f"clock/start_minutes/{v}|share_of_clock_shift_followed_vs_one", 3, "plt")
+    for order, (q, label) in enumerate((("sessions_at_least", "Sessions"), ("runners_at_least", "Runners"),
+                                        ("time_zones", "Time zones"), ("switches", "Clock switches")), 6):
+        for c, v in enumerate(versions, 1):
+            put("tableS4", "", order, label, c, f"clock/{v}/{q}", 0, "desc")
     return pd.DataFrame(cells)
 
 
@@ -356,7 +375,7 @@ def text_numbers():
     ci("PartAnyRunCI", f"{{L:{a}}}", f"{{H:{a}}}", 2)
     for name, q in (("DLDayZero", "day_0"), ("DLAfter", "days_1_to_7"), ("DLCum", "cumulative_days_0_to_7"), ("DLLeads", "leads_1_to_3_sum")):
         est(name, f"lags/run/c4|{q}", 2)
-    num("DLLeadsP", "{P:lags/run/c4|leads_joint_test}", 2)
+    num("DLLeadsP", "{P:lags/run/c4|leads_joint_test}", 3)
     num("DLLeadsNoPrecip", "{E:lags/run/noprecip|leads_1_to_3_sum}", 2)
     num("DLLeadsNoPrecipP", "{P:lags/run/noprecip|leads_joint_test}", 3)
     num("DLExpectedDays", f"8 * {rate_ref}", 0)
@@ -417,9 +436,11 @@ def text_numbers():
     est("DSTShare", K("share_of_clock_shift_followed"), 2)
     num("DSTShareSpline", f"{{E:{K('share_of_clock_shift_followed', 'spline')}}}", 2)
     num("DSTSessions", "{D:clock/bins_precip/sessions_at_least}", 0)
+    num("DSTSessionsAbout", "floor({D:clock/bins_precip/sessions_at_least} / 1000 + 0.5) * 1000", 0)
+    pval("DSTShareOnePv", f"{{P:{K('share_of_clock_shift_followed_vs_one')}}}")
     num("DSTRunners", "{D:clock/bins_precip/runners_at_least}", 0)
     num("DSTZones", "{D:clock/bins_precip/time_zones}", 0)
-    # Robustness (Table A2 checks)
+    # Robustness (Table S3 checks)
     for name, spec in (("StartCell", "cell"), ("StartUsual", "usual"), ("StartDew", "dew")):
         num(name, f"-{{E:{S('start_minutes', spec)}}}", 1)
     est("StartEqual", S("start_minutes", "equal"), 1, -1)
@@ -502,9 +523,28 @@ def text_numbers():
     items = ", ".join(f"-{{E:daily/same_day_run/c{c}|bin_30plus}}" for c in (1, 2, 3, 4))
     num("LadderPartMin", f"min({items})", 2)
     num("LadderPartMax", f"max({items})", 2)
+    # p values printed in the text: the same contrast as the estimate or interval of the macro without the suffix Pv.
+    have = {r["macro"]: r for r in rows}
+    for name in PVALUE_MACROS:
+        base = next(have[b] for b in (name[:-2] + "CI", name[:-2] + "CIAbs", name[:-2]) if b in have)
+        ids = sorted(set(re.findall(r"\{[ELH]:([^}]*)\}", base["expr"] + " " + base["expr_high"])))
+        assert len(ids) == 1, (name, ids)
+        pval(name, f"{{P:{ids[0]}}}")
     out = pd.DataFrame(rows)
     assert out.macro.is_unique, out.loc[out.macro.duplicated(), "macro"].tolist()
-    return out
+    # Keep the numbers printed in the text (data/published/numbers.csv).
+    printed = set(pd.read_csv(REPO / "data/published/numbers.csv").macro)
+    return out.loc[out.macro.isin(printed)].reset_index(drop=True)
+
+
+# p values of the text whose contrast is that of an estimate or interval defined above (macro name + "Pv").
+PVALUE_MACROS = ["ActAnyNextPv", "ActAnyPv", "ActCycNextPv", "ActCycPv", "ActCycWthreePv", "ActIndoorCycPv", "ActRunPv",
+                 "DLAfterPv", "DLCumPlagsPv", "DLCumPv", "DLCumTwoWayPv", "DLCumUsualPv", "DLDayZeroPv", "DLLeadsPv", "DSTBackPv",
+                 "DSTForwardPv", "DSTSharePv", "DistPnfPv", "DurPnfPv", "HRShareChangePv", "PartAnyRunPv", "PartNextPv",
+                 "PartNoPrecipPv", "PartPv", "PartUsualPv", "PrecipCoefRunPv", "RankPnfPv", "SpeedDewPv", "SpeedEqualWPv",
+                 "SpeedPnfPv", "SpeedSunPv", "SplPartPv", "StartEqualPv", "StartPnfPv", "StartSunPv", "WeekendEarlyDiffPv",
+                 "WeekendEarlyDiffTwPv", "WeekendGapDiffPv", "WeekendGapDiffTwPv", "WeekendStartWeekdayPv",
+                 "WeekendStartWeekendPv", "WkKmPv", "WkMinutesPv"]
 
 
 if __name__ == "__main__":
@@ -512,11 +552,21 @@ if __name__ == "__main__":
     c = contrasts()
     c.to_csv(SPEC / "contrasts.csv", index=False)
     t = tables()
-    missing = set(t.contrast_id) - set(c.id)
+    missing = set(t.loc[t.kind.ne("desc"), "contrast_id"]) - set(c.id)
     assert not missing, sorted(missing)[:10]
+    desc = pd.read_csv(REPO / "data/aggregate/descriptives.csv")
+    keys = set(desc.table + "/" + desc.bin + "/" + desc.quantity)
+    assert set(t.loc[t.kind.eq("desc"), "contrast_id"]) <= keys
+    # Panel and row labels must be those printed in the paper (indentation and math markup aside).
+    pub = pd.read_csv(REPO / "data/published/table_cells.csv", keep_default_na=False, dtype=str)
+    lab = t.astype({"row_order": str, "column": str}).merge(
+        pub.drop_duplicates(["table", "row_order", "column"]), on=["table", "row_order", "column"], suffixes=("", "_paper"))
+    assert len(lab) == len(t), "cells without a printed counterpart"
+    clean = lambda s: s.str.replace("$", "", regex=False).str.strip()
+    wrong = lab[(clean(lab.panel) != clean(lab.panel_paper)) | (clean(lab.row) != clean(lab.row_paper))]
+    assert wrong.empty, wrong[["table", "row_order", "panel", "panel_paper", "row", "row_paper"]].drop_duplicates().to_string()
     t.to_csv(SPEC / "tables.csv", index=False)
     x = text_numbers()
-    import re
     refs = set(re.findall(r"\{[ELHP]:([^}]*)\}", " ".join(x.expr) + " " + " ".join(x.expr_high)))
     assert not refs - set(c.id), sorted(refs - set(c.id))[:10]
     x.to_csv(SPEC / "text_numbers.csv", index=False)

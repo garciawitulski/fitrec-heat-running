@@ -1,5 +1,5 @@
 # Step 5. Comparison with the paper.
-# Every cell of Tables 2 to 4, A1 and A2 (value, standard error and stars) and every number of the text defined in
+# Every cell of Tables 1 to 3 and S2 to S4 (value, standard error and stars) and every number of the text defined in
 # scripts/spec/text_numbers.csv is compared with the printed value in data/published/. A value matches when the printed text
 # is reproduced at either end of the released interval of runner counts. Results are in validation/.
 local({

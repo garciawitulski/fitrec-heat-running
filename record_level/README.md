@@ -9,12 +9,12 @@ The scripts read four panels, runs (`sessions`), runner-days (`runner_days`), ru
 You need the packages `data.table`, `fixest` and `arrow`. Each part of [01_models.R](R/01_models.R) fits one group of models and fits in the memory of a laptop. From the repository root:
 
 ```sh
-Rscript --vanilla record_level/R/01_models.R sessions    # Tables 2, A1 and A2 (runs), weekend interaction, spline
-Rscript --vanilla record_level/R/01_models.R daily       # same-day runs and workout types (Tables 3 and 4)
+Rscript --vanilla record_level/R/01_models.R sessions    # Tables 1, S2 and S3 (runs), weekend interaction, spline
+Rscript --vanilla record_level/R/01_models.R daily       # same-day runs and workout types (Tables 2 and 3)
 Rscript --vanilla record_level/R/01_models.R windows     # runs starting in each window of the day (Section 4.3)
 Rscript --vanilla record_level/R/01_models.R lags        # distributed lags of days t-7 to t+3
 Rscript --vanilla record_level/R/01_models.R weekly      # weekly totals
-Rscript --vanilla record_level/R/01_models.R clock       # start times around the clock changes (Appendix B)
+Rscript --vanilla record_level/R/01_models.R clock       # start times around the clock changes (Table S4)
 Rscript --vanilla record_level/R/01_models.R selection   # heart-rate recording, Lee-type bounds and rates by bin
 ```
 
@@ -37,4 +37,4 @@ Stata counts the constant in the small-sample factor, so standard errors cluster
 
 ## Checks
 
-[validation/record_level_vs_paper.csv](../validation/record_level_vs_paper.csv) compares the R estimates with the 710 contrasts saved by the paper's estimation code: the largest difference is $1.7\times10^{-12}$ in the coefficients and $4\times10^{-10}$ in relative terms in the standard errors. [validation/record_level_stata_vs_paper.csv](../validation/record_level_stata_vs_paper.csv), written by [06_compare.do](stata/06_compare.do), compares the 1,030 Stata contrasts with those of the paper recomputed from the aggregate data. Apart from the 33 contrasts of the check with runner-specific seasonal cycles (see above), the coefficients differ by less than $10^{-10}$ standard errors, the standard errors clustered by runner by at most $8.5\times10^{-5}$ in relative terms and the two-way clustered ones by at most $9.1\times10^{-3}$, and the F statistics of the 20 joint tests by at most $3\times10^{-4}$ ($5.8\times10^{-3}$ for the leads with runner-specific seasonal cycles). The Stata bounds and rates by bin equal those of the paper to within $10^{-12}$. Neither file reports counts, residual degrees of freedom or p values.
+[validation/record_level_vs_paper.csv](../validation/record_level_vs_paper.csv) compares the R estimates with the 713 contrasts saved by the paper's estimation code: the largest difference is $1.7\times10^{-12}$ in the coefficients and $4\times10^{-10}$ in relative terms in the standard errors. [validation/record_level_stata_vs_paper.csv](../validation/record_level_stata_vs_paper.csv), written by [06_compare.do](stata/06_compare.do), compares the 1,030 Stata contrasts with those of the paper recomputed from the aggregate data. Apart from the 33 contrasts of the check with runner-specific seasonal cycles (see above), the coefficients differ by less than $10^{-10}$ standard errors, the standard errors clustered by runner by at most $8.5\times10^{-5}$ in relative terms and the two-way clustered ones by at most $9.1\times10^{-3}$, and the F statistics of the 20 joint tests by at most $3\times10^{-4}$ ($5.8\times10^{-3}$ for the leads with runner-specific seasonal cycles). The Stata bounds and rates by bin equal those of the paper to within $10^{-12}$. Neither file reports counts, residual degrees of freedom or p values.

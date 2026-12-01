@@ -4,8 +4,10 @@
 Inputs
   <record_level_output_dir>  the files written by record_level/R/01_models.R (outputs/record_level/): aggregate/models_*,
                              moments_*, cross_*, spline_bins_*, descriptives_* and lee_bounds.csv;
-  <paper_dir>                the manuscript directory with manuscript/numbers.tex and tables/*.tex;
-  <earlier_figures>          data/published/figures/ of the earlier version of this repository (tag v1.0; Figure 1 series).
+  <paper_dir>                the manuscript directory: manuscript/numbers.tex and numbers_pvalues.tex (the printed numbers),
+                             manuscript/manuscript_blind.tex and supplement.tex (the text) and tables/*.tex;
+  <earlier_figures>          optional: data/published/figures/ of the earlier version of this repository (tag v1.0; Figure 1
+                             series), copied only when given.
 
 Disclosure rule. Counts of observations are released as floors to the nearest ten below. Runner counts are released as an
 interval: the floor to the nearest ten below and the smaller of that floor plus nine and the size of the parent cohort (820
@@ -16,7 +18,7 @@ ten runners (checked here).
 Models with runner-by-year-month effects (specification `ym`) are still in the part files of the earlier version but are not
 reported in the paper; they are left out of data/aggregate/.
 
-Usage: python maintainer/assemble_aggregate.py <record_level_output_dir> <paper_dir> <earlier_figures>
+Usage: python maintainer/assemble_aggregate.py <record_level_output_dir> <paper_dir> [<earlier_figures>]
 """
 import re
 import shutil
@@ -107,6 +109,16 @@ def stars_of(value):
     return (m.group(1) if m else ""), re.sub(r"\$\^\{\*+\}\$", "", value).strip()
 
 
+# Rows that print the number of observations or runners of each column. The aggregate files release these counts as floors
+# (data/aggregate/models.csv), so the exact counts printed under Tables 1 to 3 are not compared; the floors printed in
+# Table S4 are.
+COUNT_ROWS = {"Runs", "Runners", "Runner-days", "distributed-lag model", "Runner-weeks"}
+
+
+def is_count_row(label, parts):
+    return label.strip() in COUNT_ROWS and all(re.fullmatch(r"[0-9,]+", p) for p in parts if p)
+
+
 def parse_table(name, tex):
     head_part, rest = tex.split("\\midrule", 1)
     body = rest.split("\\bottomrule", 1)[0]
@@ -120,6 +132,8 @@ def parse_table(name, tex):
         if not line.endswith("\\\\") or "fixed effects" in line or line.startswith("Runs;") or "[b]" in line:
             continue
         parts = [p.strip() for p in line[:-2].split("&")]
+        if parts[0] and name != "tableS4" and is_count_row(clean(parts[0]), parts[1:]):
+            continue
         if parts[0]:
             label, kind = clean(parts[0]), "estimate"
             order += 1
@@ -134,14 +148,14 @@ def parse_table(name, tex):
     return rows
 
 
-def parse_table1(tex):
+def parse_descriptives(tex, name="tableS1"):
     body = tex.split("\\midrule", 1)[1].split("\\bottomrule", 1)[0]
     header = ["n", "percent", "mean", "sd", "median", "q1", "q3"]
     rows, panel, order = [], "", 0
     for raw in body.split("\n"):
         line = raw.strip()
         if line.startswith("\\multicolumn"):
-            panel = clean(re.search(r"\\textit\{(.*)\}\}", line).group(1).replace("\\tnote{f}", ""))
+            panel = clean(re.search(r"\\textit\{([^}]*)\}", line).group(1))
             panel = panel.replace("$\\geq$", "≥")
             continue
         if not line.endswith("\\\\"):
@@ -150,34 +164,41 @@ def parse_table1(tex):
         order += 1
         label = clean(parts[0]).replace("$\\geq$", "≥").replace("°C", "°C")
         for j, value in enumerate(parts[1:]):
-            rows.append({"table": "table1", "panel": panel, "row_order": order, "row": label, "column": j + 1,
+            rows.append({"table": name, "panel": panel, "row_order": order, "row": label, "column": j + 1,
                          "statistic": header[j], "printed": value})
     return rows
 
 
-def published(paper, earlier_figures):
+def published(paper, earlier_figures=None):
     PUB.mkdir(parents=True, exist_ok=True)
-    text = (paper / "manuscript/numbers.tex").read_text(encoding="utf-8")
-    rows = [{"macro": m.group(1), "printed": m.group(3)}
-            for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{\\(fixed|pv|pend)\{([^}]*)\}\}", text)]
+    # Every number printed in the text of the paper (main text and supplement), from the macro files of the manuscript.
+    text = "".join((paper / f"manuscript/{f}").read_text(encoding="utf-8") for f in ("manuscript_blind.tex", "supplement.tex"))
+    used = set(re.findall(r"\\([A-Za-z]+)\{\}", text))
+    rows = []
+    for f in ("numbers.tex", "numbers_pvalues.tex"):
+        macros = (paper / f"manuscript/{f}").read_text(encoding="utf-8")
+        rows += [{"macro": m.group(1), "printed": m.group(3)}
+                 for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{\\(fixed|pv|pend)\{([^}]*)\}\}", macros)
+                 if m.group(1) in used]
     pd.DataFrame(rows).to_csv(PUB / "numbers.csv", index=False)
     cells = []
-    for name, file in (("table2", "table2_sessions"), ("table3", "table3_panel"), ("table4", "table4_activities"),
-                       ("tableA1", "tableA1_weather"), ("tableA2", "tableA2_robustness")):
+    for name, file in (("table1", "table1_sessions"), ("table2", "table2_panel"), ("table3", "table3_activities"),
+                       ("tableS2", "tableS2_weather"), ("tableS3", "tableS3_robustness"), ("tableS4", "tableS4_dst")):
         cells += parse_table(name, (paper / f"tables/{file}.tex").read_text(encoding="utf-8"))
     cells = pd.DataFrame(cells)
     cells.to_csv(PUB / "table_cells.csv", index=False)
-    t1 = pd.DataFrame(parse_table1((paper / "tables/table1_descriptives.tex").read_text(encoding="utf-8")))
-    t1.to_csv(PUB / "table1_cells.csv", index=False)
-    figs = PUB / "figures"
-    figs.mkdir(exist_ok=True)
-    for src, dst in (("figure2_hourly.csv", "figure1_hourly.csv"), ("figure2_daily_temperature.csv", "figure1_session_temperature.csv"),
-                     ("figure2_daily_participation.csv", "figure1_daily_runs.csv")):
-        shutil.copyfile(earlier_figures / src, figs / dst)
-    print("numbers", len(rows), "| table cells", len(cells), "| Table 1 cells", len(t1))
+    s1 = pd.DataFrame(parse_descriptives((paper / "tables/tableS1_descriptives.tex").read_text(encoding="utf-8")))
+    s1.to_csv(PUB / "tableS1_cells.csv", index=False)
+    if earlier_figures is not None:
+        figs = PUB / "figures"
+        figs.mkdir(exist_ok=True)
+        for src, dst in (("figure2_hourly.csv", "figure1_hourly.csv"), ("figure2_daily_temperature.csv", "figure1_session_temperature.csv"),
+                         ("figure2_daily_participation.csv", "figure1_daily_runs.csv")):
+            shutil.copyfile(earlier_figures / src, figs / dst)
+    print("numbers", len(rows), "| table cells", len(cells), "| Table S1 cells", len(s1))
     print(cells.groupby(["table", "kind"]).size().unstack(fill_value=0))
 
 
 if __name__ == "__main__":
     aggregate(Path(sys.argv[1]))
-    published(Path(sys.argv[2]), Path(sys.argv[3]))
+    published(Path(sys.argv[2]), Path(sys.argv[3]) if len(sys.argv) > 3 else None)

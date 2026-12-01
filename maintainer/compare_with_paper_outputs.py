@@ -46,7 +46,7 @@ def paper_rows():
                 model, quantity = f"{fam}/{oid}/{spec}", f"bin_{r.target_label}"
             rows.append({"model_id": model, "quantity": quantity, "paper_estimate": r.estimate, "paper_se": r.se,
                          "paper_p": r.p_value})
-    # Robustness checks of Table A2: robustness_all.csv without the runner-by-year-month check, which the paper does not
+    # Robustness checks of Table S3: robustness_all.csv without the runner-by-year-month check, which the paper does not
     # report, and the two seasonal checks (robustness_seasonal_*.csv).
     robust = pd.concat([pd.read_csv(PAPER / "bins_main/robust/robustness_all.csv")]
                        + [pd.read_csv(f) for f in sorted((PAPER / "bins_main/robust").glob("robustness_seasonal_*.csv"))],
@@ -89,7 +89,8 @@ def paper_rows():
         rows.append({"model_id": f"daily/window_{wmap[r.outcome]}/c4", "quantity": "bin_30plus", "paper_estimate": r.estimate / 100,
                      "paper_se": r.se / 100, "paper_p": r.p_value})
     dst = pd.read_csv(na / "new_analyses_dst.csv")
-    vmap = {"published: spline, no precipitation": "spline", "bins and precipitation": "bins_precip"}
+    vmap = {"published: spline, no precipitation": "spline", "bins and precipitation": "bins_precip",
+            "bins, no precipitation": "bins_noprecip"}
     for r in dst.loc[dst.version.isin(list(vmap))].itertuples(index=False):
         rows.append({"model_id": f"clock/start_minutes/{vmap[r.version]}", "quantity": r.quantity, "paper_estimate": r.estimate,
                      "paper_se": r.se, "paper_p": r.p_value})

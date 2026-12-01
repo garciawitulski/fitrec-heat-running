@@ -1,4 +1,4 @@
-* Distributed lags of the daily maximum, days t-7 to t+3 (Table 3, A1 panel B, A2 panel B, Figures 3a and A2a).
+* Distributed lags of the daily maximum, days t-7 to t+3 (Table 2, S2 panel B, S3 panel B, Figures 3a and S3a).
 * Writes outputs/record_level_stata/estimates_lags.dta and .csv.
 
 local tmax "tmax_lead3 tmax_lead2 tmax_lead1 tmax_lag0 tmax_lag1 tmax_lag2 tmax_lag3 tmax_lag4 tmax_lag5 tmax_lag6 tmax_lag7"

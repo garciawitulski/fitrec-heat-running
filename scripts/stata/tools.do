@@ -209,15 +209,16 @@ real rowvector heat_joint(string scalar model, string rowvector terms)
 }
 
 // Compute every contrast of scripts/spec/contrasts.csv; results are kept in HEAT_EST (id -> results) for later steps.
+// A linear contrast with a value in null_value tests that value instead of zero (the share of the clock change against one).
 void heat_contrasts(string scalar specfile)
 {
-	external transmorphic HEAT_EST, HEAT_SCALE
+	external transmorphic HEAT_EST, HEAT_SCALE, HEAT_INFO
 	external string matrix HEAT_EST_INFO
 	external real matrix HEAT_EST_VAL
 	string matrix S
 	string rowvector vn
-	real scalar i
-	real rowvector r
+	real scalar i, h0
+	real rowvector r, info
 	string scalar type
 	HEAT_EST = asarray_create()
 	S = heat_read(specfile, vn)
@@ -228,6 +229,12 @@ void heat_contrasts(string scalar specfile)
 		if (type == "linear") {
 			r = heat_linear(S[i, heat_col(vn, "model_id")], tokens(S[i, heat_col(vn, "terms")]),
 			               strtoreal(tokens(S[i, heat_col(vn, "weights")])))
+			h0 = strtoreal(S[i, heat_col(vn, "null_value")])
+			if (!missing(h0)) {
+				info = asarray(HEAT_INFO, S[i, heat_col(vn, "model_id")])
+				r[9] = 2 * ttail(info[2], abs((r[1] - h0) / r[2]))
+				r[10] = 2 * ttail(info[3], abs((r[1] - h0) / r[2]))
+			}
 		}
 		else if (type == "timing") {
 			r = heat_timing(S[i, heat_col(vn, "model_id")], S[i, heat_col(vn, "model_2")], tokens(S[i, heat_col(vn, "terms")]),
