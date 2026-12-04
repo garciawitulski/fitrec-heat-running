@@ -1,90 +1,89 @@
 # Reproduce the analysis from source data
 
-Run the commands from the repository root. [run_from_source.py](../run_from_source.py) connects source preparation, individual-record estimation and rendering. Each stage writes into the selected work directory, rather than changing the released reference data.
+The workflow uses R for source preparation and figures, and Stata for estimation, tables and text values. All individual files remain local. Run commands from the repository root.
 
-## Set up the environment and source access
+## Software
 
-Use Python 3.12 and R. Install the Python packages in a virtual environment and the R packages in your own R library:
+Use R 4.1 or later and Stata 15 or later. `--install` installs missing R packages into `.R-library/`: data.table, jsonlite, digest, openssl, arrow, haven, geosphere, sf, clock, ncdf4, ecmwfr, ggplot2 and patchwork. System libraries needed to install sf, ncdf4 or arrow may be required on Linux; use the packages' installation instructions.
 
-```sh
-python -m venv .venv
-# Activate .venv using the command for your operating system.
-python -m pip install -r source_workflow/requirements.txt
-Rscript --vanilla -e "install.packages(c('data.table','fixest','arrow','ggplot2','patchwork'), repos='https://cloud.r-project.org')"
-```
+The Stata scripts use native Stata and Mata. R does not fit the models or format the tables. `run.R` reads the estimates exported by Stata.
 
-On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. On macOS or Linux, use `source .venv/bin/activate`.
+## Data access
 
-FitRec is available for academic use from [UC San Diego](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html). The provider prohibits redistribution. The two original archives total 3,083,644,980 compressed bytes; the downloader checks their SHA-256 checksums before use. Individual records, location-linked weather requests and generated panels remain local.
+The two [FitRec archives](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html) total 3,083,644,980 compressed bytes. R verifies their SHA-256 hashes before reading them and never overwrites an existing original archive. FitRec prohibits redistribution of individual records.
 
-For weather downloads, configure your own account following the [CDS API instructions](https://cds.climate.copernicus.eu/how-to-api) and accept the [ERA5-Land hourly time-series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) terms in the catalogue. Keep the token in your own CDS configuration, outside the repository. The code uses `cdsapi.Client()`; it does not contain or distribute a token.
+Weather is downloaded through the native R package [ecmwfr](https://bluegreen-labs.github.io/ecmwfr/). Register with the [Climate Data Store](https://cds.climate.copernicus.eu/how-to-api), accept the ERA5-Land time-series terms, and use `ecmwfr::wf_set_key()` to configure your personal token outside the repository. The scripts never distribute a token. The first reconstruction requires thousands of requests; preserve the local weather cache for subsequent runs.
 
-The preparation obtains air temperature, dew point and the additional weather fields needed for precipitation, wind and radiation. Separate requests for boundary hours support the daily distributed-lag and lead models; they do not expand the main session exposure sample. Downloads run only when `--download` is supplied.
+Time-zone boundaries are pinned to timezone-boundary-builder release 2026d. The downloaded archive, its checksum and source metadata remain in the local work directory.
 
-## Complete run
+## Complete preparation
 
 ```sh
-python -B run_from_source.py --download
+Rscript --vanilla run_from_source.R --stage prepare --download --install
 ```
 
-The default original-data directory is `data/raw/`; the default work directory is `data/processed/local/rebuild/`. Both are excluded from Git. To select existing original files and another work directory:
+The default raw-data directory is `data/raw/`; the default work directory is `data/processed/local/rebuild/`. Both are ignored by Git. To use existing downloads and a different work directory:
 
 ```sh
-python -B run_from_source.py --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
+Rscript --vanilla run_from_source.R --stage prepare --raw-dir /path/to/FitRec --weather-cache /path/to/data/external --work-dir /path/to/rebuild --download
 ```
 
-The initial run reads both FitRec archives and may require thousands of weather requests. Keep the work directory so that subsequent stages can reuse successful downloads.
+`--weather-cache` uses the specified cache in place. Existing originals and their receipts are verified; enabling downloads adds missing responses. Without `--download`, absent required source files stop the run. Original weather payloads, request plans and all participant-linked locations remain local.
 
-Use a new work directory for a new reconstruction. The workflow rejects unrelated existing files and verifies cached inputs before reuse. The original FitRec archives are never overwritten.
+## Separate stages
 
-## Run one stage at a time
-
-Start with an inventory; this command does not download data or write files:
+Use the same `--work-dir` throughout, and the same `--weather-cache` on weather and panel stages when using an external cache.
 
 ```sh
-python -B run_from_source.py --stage inspect --raw-dir /path/to/fitrec --work-dir /path/to/rebuild
+Rscript --vanilla run_from_source.R --stage source --raw-dir /path/to/FitRec --work-dir /path/to/rebuild --download
+Rscript --vanilla run_from_source.R --stage weather --work-dir /path/to/rebuild --download
+Rscript --vanilla run_from_source.R --stage panels --work-dir /path/to/rebuild
 ```
 
-Then run the stages in order, using the same work directory:
-
-```sh
-python -B run_from_source.py --stage source --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
-python -B run_from_source.py --stage weather --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
-python -B run_from_source.py --stage panels --raw-dir /path/to/fitrec --work-dir /path/to/rebuild
-python -B run_from_source.py --stage estimate --work-dir /path/to/rebuild --resume
-python -B run_from_source.py --stage render --work-dir /path/to/rebuild --resume
-```
-
-| Stage | Work performed |
+| Stage | Work |
 |---|---|
-| `source` | Read and link the original workout and metadata records; reconstruct clocks, resolve duplicate events and derive the recorded signals and workout history. |
-| `weather` | Construct the request plans, obtain or validate the weather cache, link sessions to eligible grid cells and construct weather for local days and follow-up. |
-| `panels` | Construct session, runner-day, complete runner-week and recorded-run panels, plus time zones and clock-change dates. |
-| `estimate` | Fit the seven existing R model groups: sessions, daily outcomes, start-time windows, distributed lags, weekly totals, clock changes and selection. |
-| `render` | Generate tables and model-derived figures and text values from the fresh fits, then compare them with the published reference values. |
+| source | Parse records; link metadata; reconstruct clocks; repair GPS geometry; select duplicate-event representatives; prepare workout history. |
+| weather | Build requests, verify or download weather, assign grid cells and construct session/day weather. |
+| panels | Build the six Stata input files, including lagged weather and weekly outcomes. |
+| estimate | Run Stata models, tables, text values and reference checks. Requires `--stata`. |
+| figures | Draw the figures from the Stata results. |
+| prepare | Run source, weather and panels. |
+| all | Run preparation, Stata estimation and R figures. Requires `--stata`. |
 
-`prepare` runs the first three stages. `all`, the default, then estimates and renders. `--dry-run` prints the selected commands without running them. `--rscript /path/to/Rscript` selects a particular R installation. Preparation uses four workers by default; `--workers 2` reduces parallel processing, and `--workers 1` reads weather files sequentially.
+The source stage uses up to four workers (`--workers 1` selects serial execution). Each stage writes a receipt and the entry point records completion or failure in `reproduction.json`.
 
-The `--resume` option applies to estimation and rendering. A completed stage is reused only when its input, code, package-version and output hashes still match its receipt. Missing or changed outputs are recomputed. Source preparation uses its own validated weather cache; `--resume` does not skip source preparation.
+The weather reconstruction preserves the archived sample coverage, including one unavailable supplemental-weather response. Other missing responses stop the run. Boundary-hour weather contributes to lag/lead histories; it does not enlarge the primary session/day exposure sample. The historical HR-availability filter is preserved while HR means use valid observations between 40 and 220 bpm.
 
-If you already have a compatible cache from this workflow, provide `--weather-cache /path/to/data/external` once to populate a new work directory. Continue subsequent stages with the same work directory, omitting `--weather-cache`. The workflow retains the weather coverage used in the archived analysis, including one unavailable supplemental-weather response. Without `--download`, any other missing weather response stops preparation. Missing responses are not imputed.
+## Stata tables and R figures
 
-## Prepared panels and results
+After preparation, run in Stata:
 
-The panels are written to `WORK/data/record_level/` as Parquet and Stata files. [INPUTS.md](../record_level/INPUTS.md) defines the variables and sample units. To fit existing panels directly:
-
-```sh
-python -B run_from_source.py --input-dir /path/to/panels --work-dir /path/to/rebuild --resume
+```stata
+global HEAT_REPO "/path/to/fitrec-heat-running"
+global HEAT_IN "/path/to/rebuild/data/record_level"
+global HEAT_RL_OUT "/path/to/rebuild/stata"
+global HEAT_OUT "/path/to/rebuild/stata/reproduced"
+do "$HEAT_REPO/run.do" source
 ```
 
-`WORK/reproduction.json` identifies the model outputs, rendering directory and receipts. Logs are under `WORK/logs/`. The rendering checks compare 731 table cells and 181 text numbers against the paper. The reference files under the repository's `data/aggregate/` and `data/published/` are not replaced.
+Then draw figures:
 
-The rendering stage uses fresh individual-record fits for the regression estimates. It retains Table S1, the Figure S1 map, the Figure 1 descriptive series and text tokens `N` as supplied reference inputs; those displays and descriptive values are not reconstructed by this stage. [Statistical implementation](../docs/statistical_implementation.md).
+```sh
+Rscript --vanilla run.R /path/to/rebuild/stata/reproduced
+```
 
-The source audits use local pseudonyms. Recreating them can change internal identifiers and the ordering of runner resamples, so panel file hashes and bootstrap-percentile outputs need not match a historical run byte for byte. The workflow records its own input and output hashes and checks the displayed model results.
+The six individual inputs are `sessions`, `runner_days`, `runner_weeks`, `recorded_runs`, `clock_zones` and `clock_changes`, written in Stata and Parquet formats. See [the input definitions](../record_level/INPUTS.md).
 
-## Code provenance
+To refit existing panels and draw figures in one command:
 
-[pipeline/source_manifest.json](pipeline/source_manifest.json) identifies the original implementation files bundled with the preparation workflow and their checksums. [05_build_panels.py](05_build_panels.py) installs that code into the local work directory and [pipeline/prepare.py](pipeline/prepare.py) invokes the preparation functions used by this analysis. The historical project checkout and the manuscript source files are not required.
+```sh
+Rscript --vanilla run_from_source.R --stage all --input-dir /path/to/panels --work-dir /path/to/rebuild --stata /path/to/Stata
+```
 
-The earlier numbered scripts `01_get_fitrec.R` to `04_fetch_weather.py` remain available for the original source-count and initial-request checks. The complete entrypoint is `run_from_source.py`.
+On Windows, quote the full executable path, for example `--stata "C:/Program Files/Stata/StataMP-64.exe"`. Stata is launched in batch; logs remain in the work directory. The installed Stata license is required.
+
+## Output scope
+
+Stata generates the model-based tables and text values, and exports the coefficients, confidence limits, spline coordinates and descriptive auxiliaries used by the R figures. Tables and text are checked against 731 and 181 published reference values respectively.
+
+Table S1, the country map in Figure S1, the descriptive series in Figure 1 and text tokens of type `N` remain supplied reference inputs. No reconstruction of those descriptive inputs is claimed. Source data, local panels, weather requests, credentials and generated outputs are excluded from version control.

@@ -1,7 +1,7 @@
-* Record-level models of the paper in Stata (15 or later, with reghdfe and ftools from SSC).
+* Record-level models and publication tables in Stata 15 or later; no user-written packages required.
 * From Stata, change to the replication folder and type
-*     do record_level/stata/run.do            (all parts, then the comparison with the paper)
-*     do record_level/stata/run.do sessions   (one part: sessions, daily, lags, weekly, selection or compare)
+*     do record_level/stata/run.do            (all models, then tables and publication checks)
+*     do record_level/stata/run.do sessions   (one part: sessions, daily, lags, weekly, selection, render or compare)
 * Inputs: the Stata files sessions.dta, runner_days.dta, runner_weeks.dta and recorded_runs.dta in data/record_level/
 * (global HEAT_IN to read them elsewhere; see record_level/INPUTS.md). Results: outputs/record_level_stata/ (global HEAT_RL_OUT).
 args part
@@ -23,9 +23,9 @@ foreach f in sessions runner_days runner_weeks recorded_runs {
 		exit 601
 	}
 }
-local parts "sessions daily lags weekly selection compare"
+local parts "sessions daily lags weekly selection render"
 if "`part'" != "" local parts "`part'"
-local files "sessions 01_sessions daily 02_daily lags 03_lags weekly 04_weekly selection 05_selection compare 06_compare"
+local files "sessions 01_sessions daily 02_daily lags 03_lags weekly 04_weekly selection 05_selection compare 06_compare render 07_render"
 capture log close heat_rl
 log using "$HEAT_RL_OUT/run_log_`=cond("`part'" == "", "all", "`part'")'.txt", text replace name(heat_rl)
 foreach p of local parts {

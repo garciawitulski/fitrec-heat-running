@@ -8,10 +8,11 @@ private/
 /outputs/*
 !/outputs/README.md
 
-# R, Python and Stata session files.
+# R and Stata session files and local caches.
 .R-library/
 __pycache__/
 *.pyc
+*.py
 .Rhistory
 .Rproj.user/
 .RData
@@ -27,6 +28,6 @@ __pycache__/
 .venv/
 .cdsapirc
 .cdsapirc.*
-source_workflow/pipeline/**/private/
-source_workflow/pipeline/**/outputs/
-source_workflow/pipeline/data/
+data/external/
+data/interim/
+data/metadata/

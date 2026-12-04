@@ -1,6 +1,6 @@
 # Specification files
 
-The R and Stata scripts read the same four files, so both compute the same contrasts and fill the same cells. [maintainer/build_specs.py](../../maintainer/build_specs.py) writes the first three.
+These released specification files identify the contrasts, table cells and text values used by the Stata scripts. R reads the resulting Stata exports to draw the figures. The specifications remain fixed to the submitted analysis.
 
 ## contrasts.csv
 

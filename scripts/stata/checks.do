@@ -30,8 +30,14 @@ if `ok_cells' < `n_cells' noisily list table row_order column kind printed stars
 import delimited using "$HEAT_REPO/data/published/numbers.csv", `opts'
 tempfile numbers
 save `numbers'
+* Only the macros specified for reproduction are checked; the reference also
+* contains descriptive counts. Require every specified macro before comparing.
+import delimited using "$HEAT_REPO/scripts/spec/text_numbers.csv", `opts'
+keep macro
+merge 1:1 macro using `numbers', keep(master match) assert(3) nogen
+save `numbers', replace
 import delimited using "$HEAT_OUT/text/text_numbers.csv", `opts'
-merge 1:1 macro using `numbers', keep(master match)
+merge 1:1 macro using `numbers'
 generate byte match = _merge == 3 & (value == printed | value_alternative == printed)
 drop _merge
 sort macro

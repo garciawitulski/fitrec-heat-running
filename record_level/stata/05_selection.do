@@ -1,7 +1,7 @@
 * Recording of heart rate among recorded runs, the Lee-type bounds on the session outcomes and the descriptive rates by
 * bin used in the text. Writes estimates_selection, lee_bounds and descriptives (.dta and .csv) to outputs/record_level_stata/.
 * The bounds trim the runs of the reference bin (15-20 C) by the share of runs lost on days of 30 C or more, from the
-* same-day estimate of estimates_daily (run 02_daily.do first). Bootstrap intervals of the bounds are in the R scripts.
+* same-day estimate of estimates_daily (run 02_daily.do first). This script exports the pointwise bounds used in the text.
 
 capture confirm file "$HEAT_RL_OUT/estimates_daily.dta"
 if _rc {
@@ -17,7 +17,7 @@ heat_year_dummies
 heat_dow_dummies
 local dow "`r(names)'"
 capture postclose heat_res
-postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G) using "$HEAT_RL_OUT/estimates_selection.dta", replace
+postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G outcome_mean) using "$HEAT_RL_OUT/estimates_selection.dta", replace
 heat_fit has_hr_record $HEAT_BINS $HEAT_SEASON `dow' a3_precip_mm $HEAT_YEARS, fe(runner_id)
 heat_post_bins "selection/hr_recorded/c4" top
 postclose heat_res
@@ -49,9 +49,8 @@ foreach o in start_minutes gap speed {
 		capture drop `v'
 	}
 	quietly generate byte touse = !missing(a3_precip_mm, `y', day_max_c)
-	quietly reghdfe `y' $HEAT_BINS $HEAT_SEASON `dow' a3_precip_mm $HEAT_YEARS if touse, absorb(runner_id) vce(cluster runner_id) ///
-		keepsingletons tolerance(1e-12) residuals(e)
-	quietly generate double pr = e
+	heat_fit `y' $HEAT_BINS $HEAT_SEASON `dow' a3_precip_mm $HEAT_YEARS if touse, fe(runner_id)
+	quietly generate double pr = __hr_resid
 	foreach v of global HEAT_BINS {
 		quietly replace pr = pr + _b[`v'] * `v'
 	}
@@ -76,7 +75,7 @@ postclose `lee'
 
 * Run rates and start-time shares by bin of the daily maximum.
 tempname desc
-postfile `desc' str20 table str10 bin str30 quantity double value using "$HEAT_RL_OUT/descriptives.dta", replace
+postfile `desc' str20 table str20 bin str35 quantity double value using "$HEAT_RL_OUT/descriptives.dta", replace
 use run day_max_c a3_precip_mm using "$HEAT_IN/runner_days.dta", clear
 quietly keep if !missing(a3_precip_mm, day_max_c)
 local total = _N
@@ -100,6 +99,9 @@ foreach b in lt0 0_5 5_10 10_15 15_20 20_25 25_30 30plus {
 	post `desc' ("sessions") ("`b'") ("mean_daily_maximum") (r(mean))
 }
 postclose `desc'
+use "$HEAT_RL_OUT/descriptives.dta", clear
+append using "$HEAT_RL_OUT/descriptives_clock.dta" "$HEAT_RL_OUT/descriptives_windows.dta"
+save "$HEAT_RL_OUT/descriptives.dta", replace
 
 foreach f in estimates_selection lee_bounds descriptives {
 	use "$HEAT_RL_OUT/`f'.dta", clear

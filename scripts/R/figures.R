@@ -16,7 +16,7 @@ local({
   out <- file.path(public_out, "figures")
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
   est <- ESTIMATES
-  agg <- file.path(repo, "data", "aggregate")
+  agg <- figure_aggregate
   sb <- read_csv(file.path(agg, "spline_bins.csv"))
   desc <- read_csv(file.path(agg, "descriptives.csv"))
   FONT <- Sys.getenv("FITREC_HEAT_FONT", "Arial")

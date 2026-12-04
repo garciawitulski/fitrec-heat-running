@@ -16,7 +16,7 @@ local n4 "`n2' $HEAT_YEARS"
 local n4np "$HEAT_SEASON $HEAT_YEARS"
 
 capture postclose heat_res
-postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G) using "$HEAT_RL_OUT/estimates_weekly.dta", replace
+postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G outcome_mean) using "$HEAT_RL_OUT/estimates_weekly.dta", replace
 foreach o in minutes km runs any_workouts {
 	display as text "  weekly: `o'"
 	forvalues c = 1/4 {

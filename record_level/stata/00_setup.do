@@ -1,12 +1,4 @@
-* Setup for the record-level analysis in Stata (15 or later): paths, temperature bins, the spline basis and helpers that
-* store each reported contrast. The models are fitted with reghdfe (runner fixed effects absorbed, standard errors
-* clustered by runner, singletons kept so that every runner-day or run counts as in the R and Python estimators).
-* Small-sample factors follow Stata (constant counted in K), so standard errors can differ from the paper in the
-* fifth significant digit; two-way clustered standard errors follow reghdfe's implementation. In models with fixed
-* effects the calendar-year indicators are absorbed as a second fixed effect. The estimates are the same as with the
-* indicators, but 2007 has a single runner, so with the indicators the clustered variance matrix is singular in the
-* direction of that year and Stata's ereturn post sets it to zero for some outcomes.
-
+* Setup for Stata 15 or later. engine.do implements the registered within estimator.
 version 15
 set more off
 set varabbrev off
@@ -14,17 +6,9 @@ if `"$HEAT_REPO"' == "" global HEAT_REPO `"`c(pwd)'"'
 global HEAT_REPO = subinstr(`"$HEAT_REPO"', "\", "/", .)
 if `"$HEAT_IN"' == "" global HEAT_IN "$HEAT_REPO/data/record_level"
 if `"$HEAT_RL_OUT"' == "" global HEAT_RL_OUT "$HEAT_REPO/outputs/record_level_stata"
+if `"$HEAT_OUT"' == "" global HEAT_OUT "$HEAT_RL_OUT/reproduced"
 capture mkdir "$HEAT_REPO/outputs"
 capture mkdir "$HEAT_RL_OUT"
-
-capture which reghdfe
-if _rc {
-	display as text "Installing ftools and reghdfe from SSC"
-	ssc install ftools, replace
-	ssc install reghdfe, replace
-	capture ftools, compile
-	capture reghdfe, compile
-}
 
 global HEAT_BINS "Dlt0 D0_5 D5_10 D10_15 D20_25 D25_30 D30plus"
 global HEAT_KEEP "lt0 0_5 5_10 10_15 20_25 25_30 30plus"
@@ -138,25 +122,6 @@ program define heat_runner_south
 	quietly merge m:1 runner_id using `hemisphere', keep(master match) nogenerate
 end
 
-* Fit one model: reghdfe with runner fixed effects (fe = variables to absorb, or nothing for the pooled columns; the
-* runner-specific seasonal cycles are absorbed as runner_id##c.($HEAT_SEASON)). When fe is given and the list holds the
-* calendar-year indicators, the year is absorbed in their place (see the header).
-capture program drop heat_fit
-program define heat_fit
-	syntax varlist(numeric) [if] [aweight], [fe(string) cluster(string)]
-	if "`cluster'" == "" local cluster runner_id
-	local years "$HEAT_YEARS"
-	local has_years : list years in varlist
-	if `has_years' & "`fe'" != "" {
-		local varlist : list varlist - years
-		local fe "`fe' year"
-	}
-	local absorb = cond("`fe'" == "", "noabsorb", "absorb(`fe')")
-	local wgt ""
-	if "`weight'" != "" local wgt "[`weight'`exp']"
-	quietly reghdfe `varlist' `if' `wgt', `absorb' vce(cluster `cluster') keepsingletons tolerance(1e-12)
-end
-
 * Post a linear combination of the coefficients of the last model (raw scale) under identifier `id'.
 capture program drop heat_lc
 program define heat_lc
@@ -165,7 +130,7 @@ program define heat_lc
 	local est = r(estimate)
 	local se = r(se)
 	local df = r(df)
-	post heat_res ("`id'") (`est') (`se') (2 * ttail(`df', abs(`est' / `se'))) (.) (.) (`df') (e(N)) (e(N_clust))
+	post heat_res ("`id'") (`est') (`se') (2 * ttail(`df', abs(`est' / `se'))) (.) (.) (`df') (e(N)) (e(N_clust)) (e(outcome_mean))
 end
 
 * Post a Wald test that several coefficients are jointly zero.
@@ -173,7 +138,7 @@ capture program drop heat_test
 program define heat_test
 	args id vars
 	quietly test `vars'
-	post heat_res ("`id'") (.) (.) (r(p)) (r(F)) (r(df)) (r(df_r)) (e(N)) (e(N_clust))
+	post heat_res ("`id'") (.) (.) (r(p)) (r(F)) (r(df)) (r(df_r)) (e(N)) (e(N_clust)) (e(outcome_mean))
 end
 
 * Post the bin coefficients of the last model: all bins (all) or the 30+ and 25-30 bins (default) or only 30+ (top).
@@ -206,74 +171,29 @@ program define heat_post_spline
 		local r1 = r(mean)
 		quietly summarize `prefix'S2 if `touse' & `var' >= 15 & `var' < 20, meanonly
 		local r2 = r(mean)
-		foreach k in lt0 0_5 5_10 10_15 20_25 25_30 30plus {
+		foreach k in lt0 0_5 5_10 10_15 15_20 20_25 25_30 30plus {
 			local cond = cond("`k'" == "lt0", "`var' < 0", cond("`k'" == "30plus", "`var' >= 30", ///
 				"`var' >= " + subinstr("`k'", "_", " & `var' < ", 1)))
 			quietly summarize `prefix'S1 if `touse' & `cond', meanonly
 			local m1 = r(mean) - `r1'
 			quietly summarize `prefix'S2 if `touse' & `cond', meanonly
 			local m2 = r(mean) - `r2'
-			heat_lc "`model'|spline_bin_`k'" "(`m1')*`prefix'S1 + (`m2')*`prefix'S2"
+            quietly summarize `var' if `touse' & `cond', meanonly
+            post heat_spline ("`model'") ("`k'") (`m1'+`r1') (`m2'+`r2') (r(mean)) (floor(r(N)/10)*10)
+            if "`k'"=="15_20" post heat_res ("`model'|spline_bin_`k'") (0) (0) (.) (.) (.) (e(df_r)) (e(N)) (e(N_clust)) (e(outcome_mean))
+            else heat_lc "`model'|spline_bin_`k'" "(`m1')*`prefix'S1 + (`m2')*`prefix'S2"
 		}
+        if inlist("`model'", "spline/session/start_minutes", "spline/session/start_before_09", "spline/session/start_after_19", "spline/session/gap", "spline/session/speed", "spline/session/log_distance", "spline/daily/same_day_run", "spline/sports/outdoor_running", "spline/sports/outdoor_cycling") {
+            forvalues i=-10/72 {
+                local t=`i'/2
+                local label=regexr(trim(string(`t',"%9.1f")),"[.]0$","")
+                heat_rcs_value `t'
+                heat_lc "`model'|curve_ref_`label'" "(`=r(s1)-`r1'')*`prefix'S1 + (`=r(s2)-`r2'')*`prefix'S2"
+            }
+        }
 	}
 end
 
-* Observed gap minus the gap at a fixed start hour, with the joint covariance of the two fits: the two models are
-* stacked (each coefficient and fixed effect specific to its copy, calendar years absorbed by copy) and clustered by
-* runner.
-capture program drop heat_timing
-program define heat_timing
-	syntax, y(varname) terms(string) touse(varname) id(string) [nuis(string) hours(string) fe spline keys(string)]
-	preserve
-	quietly keep if `touse'
-	quietly expand 2, generate(stack)
-	local rhs ""
-	foreach v of local terms {
-		quietly generate double a_`v' = `v' * (stack == 0)
-		quietly generate double b_`v' = `v' * (stack == 1)
-		local rhs "`rhs' a_`v' b_`v'"
-	}
-	local years "$HEAT_YEARS"
-	local has_years : list years in nuis
-	if `has_years' & "`fe'" != "" local nuis : list nuis - years
-	else local has_years 0
-	local i = 0
-	foreach v of local nuis {
-		local ++i
-		quietly generate double an`i' = `v' * (stack == 0)
-		quietly generate double bn`i' = `v' * (stack == 1)
-		local rhs "`rhs' an`i' bn`i'"
-	}
-	local i = 0
-	foreach v of local hours {
-		local ++i
-		quietly generate double bh`i' = `v' * (stack == 1)
-		local rhs "`rhs' bh`i'"
-	}
-	if "`fe'" != "" quietly egen long fe_stack = group(runner_id stack)
-	else quietly generate byte fe_stack = stack
-	local absorb "fe_stack"
-	if `has_years' {
-		quietly egen long year_stack = group(year stack)
-		local absorb "fe_stack year_stack"
-	}
-	quietly reghdfe `y' `rhs', absorb(`absorb') vce(cluster runner_id) keepsingletons tolerance(1e-12)
-	restore
-	if "`spline'" == "" {
-		if "`keys'" == "" local keys "30plus 25_30"
-		foreach k of local keys {
-			heat_lc "`id'|bin_`k'" "a_D`k' - b_D`k'"
-		}
-	}
-	else {
-		heat_rcs_value $HEAT_P50
-		local a1 = r(s1)
-		local a2 = r(s2)
-		foreach q in P95 P90 {
-			heat_rcs_value ${HEAT_`q'}
-			local w1 = r(s1) - `a1'
-			local w2 = r(s2) - `a2'
-			heat_lc "`id'|spline_`q'" "(`w1')*(a_S1 - b_S1) + (`w2')*(a_S2 - b_S2)"
-		}
-	}
-end
+
+quietly do "$HEAT_REPO/record_level/stata/engine.do"
+quietly do "$HEAT_REPO/record_level/stata/timing.do"

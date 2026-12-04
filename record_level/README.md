@@ -1,40 +1,53 @@
-# Analysis of individual records
+# Stata analysis of individual records
 
-These scripts fit the models from individual FitRec records. The [source workflow](../source_workflow/README.md) builds the required panels from the original files; [run_from_source.py](../run_from_source.py) runs preparation, estimation and rendering. The commands below also support fitting one model group at a time from existing prepared panels.
+The six input files are prepared in R by [run_from_source.R](../run_from_source.R). Stata estimates the models, produces tables and text values, and exports the results read by the R figure script. [INPUTS.md](INPUTS.md) defines the variables. The panels derive from licensed FitRec records and are not distributed.
 
-The scripts read four panels, runs (`sessions`), runner-days (`runner_days`), runner-weeks (`runner_weeks`) and recorded runs with or without heart-rate data (`recorded_runs`), and two files for the clock-change models, the time zone of each run (`clock_zones`) and the dates of the switches to and from daylight saving time (`clock_changes`). The R scripts read them as Parquet and the Stata scripts as Stata files (format 118, readable by Stata 14 and later). Place them under `data/record_level/`, or point to another directory with the environment variable `FITREC_HEAT_INPUT_DIR` (R) or the global `HEAT_IN` (Stata). The [input guide](INPUTS.md) lists the variables, and [input_checksums.csv](input_checksums.csv) gives the SHA-256 checksums of the files used for the paper. The panels derive from the licensed FitRec records and are not distributed.
+## Run
 
-## R
-
-You need the packages `data.table`, `fixest` and `arrow`. Each part of [01_models.R](R/01_models.R) fits one group of models and fits in the memory of a laptop. From the repository root:
-
-```sh
-Rscript --vanilla record_level/R/01_models.R sessions    # Tables 1, S2 and S3 (runs), weekend interaction, spline
-Rscript --vanilla record_level/R/01_models.R daily       # same-day runs and workout types (Tables 2 and 3)
-Rscript --vanilla record_level/R/01_models.R windows     # runs starting in each window of the day (Section 4.3)
-Rscript --vanilla record_level/R/01_models.R lags        # distributed lags of days t-7 to t+3
-Rscript --vanilla record_level/R/01_models.R weekly      # weekly totals
-Rscript --vanilla record_level/R/01_models.R clock       # start times around the clock changes (Table S4)
-Rscript --vanilla record_level/R/01_models.R selection   # heart-rate recording, Lee-type bounds and rates by bin
-```
-
-With less than 8 GB of memory, run the daily part for a few outcomes at a time, for example `daily same_day_run` and then `daily any_sport,outdoor_cycling`; the last call should include `extras`. The selection part uses the same-day estimate and must run after the daily part. To fit only some specifications of a part, set the environment variable `FITREC_SPECS` to a comma-separated list of their names, for example `FITREC_SPECS=months,runner_season`; the part files then carry the list in their names, and later files replace earlier estimates of the same model. Each part writes the reported contrasts to `outputs/record_level/estimates_<part>.csv` and the moments of every model to `outputs/record_level/aggregate/` (set `FITREC_HEAT_OUTPUT` to change the directory). [maintainer/assemble_aggregate.py](../maintainer/assemble_aggregate.py) turns these files into `data/aggregate/`.
-
-[00_setup.R](R/00_setup.R) holds the estimator. Fixed effects are removed by within-group demeaning, the other covariates are partialled out of the temperature terms and the outcome, and standard errors are clustered by runner with the factor $[G/(G-1)][(n-1)/(n-k)]$ and $t$ critical values on $G-1$ degrees of freedom, as in the paper. Two-way clustering by runner and date (calendar week for the weekly totals) sums the two one-way covariances and subtracts their intersection, each with its own small-sample factor, on the full within design in column-scaled coordinates, with negative eigenvalues set to zero. By the Frisch–Waugh–Lovell theorem the coefficients equal those of the regression with all covariates and fixed effects. In the check with runner-specific seasonal cycles, the demeaning also removes each runner's slopes on the four seasonal terms (`fixest::demean` with slope variables); like the runner intercepts, these slopes are nested within the runner clusters and are not counted in $k$.
-
-## Stata
-
-You need Stata 15 or later with `reghdfe` and `ftools`, which the setup installs from SSC if they are missing. From the repository root:
+Use Stata 15 or later. No additional Stata packages are required.
 
 ```stata
-do record_level/stata/run.do            // all parts, then the comparison with the paper
-do record_level/stata/run.do sessions   // one part: sessions, daily, lags, weekly, selection or compare
+global HEAT_REPO "/path/to/fitrec-heat-running"
+global HEAT_IN "/path/to/rebuild/data/record_level"
+global HEAT_RL_OUT "/path/to/rebuild/stata"
+global HEAT_OUT "/path/to/rebuild/stata/reproduced"
+do "$HEAT_REPO/run.do" source
 ```
 
-The do-files fit the same models with `reghdfe`, keeping singleton groups so that every run and runner-day counts as in the paper, and post each contrast with `lincom` or `test`. The sessions part also fits the clock-change models and the daily part the runs in each window of the day; the runner-specific seasonal cycles are absorbed as `runner_id##c.(season_sin1 season_cos1 season_sin2 season_cos2)`. In models with fixed effects the calendar-year indicators are absorbed as a second fixed effect, which leaves every estimate unchanged. Kept as regressors, they would make the variance matrix clustered by runner singular, because 2007 is observed for a single runner, and Stata's `ereturn post` sets such a matrix to zero for some outcomes. The start-hour component of the gap comes from stacking the two gap models in one regression with copy-specific coefficients and fixed effects, which gives their joint covariance. The results go to `outputs/record_level_stata/` (global `HEAT_RL_OUT`), and [06_compare.do](stata/06_compare.do) compares them with the contrasts of the paper recomputed from `data/aggregate/`. A full run takes about 30 minutes with Stata/MP on four cores.
+For one group of models:
 
-Stata counts the constant in the small-sample factor, so standard errors clustered by runner differ from those of the paper by less than $10^{-4}$ in relative terms. Two-way clustered standard errors differ by up to 0.9%. For these, `reghdfe` applies the small-sample factor of the dimension with fewer clusters to all three terms and sets negative eigenvalues to zero on the covariance of the included regressors, whereas the paper uses each term's own factor and the full within design in column-scaled coordinates. In the check with runner-specific seasonal cycles, `reghdfe` counts the four slopes of each runner in the small-sample factor, which the paper treats, like the runner intercepts, as nested within the runner clusters; the standard errors are therefore larger by 0.3% for runner-days, 1.5% for runs and 2.1% for runner-weeks. For runs and for the distributed lags, its iterative absorption of the slopes also leaves differences of up to $8\times10^{-4}$ standard errors in the coefficients; for runs, the R estimates equal to within $2\times10^{-10}$ standard errors those obtained by solving each runner's projection directly. The Stata selection part computes the point bounds; the bootstrap intervals of the bounds are in the R scripts.
+```stata
+do "$HEAT_REPO/record_level/stata/run.do" sessions
+```
 
-## Checks
+| Part | Models |
+|---|---|
+| sessions | Timing, speed, duration, distance, the temperature gap, robustness checks and clock changes. |
+| daily | Participation, recorded workout types and time-of-day windows. |
+| lags | Distributed lags, leads and joint lead tests. |
+| weekly | Weekly totals. |
+| selection | Heart-rate recording and Lee-type point bounds. |
+| render | Tables, text values, reference checks and figure inputs from completed model outputs. |
+| compare | Numeric comparison with the released aggregate reference. |
 
-[validation/record_level_vs_paper.csv](../validation/record_level_vs_paper.csv) compares the R estimates with the 713 contrasts saved by the paper's estimation code: the largest difference is $1.7\times10^{-12}$ in the coefficients and $4\times10^{-10}$ in relative terms in the standard errors. [validation/record_level_stata_vs_paper.csv](../validation/record_level_stata_vs_paper.csv), written by [06_compare.do](stata/06_compare.do), compares the 1,030 Stata contrasts with those of the paper recomputed from the aggregate data. Apart from the 33 contrasts of the check with runner-specific seasonal cycles (see above), the coefficients differ by less than $10^{-10}$ standard errors, the standard errors clustered by runner by at most $8.5\times10^{-5}$ in relative terms and the two-way clustered ones by at most $9.1\times10^{-3}$, and the F statistics of the 20 joint tests by at most $3\times10^{-4}$ ($5.8\times10^{-3}$ for the leads with runner-specific seasonal cycles). The Stata bounds and rates by bin equal those of the paper to within $10^{-12}$. Neither file reports counts, residual degrees of freedom or p values.
+Run all model groups before `render`. The selection calculations use the daily participation results. By default, `record_level/stata/run.do` runs the complete sequence.
+
+## Estimator
+
+[engine.do](stata/engine.do) implements the approved estimator in Mata. It removes fixed effects and other controls, fits the temperature terms, and calculates runner-clustered score covariances with the correction `[G/(G-1)] [(n-1)/(n-k)]`. Inference uses Student's t with `G-1` degrees of freedom. Single-observation groups are retained.
+
+The two-way checks combine the runner and date covariances and subtract their intersection, using each component's own finite-sample correction. Negative eigenvalues are set to zero in the full within-design, column-scaled coordinates. Weekly models use calendar week for the second clustering dimension. Runner-specific seasonal slopes are removed within runner and, like the runner intercepts, are treated as nested within the runner clusters in the rank correction.
+
+The start-hour component of the temperature gap uses the covariance of the paired regressions' cluster scores. Restricted cubic spline contrasts and curves use the fixed knots and model-sample reference-bin averages. The tests of the share of a clock change followed by runners use the null specified in the contrast catalogue, including the tests against one.
+
+## Outputs and checks
+
+The model groups write `estimates_<part>.dta` and `.csv` under `HEAT_RL_OUT`. Rendering writes tables, text values, `estimates/contrasts.csv` and figure auxiliaries under `HEAT_OUT`. Run:
+
+```sh
+Rscript --vanilla run.R /path/to/rebuild/stata/reproduced
+```
+
+This draws figures from those Stata results. Table S1 and the other descriptive reference inputs identified in the repository README remain supplied references.
+
+The native Stata implementation reproduces all 731 checked table cells and all 181 checked text values. The [numeric comparison](../validation/record_level_stata_vs_paper.csv) reports differences from the aggregate reference without releasing individual records. `input_checksums.csv` identifies the earlier reference panel files; local R reconstruction produces new file hashes because its pseudonymous runner codes and file encodings are generated locally.

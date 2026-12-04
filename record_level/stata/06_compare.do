@@ -13,10 +13,18 @@ rename (estimate se p_value F_statistic) (paper_estimate paper_se paper_p paper_
 tempfile paper
 save `paper'
 
-clear
-foreach part in sessions daily lags weekly selection {
-	capture confirm file "$HEAT_RL_OUT/estimates_`part'.dta"
-	if !_rc append using "$HEAT_RL_OUT/estimates_`part'.dta"
+capture confirm file "$HEAT_OUT/estimates/contrasts.dta"
+if !_rc {
+    use "$HEAT_OUT/estimates/contrasts.dta", clear
+    keep id estimate se p_value F_statistic numerator_df df_min
+    rename (numerator_df df_min) (df1 df_r)
+}
+else {
+    clear
+    foreach part in sessions daily lags weekly selection {
+        confirm file "$HEAT_RL_OUT/estimates_`part'.dta"
+        append using "$HEAT_RL_OUT/estimates_`part'.dta"
+    }
 }
 merge 1:1 id using `paper', keep(match master)
 quietly count if _merge == 1
@@ -43,8 +51,8 @@ order model_id quantity estimate_paper se_paper estimate_stata se_stata diff_est
 	F_statistic_stata numerator_df
 format estimate_paper-numerator_df %21.0g
 sort model_id quantity
-capture mkdir "$HEAT_REPO/validation"
-export delimited using "$HEAT_REPO/validation/record_level_stata_vs_paper.csv", replace
+capture mkdir "$HEAT_RL_OUT/validation"
+export delimited using "$HEAT_RL_OUT/validation/record_level_stata_vs_paper.csv", replace
 restore
 display as text _n "Record-level Stata estimates against the paper (" _N " contrasts)"
 foreach g in 0 1 {

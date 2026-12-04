@@ -30,7 +30,9 @@ local n4 "`n2' $HEAT_YEARS"
 local n4np : list n4 - precip
 
 capture postclose heat_res
-postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G) using "$HEAT_RL_OUT/estimates_sessions.dta", replace
+postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G outcome_mean) using "$HEAT_RL_OUT/estimates_sessions.dta", replace
+capture postclose heat_spline
+postfile heat_spline str120 model_id str10 bin double(mean_S1 mean_S2 mean_temperature observations_at_least) using "$HEAT_RL_OUT/spline_sessions.dta", replace
 
 local outcomes "start_minutes start_before_09 start_after_19 gap day_percentile speed log_duration log_distance"
 local y_start_minutes "start_minutes_local"
@@ -168,6 +170,8 @@ heat_make_rcs day_max_c ""
 heat_dow_dummies
 local dow "`r(names)'"
 local trends "forward_before forward_after back_before back_after"
+tempname clockdesc
+postfile `clockdesc' str20 table str20 bin str35 quantity double value using "$HEAT_RL_OUT/descriptives_clock.dta", replace
 foreach v in bins_precip bins_noprecip spline {
 	if "`v'" == "bins_precip" {
 		heat_fit start_minutes_local forward_jump back_jump `trends' $HEAT_BINS `dow' a3_precip_mm if !missing(a3_precip_mm), fe(clock_fe)
@@ -181,7 +185,20 @@ foreach v in bins_precip bins_noprecip spline {
 	heat_lc "clock/start_minutes/`v'|jump_forward" "forward_jump"
 	heat_lc "clock/start_minutes/`v'|jump_back" "back_jump"
 	heat_lc "clock/start_minutes/`v'|share_of_clock_shift_followed" "(forward_jump - back_jump) / 120"
+    local n=e(N)
+    local g=e(N_clust)
+    tempvar zone_tag switch_tag
+    quietly egen byte `zone_tag'=tag(gps_iana_zone) if e(sample)
+    quietly count if `zone_tag'==1
+    post `clockdesc' ("clock") ("`v'") ("time_zones") (r(N))
+    quietly egen byte `switch_tag'=tag(gps_iana_zone change) if e(sample)
+    quietly count if `switch_tag'==1
+    post `clockdesc' ("clock") ("`v'") ("switches") (r(N))
+    post `clockdesc' ("clock") ("`v'") ("sessions_at_least") (floor(`n'/10)*10)
+    post `clockdesc' ("clock") ("`v'") ("runners_at_least") (floor(`g'/10)*10)
 }
+postclose `clockdesc'
+postclose heat_spline
 postclose heat_res
 use "$HEAT_RL_OUT/estimates_sessions.dta", clear
 format estimate-G %21.0g

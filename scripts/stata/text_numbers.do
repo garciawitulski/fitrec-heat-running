@@ -15,16 +15,19 @@ void heat_text_maps(string scalar repo)
 	string rowvector vn, fields
 	real scalar i, j
 	HEAT_DESC = asarray_create()
-	X = heat_read(repo + "/data/aggregate/descriptives.csv", vn)
+	agg=st_global("HEAT_AGG")
+	if (agg=="") agg=repo+"/data/aggregate"
+	X = heat_read(agg + "/descriptives.csv", vn)
 	for (i = 1; i <= rows(X); i++) {
 		asarray(HEAT_DESC, X[i, heat_col(vn, "table")] + "/" + X[i, heat_col(vn, "bin")] + "/" + X[i, heat_col(vn, "quantity")],
 		        strtoreal(X[i, heat_col(vn, "value")]))
 	}
 	HEAT_LEE = asarray_create()
-	X = heat_read(repo + "/data/aggregate/lee_bounds.csv", vn)
+	X = heat_read(agg + "/lee_bounds.csv", vn)
 	fields = ("trimming_share", "q_reference", "lower_bound", "upper_bound", "lower_bound_2_5_percentile", "upper_bound_97_5_percentile")
 	for (i = 1; i <= rows(X); i++) {
 		for (j = 1; j <= cols(fields); j++) {
+            if(!sum(vn:==fields[j])) continue
 			asarray(HEAT_LEE, X[i, heat_col(vn, "outcome_id")] + "/" + X[i, heat_col(vn, "trimming_basis")] + "/" + fields[j],
 			        strtoreal(X[i, heat_col(vn, fields[j])]))
 		}

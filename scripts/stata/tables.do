@@ -245,7 +245,9 @@ void heat_cells_to_data(string matrix C)
 end
 
 mata:
-HEAT_CELLS = heat_cells(st_global("HEAT_REPO") + "/scripts/spec/tables.csv", st_global("HEAT_REPO") + "/data/aggregate/descriptives.csv")
+heat_agg = st_global("HEAT_AGG")
+if (heat_agg=="") heat_agg=st_global("HEAT_REPO")+"/data/aggregate"
+HEAT_CELLS = heat_cells(st_global("HEAT_REPO") + "/scripts/spec/tables.csv", heat_agg + "/descriptives.csv")
 vn = J(1, 0, "")
 META = heat_read(st_global("HEAT_REPO") + "/scripts/spec/table_meta.csv", vn)
 META = META[., (heat_col(vn, "table"), heat_col(vn, "item"), heat_col(vn, "value"))]

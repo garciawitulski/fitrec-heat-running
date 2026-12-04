@@ -32,7 +32,7 @@ local n4 "`n2' $HEAT_YEARS"
 local n4np : list n4 - precip
 
 capture postclose heat_res
-postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G) using "$HEAT_RL_OUT/estimates_lags.dta", replace
+postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G outcome_mean) using "$HEAT_RL_OUT/estimates_lags.dta", replace
 
 * Sums of lag coefficients for one bin key: lag(k) is lag<k>_D<key> for k >= 0 and lead<-k>_D<key> for k < 0.
 capture program drop heat_lagsum

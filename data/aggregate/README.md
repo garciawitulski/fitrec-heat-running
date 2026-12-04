@@ -1,6 +1,6 @@
 # Aggregate model inputs
 
-The record-level scripts ([record_level/R/01_models.R](../../record_level/R/01_models.R)) write these files, and [maintainer/assemble_aggregate.py](../../maintainer/assemble_aggregate.py) applies the disclosure rule described in the [data guide](../README.md). The standalone scripts rebuild every estimate of the paper from them.
+These released reference files contain aggregate model information under the disclosure rule in the [data guide](../README.md). The optional Stata command `do run.do` reconstructs estimates from them. The main [source workflow](../../source_workflow/README.md) instead fits individual records in Stata and exports its new results directly to tables and R figures.
 
 ## Models
 

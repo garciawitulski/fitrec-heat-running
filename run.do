@@ -3,12 +3,22 @@
 * or set the folder first:   global HEAT_REPO "C:/path/to/fitrec-heat-running"   and then   do "$HEAT_REPO/run.do"
 * Results go to outputs/reproduced_stata/ (set global HEAT_OUT to write them elsewhere). No user-written packages needed.
 * The figures are drawn in R (run.R).
+args mode
 version 15
 clear all
 set more off
 set varabbrev off
 if `"$HEAT_REPO"' == "" global HEAT_REPO `"`c(pwd)'"'
 global HEAT_REPO = subinstr(`"$HEAT_REPO"', "\", "/", .)
+if "`mode'"=="source" {
+    do "$HEAT_REPO/record_level/stata/run.do"
+    exit
+}
+if !inlist("`mode'", "", "reference") {
+    display as error "Usage: do run.do [source|reference]"
+    exit 198
+}
+global HEAT_AGG "$HEAT_REPO/data/aggregate"
 capture confirm file "$HEAT_REPO/scripts/stata/tools.do"
 if _rc {
 	display as error "Run this file from the replication folder or set global HEAT_REPO to that folder."

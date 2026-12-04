@@ -22,7 +22,9 @@ local n4 "`n2' $HEAT_YEARS"
 local n4np : list n4 - precip
 
 capture postclose heat_res
-postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G) using "$HEAT_RL_OUT/estimates_daily.dta", replace
+postfile heat_res str120 id double(estimate se p_value F_statistic df1 df_r N G outcome_mean) using "$HEAT_RL_OUT/estimates_daily.dta", replace
+capture postclose heat_spline
+postfile heat_spline str120 model_id str10 bin double(mean_S1 mean_S2 mean_temperature observations_at_least) using "$HEAT_RL_OUT/spline_daily.dta", replace
 
 local sports "any_sport outdoor_running treadmill_running outdoor_cycling cycling_recreation cycling_transport indoor_cycling walking_hiking swimming indoor_training indoor_all"
 local robust "same_day_run any_sport outdoor_cycling indoor_cycling indoor_all"
@@ -86,11 +88,20 @@ tempfile windows
 quietly save `windows'
 restore
 quietly merge 1:1 runner_id date_key using `windows', keep(master match) nogenerate
+tempname windowdesc
+postfile `windowdesc' str20 table str20 bin str35 quantity double value using "$HEAT_RL_OUT/descriptives_windows.dta", replace
 foreach w in before_09 09_12 12_17 17_19 after_19 {
 	quietly replace window_`w' = 0 if missing(window_`w')
 	heat_fit window_`w' $HEAT_BINS `n4' if touse, fe(runner_id)
 	heat_post_bins "daily/window_`w'/c4" top
+    foreach b in lt0 0_5 5_10 10_15 15_20 20_25 25_30 30plus {
+        local cond=cond("`b'"=="lt0","day_max_c<0",cond("`b'"=="30plus","day_max_c>=30","day_max_c>="+subinstr("`b'","_"," & day_max_c<",1)))
+        quietly summarize window_`w' if `cond', meanonly
+        post `windowdesc' ("runner_days") ("`b'") ("window_`w'_rate_percent") (100*r(mean))
+    }
 }
+postclose `windowdesc'
+postclose heat_spline
 postclose heat_res
 use "$HEAT_RL_OUT/estimates_daily.dta", clear
 format estimate-G %21.0g
