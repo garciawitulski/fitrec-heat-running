@@ -1,0 +1,15 @@
+# Python 3.12; package versions used to validate this source workflow.
+# Install in your own virtual environment: python -m pip install -r source_workflow/requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==25.0.1
+pyproj==3.7.2
+xarray==2026.7.0
+netCDF4==1.7.4
+scipy==1.18.1
+PyYAML==6.0.3
+requests==2.34.2
+tzdata==2026.3
+cdsapi==0.7.7
+timezonefinder==9.0.0
+timezonefinder-data==3.2026.4

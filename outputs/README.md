@@ -1,6 +1,6 @@
 # Outputs
 
-The scripts write their results here. Nothing in this directory is tracked except this file.
+The direct R and Stata commands below write their results here. Nothing in this directory is tracked except this file. The source-data entrypoint `run_from_source.py` instead writes to its selected work directory (by default `data/processed/local/rebuild/`); `reproduction.json` identifies the current result paths.
 
 | Location | Written by | Contents |
 |---|---|---|

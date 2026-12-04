@@ -12,6 +12,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Test source-workflow isolation and orchestration
+        run: python -B -m unittest discover -s tests -p 'test_source_*.py'
       - name: Install R and the packages
         run: |
           sudo apt-get update -qq

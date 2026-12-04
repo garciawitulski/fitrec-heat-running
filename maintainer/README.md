@@ -1,6 +1,6 @@
 # Maintainer scripts
 
-These scripts prepared the files of this repository from the private analysis panels. A researcher reproducing the paper does not need them.
+These scripts support panel export and the assembly of model outputs. The [source-data entrypoint](../run_from_source.py) calls aggregate assembly automatically after fitting the individual-record models, using the released reference values for validation; it does not require manuscript source files.
 
 | Script | Purpose |
 |---|---|

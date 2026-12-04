@@ -1,0 +1,21 @@
+{
+  "raw_hr_file": "data/raw/endomondoHR.json.gz",
+  "running_codes": [
+    "run"
+  ],
+  "reported_speed_to_m_s": 0.44704,
+  "diagnostics_only": {
+    "hr_jump_bpm_per_second": 3.0,
+    "constant_hr_run_seconds": 120,
+    "irregular_interval_cv": 0.1,
+    "gps_zero_zero_invalid": true,
+    "stable_segment_speed_cv_max": 0.1,
+    "route_distance_relative_difference_max": 0.1,
+    "route_endpoint_distance_m_max": 300,
+    "route_cell_size_m": 100,
+    "route_cell_jaccard_min": 0.7,
+    "route_minimum_repeats": 3,
+    "weather_usable_timestamp_min_year": 1990,
+    "weather_usable_timestamp_max_year": 2027
+  }
+}

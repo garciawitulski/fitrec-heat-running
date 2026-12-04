@@ -1,6 +1,6 @@
 # Analysis of individual records
 
-Use these scripts if you have the prepared FitRec panels and want to refit the models, change the sample or the covariates, or resample runners. The [main README](../README.md) reproduces every estimate of the paper from the aggregate data without them.
+These scripts fit the models from individual FitRec records. The [source workflow](../source_workflow/README.md) builds the required panels from the original files; [run_from_source.py](../run_from_source.py) runs preparation, estimation and rendering. The commands below also support fitting one model group at a time from existing prepared panels.
 
 The scripts read four panels, runs (`sessions`), runner-days (`runner_days`), runner-weeks (`runner_weeks`) and recorded runs with or without heart-rate data (`recorded_runs`), and two files for the clock-change models, the time zone of each run (`clock_zones`) and the dates of the switches to and from daylight saving time (`clock_changes`). The R scripts read them as Parquet and the Stata scripts as Stata files (format 118, readable by Stata 14 and later). Place them under `data/record_level/`, or point to another directory with the environment variable `FITREC_HEAT_INPUT_DIR` (R) or the global `HEAT_IN` (Stata). The [input guide](INPUTS.md) lists the variables, and [input_checksums.csv](input_checksums.csv) gives the SHA-256 checksums of the files used for the paper. The panels derive from the licensed FitRec records and are not distributed.
 

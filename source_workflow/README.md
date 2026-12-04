@@ -1,45 +1,90 @@
-# Rebuild the FitRec cohort from the original records
+# Reproduce the analysis from source data
 
-These scripts reconstruct the running cohort from the two original FitRec archives, before the sessions are linked to weather, and prepare the initial requests for hourly weather from Copernicus. Run the commands below from the top-level directory of the repository.
+Run the commands from the repository root. [run_from_source.py](../run_from_source.py) connects source preparation, individual-record estimation and rendering. Each stage writes into the selected work directory, rather than changing the released reference data.
 
-## Get the original files and reconstruct the cohort
+## Set up the environment and source access
 
-You need R 4.0 or later, Python 3.10 or later, and about 3.1 GB for the two compressed archives. The source reader streams their contents. Run the following once from a terminal:
-
-```sh
-python -m pip install numpy pyproj
-Rscript --vanilla source_workflow/01_get_fitrec.R
-python -B source_workflow/02_source_counts.py --cohort
-```
-
-The R script downloads both archives from UC San Diego and validates their sizes and SHA-256 hashes. If you already have the original files, pass their directory as an argument to the R script and use `--raw-dir DIRECTORY` with the Python script. Use these records in accordance with the provider's academic-use terms. Source and attribution: [FitRec dataset](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html), [Ni, Muhlstein and McAuley (2019)](https://doi.org/10.1145/3308558.3313643).
-
-The Python reader handles the provider's serialized Python dictionaries, matches the workout and metadata records, and checks the elapsed-time clock against UTC at each reading. For simultaneous records from the same runner it checks sensor traces, routes and time spans, then applies the session and location criteria described in Section 2 of the paper. It writes one aggregate CSV to `outputs/validation/source_counts.csv`. Expect 117,781 running workouts with confirmed clocks from 863 runners, and 115,036 eligible geolocated running sessions from 862 runners before weather linkage. Use `--output FILE` to change the aggregate output path. Omitting `--cohort` runs just the source linkage and clock checks.
-
-## Generate the initial weather requests
-
-To retain the event times and representative locations needed for weather linkage, run the preparation option when reconstructing the cohort. This also runs all the cohort checks:
+Use Python 3.12 and R. Install the Python packages in a virtual environment and the R packages in your own R library:
 
 ```sh
-python -B source_workflow/02_source_counts.py --prepare-weather-input
-Rscript --vanilla -e "install.packages(c('data.table','ncdf4'), repos='https://cloud.r-project.org')"
-Rscript --vanilla source_workflow/03_weather_requests.R
+python -m venv .venv
+# Activate .venv using the command for your operating system.
+python -m pip install -r source_workflow/requirements.txt
+Rscript --vanilla -e "install.packages(c('data.table','fixest','arrow','ggplot2','patchwork'), repos='https://cloud.r-project.org')"
 ```
 
-The R script downloads and verifies the ECMWF global land–sea mask. To use an existing copy, pass the path to the original NetCDF mask as the script's argument. On the 0.1° ERA5-Land grid, a land-dominant central cell contributes its own weather requests, and a marine central cell contributes candidate land cells in the surrounding 3 × 3 neighbourhood. Dates cover all UTC hours needed to bracket each run, and dates at most 365 days apart share a request window. [ECMWF ERA5-Land documentation](https://confluence.ecmwf.int/pages/viewpage.action?pageId=140385202)
+On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. On macOS or Linux, use `source .venv/bin/activate`.
 
-The script checks 6,903 initial ERA5-Land windows across 6,003 cells. The aggregate counts go to `outputs/validation/initial_weather_requests.csv`. The session file and the detailed weather plan contain dates and locations, and both stay under the Git-ignored directory `data/processed/local/`.
+FitRec is available for academic use from [UC San Diego](https://cseweb.ucsd.edu/~jmcauley/datasets/fitrec.html). The provider prohibits redistribution. The two original archives total 3,083,644,980 compressed bytes; the downloader checks their SHA-256 checksums before use. Individual records, location-linked weather requests and generated panels remain local.
 
-To obtain hourly temperatures, configure your own Climate Data Store account and accept the terms of the dataset. The following commands check the first cached weather response or request it directly from Copernicus. Increase or omit `--limit` to process more windows. Existing responses are validated before reuse:
+For weather downloads, configure your own account following the [CDS API instructions](https://cds.climate.copernicus.eu/how-to-api) and accept the [ERA5-Land hourly time-series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) terms in the catalogue. Keep the token in your own CDS configuration, outside the repository. The code uses `cdsapi.Client()`; it does not contain or distribute a token.
+
+The preparation obtains air temperature, dew point and the additional weather fields needed for precipitation, wind and radiation. Separate requests for boundary hours support the daily distributed-lag and lead models; they do not expand the main session exposure sample. Downloads run only when `--download` is supplied.
+
+## Complete run
 
 ```sh
-python -m pip install netCDF4 cdsapi
-python -B source_workflow/04_fetch_weather.py era5-land --limit 1
-python -B source_workflow/04_fetch_weather.py era5-land --limit 1 --download
+python -B run_from_source.py --download
 ```
 
-The check verifies the variables, units, coordinates, hourly axis and finite temperature values, including responses in NetCDF or ZIP format. Downloaded files stay in `data/processed/local/weather/`. [CDS API setup](https://cds.climate.copernicus.eu/how-to-api), [ERA5-Land hourly time series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries).
+The default original-data directory is `data/raw/`; the default work directory is `data/processed/local/rebuild/`. Both are excluded from Git. To select existing original files and another work directory:
 
-## What these steps reproduce
+```sh
+python -B run_from_source.py --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
+```
 
-The scripts stop after the initial weather requests. For the paper, I made another 343 ERA5-Land requests to complete hourly coverage, linked the weather to individual runs and to each runner's usual location, and built the daily follow-up, the weekly totals and the records of other workouts from the workout summaries. [maintainer/export_record_level.py](../maintainer/export_record_level.py) writes the four panels used by the [record-level scripts](../record_level/README.md) from those prepared files.
+The initial run reads both FitRec archives and may require thousands of weather requests. Keep the work directory so that subsequent stages can reuse successful downloads.
+
+Use a new work directory for a new reconstruction. The workflow rejects unrelated existing files and verifies cached inputs before reuse. The original FitRec archives are never overwritten.
+
+## Run one stage at a time
+
+Start with an inventory; this command does not download data or write files:
+
+```sh
+python -B run_from_source.py --stage inspect --raw-dir /path/to/fitrec --work-dir /path/to/rebuild
+```
+
+Then run the stages in order, using the same work directory:
+
+```sh
+python -B run_from_source.py --stage source --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
+python -B run_from_source.py --stage weather --raw-dir /path/to/fitrec --work-dir /path/to/rebuild --download
+python -B run_from_source.py --stage panels --raw-dir /path/to/fitrec --work-dir /path/to/rebuild
+python -B run_from_source.py --stage estimate --work-dir /path/to/rebuild --resume
+python -B run_from_source.py --stage render --work-dir /path/to/rebuild --resume
+```
+
+| Stage | Work performed |
+|---|---|
+| `source` | Read and link the original workout and metadata records; reconstruct clocks, resolve duplicate events and derive the recorded signals and workout history. |
+| `weather` | Construct the request plans, obtain or validate the weather cache, link sessions to eligible grid cells and construct weather for local days and follow-up. |
+| `panels` | Construct session, runner-day, complete runner-week and recorded-run panels, plus time zones and clock-change dates. |
+| `estimate` | Fit the seven existing R model groups: sessions, daily outcomes, start-time windows, distributed lags, weekly totals, clock changes and selection. |
+| `render` | Generate tables and model-derived figures and text values from the fresh fits, then compare them with the published reference values. |
+
+`prepare` runs the first three stages. `all`, the default, then estimates and renders. `--dry-run` prints the selected commands without running them. `--rscript /path/to/Rscript` selects a particular R installation. Preparation uses four workers by default; `--workers 2` reduces parallel processing, and `--workers 1` reads weather files sequentially.
+
+The `--resume` option applies to estimation and rendering. A completed stage is reused only when its input, code, package-version and output hashes still match its receipt. Missing or changed outputs are recomputed. Source preparation uses its own validated weather cache; `--resume` does not skip source preparation.
+
+If you already have a compatible cache from this workflow, provide `--weather-cache /path/to/data/external` once to populate a new work directory. Continue subsequent stages with the same work directory, omitting `--weather-cache`. The workflow retains the weather coverage used in the archived analysis, including one unavailable supplemental-weather response. Without `--download`, any other missing weather response stops preparation. Missing responses are not imputed.
+
+## Prepared panels and results
+
+The panels are written to `WORK/data/record_level/` as Parquet and Stata files. [INPUTS.md](../record_level/INPUTS.md) defines the variables and sample units. To fit existing panels directly:
+
+```sh
+python -B run_from_source.py --input-dir /path/to/panels --work-dir /path/to/rebuild --resume
+```
+
+`WORK/reproduction.json` identifies the model outputs, rendering directory and receipts. Logs are under `WORK/logs/`. The rendering checks compare 731 table cells and 181 text numbers against the paper. The reference files under the repository's `data/aggregate/` and `data/published/` are not replaced.
+
+The rendering stage uses fresh individual-record fits for the regression estimates. It retains Table S1, the Figure S1 map, the Figure 1 descriptive series and text tokens `N` as supplied reference inputs; those displays and descriptive values are not reconstructed by this stage. [Statistical implementation](../docs/statistical_implementation.md).
+
+The source audits use local pseudonyms. Recreating them can change internal identifiers and the ordering of runner resamples, so panel file hashes and bootstrap-percentile outputs need not match a historical run byte for byte. The workflow records its own input and output hashes and checks the displayed model results.
+
+## Code provenance
+
+[pipeline/source_manifest.json](pipeline/source_manifest.json) identifies the original implementation files bundled with the preparation workflow and their checksums. [05_build_panels.py](05_build_panels.py) installs that code into the local work directory and [pipeline/prepare.py](pipeline/prepare.py) invokes the preparation functions used by this analysis. The historical project checkout and the manuscript source files are not required.
+
+The earlier numbered scripts `01_get_fitrec.R` to `04_fetch_weather.py` remain available for the original source-count and initial-request checks. The complete entrypoint is `run_from_source.py`.

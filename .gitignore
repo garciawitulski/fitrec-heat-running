@@ -22,3 +22,11 @@ __pycache__/
 *.log
 *.smcl
 .env
+
+# Local source-reproduction environments, caches and credentials.
+.venv/
+.cdsapirc
+.cdsapirc.*
+source_workflow/pipeline/**/private/
+source_workflow/pipeline/**/outputs/
+source_workflow/pipeline/data/
