@@ -143,6 +143,7 @@ def contrasts():
                     add(m, f"day_{k}", [lag(k, key)])
                 for k in range(1, 7):
                     add(m, f"cumulative_days_0_to_{k}", [lag(j, key) for j in range(0, k + 1)])
+        # Joint null over all seven non-reference bins in each of the three lead days (21 terms).
         add(m, "leads_joint_test", [lag(k, key) for k in (-3, -2, -1) for key in KEEP], kind="joint")
     v = rcs(P95) - rcs(P50)
     for k in range(-3, 8):
@@ -151,7 +152,8 @@ def contrasts():
     for k in range(0, 8):
         terms = [f"lag{j}_S{i}" for j in range(0, k + 1) for i in (1, 2)]
         add("spline/lags/run", f"spline_P95_cumulative_0_to_{k}", terms, list(v) * (k + 1))
-    # Weekly totals and recording of heart rate.
+    # Weekly totals: runs is the sum of daily indicators of at least one run with heart-rate data.
+    # The selection models describe recording of heart rate.
     for o in WEEKLY:
         specs = ["c1", "c2", "c3", "c4", "noprecip", "weather3"] + (
             ["months", "runner_season", "twoway", "equal", "usual"] if o in ("minutes", "km") else [])
@@ -187,7 +189,7 @@ def tables():
             ("log_duration", "Duration, %", 1), ("log_distance", "Distance, %", 1)]
     lags = [("day_0", "Distributed lags: hot day"), ("days_1_to_7", "  following seven days"),
             ("cumulative_days_0_to_7", "  cumulative, days 0 to 7"), ("leads_1_to_3_sum", "  three days before")]
-    weekly = [("minutes", "Minutes run", 2), ("km", "Kilometres run", 2), ("runs", "Runs", 3), ("any_workouts", "Workouts in any sport", 3)]
+    weekly = [("minutes", "Minutes run", 2), ("km", "Kilometres run", 2), ("runs", "Days with a run", 3), ("any_workouts", "Workouts in any sport", 3)]
     sports = [("any_sport", "Any workout"), ("outdoor_running", "Outdoor run, any record"), ("treadmill_running", "Treadmill run"),
               ("outdoor_cycling", "Outdoor ride"), ("cycling_recreation", "  Logged as recreation"),
               ("cycling_transport", "  Logged as transport"), ("indoor_cycling", "Indoor cycling"),

@@ -75,10 +75,10 @@ table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,2,weekly/km/c2|one_more_day_30plus,2,cell
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,3,weekly/km/c3|one_more_day_30plus,2,cell
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",9,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
-table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,1,weekly/runs/c1|one_more_day_30plus,3,cell
-table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,2,weekly/runs/c2|one_more_day_30plus,3,cell
-table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,3,weekly/runs/c3|one_more_day_30plus,3,cell
-table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Days with a run,1,weekly/runs/c1|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Days with a run,2,weekly/runs/c2|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Days with a run,3,weekly/runs/c3|one_more_day_30plus,3,cell
+table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",10,Days with a run,4,weekly/runs/c4|one_more_day_30plus,3,cell
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,1,weekly/any_workouts/c1|one_more_day_30plus,3,cell
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,2,weekly/any_workouts/c2|one_more_day_30plus,3,cell
 table2,"B. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",11,Workouts in any sport,3,weekly/any_workouts/c3|one_more_day_30plus,3,cell
@@ -200,9 +200,9 @@ tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 �
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,2,weekly/km/noprecip|one_more_day_30plus,2,cell
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,3,weekly/km/weather3|one_more_day_30plus,2,cell
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",19,Kilometres run,4,weekly/km/c4|one_more_day_30plus,2,cell
-tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,2,weekly/runs/noprecip|one_more_day_30plus,3,cell
-tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,3,weekly/runs/weather3|one_more_day_30plus,3,cell
-tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Runs,4,weekly/runs/c4|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Days with a run,2,weekly/runs/noprecip|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Days with a run,3,weekly/runs/weather3|one_more_day_30plus,3,cell
+tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",20,Days with a run,4,weekly/runs/c4|one_more_day_30plus,3,cell
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,2,weekly/any_workouts/noprecip|one_more_day_30plus,3,cell
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,3,weekly/any_workouts/weather3|one_more_day_30plus,3,cell
 tableS2,"C. Weekly totals, per extra day of 30 °C or more instead of 15 to 20 °C",21,Workouts in any sport,4,weekly/any_workouts/c4|one_more_day_30plus,3,cell
