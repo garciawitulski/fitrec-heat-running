@@ -2,7 +2,7 @@
 
 Christian García-Witulski
 
-Replication files for the Social Science & Medicine submission. The workflow downloads and prepares the original FitRec and ERA5-Land data in **R**, estimates the models and produces the tables in **Stata**, and draws the figures in **R**.
+Replication files for the paper *Adapting exercise to heat: timing, participation and activity choice among recreational runners*. The workflow downloads and prepares the original FitRec and ERA5-Land data in **R**, estimates the models and produces the tables in **Stata**, and draws the figures in **R**.
 
 ## Software and data
 

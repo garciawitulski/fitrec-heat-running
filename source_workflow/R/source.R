@@ -1,6 +1,5 @@
 # FitRec source preparation in R. The five outputs contain the columns consumed
-# by the SSM reconstruction, plus source ordinals and selection diagnostics.
-# Unused physiological sensitivity grids from the original project are omitted.
+# by the paper's analysis, plus source ordinals and selection diagnostics.
 .fitrec_source_r_dir <- local({
   paths <- unlist(lapply(sys.frames(),function(frame)frame$ofile),use.names=FALSE)
   if(!length(paths))stop("Load source.R with source()")
@@ -202,7 +201,7 @@ build_source <- function(workspace,raw_dir=file.path(workspace,"data/raw"),worke
   })
   h <- data.table::rbindlist(hparts,fill=TRUE);rm(hparts)
   h[,duplicate_session_key:=duplicated(session_hash)|duplicated(session_hash,fromLast=TRUE)]
-  if(n_hr!=253020L || sum(h$is_running)!=117902L)stop("FitRec HR population differs from approved source")
+  if(n_hr!=253020L || sum(h$is_running)!=117902L)stop("FitRec HR population differs from the original release")
   selected <- h[is_running==TRUE,session_hash]
   selected_keys <- list2env(setNames(rep(list(TRUE),length(selected)),selected),hash=TRUE,parent=emptyenv())
   assign(".source_selected_keys",selected_keys,envir=.GlobalEnv)
@@ -218,7 +217,7 @@ build_source <- function(workspace,raw_dir=file.path(workspace,"data/raw"),worke
   duplicate_m <- duplicated(m$session_hash)|duplicated(m$session_hash,fromLast=TRUE)
   unique_m <- m[!duplicate_m & !is.na(session_hash)]
   ix <- match(h$session_hash,unique_m$session_hash)
-  if(anyNA(ix)||any(h$user_hash!=unique_m$user_hash[ix]))stop("Raw HR/metadata linkage differs from approved keys")
+  if(anyNA(ix)||any(h$user_hash!=unique_m$user_hash[ix]))stop("Raw HR/metadata linkage differs from the source keys")
   h[,source_row_order:=unique_m$source_line_number[ix]]
   source_save(workspace,"hr_session_audit",h);source_save(workspace,"metadata_sessions",m)
   cutoff <- as.numeric(Sys.time())

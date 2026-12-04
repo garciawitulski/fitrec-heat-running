@@ -34,7 +34,7 @@ Run all model groups before `render`. The selection calculations use the daily p
 
 ## Estimator
 
-[engine.do](stata/engine.do) implements the approved estimator in Mata. It removes fixed effects and other controls, fits the temperature terms, and calculates runner-clustered score covariances with the correction `[G/(G-1)] [(n-1)/(n-k)]`. Inference uses Student's t with `G-1` degrees of freedom. Single-observation groups are retained.
+[engine.do](stata/engine.do) implements the estimator described in the paper in Mata. It removes fixed effects and other controls, fits the temperature terms, and calculates runner-clustered score covariances with the correction `[G/(G-1)] [(n-1)/(n-k)]`. Inference uses Student's t with `G-1` degrees of freedom. Single-observation groups are retained.
 
 The two-way checks combine the runner and date covariances and subtract their intersection, using each component's own finite-sample correction. Negative eigenvalues are set to zero in the full within-design, column-scaled coordinates. Weekly models use calendar week for the second clustering dimension. Runner-specific seasonal slopes are removed within runner and, like the runner intercepts, are treated as nested within the runner clusters in the rank correction.
 

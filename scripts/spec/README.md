@@ -1,6 +1,6 @@
 # Specification files
 
-These released specification files identify the contrasts, table cells and text values used by the Stata scripts. R reads the resulting Stata exports to draw the figures. The specifications remain fixed to the submitted analysis.
+These released specification files identify the contrasts, table cells and text values used by the Stata scripts. R reads the resulting Stata exports to draw the figures. The specifications correspond to the analysis reported in the paper.
 
 ## contrasts.csv
 

@@ -1,5 +1,5 @@
 # Additional ERA5-Land weather: the first request in plan order wins overlaps.
-# The approved release uses hour-ending accumulation stamps for tp and ssrd.
+# The archived release uses hour-ending accumulation stamps for tp and ssrd.
 
 weather_unavailable <- function(entries) {
   identities<-vapply(entries,`[[`,character(1),"request_sha256")
@@ -8,7 +8,7 @@ weather_unavailable <- function(entries) {
   releases<-c(a4e0e9d36f4aafb60ce0e93b502b0904c32cd5c2bba06d9743a07d3c566e0523="af32d66a3822837118e3fc2e7ce2e8361cd8198f47d672be9396f3ee89340816",
     `2a5c0c92448ddacffe71b839263bb44ed14c308ef9027d50cd1ed99b007dbb6d`="84f4053017f2fc36df5c2784df6800d8c7adb22786f14ba16e31037e4cbceff8")
   expected<-unname(releases[fingerprint])
-  if(is.na(expected))stop("Extra-weather plan differs from the study release and SSM subset")
+  if(is.na(expected))stop("Extra-weather plan differs from the study release and analysis subset")
   availability<-as.raw(rep(1L,length(entries)))
   for(i in seq_along(entries)) {
     availability[i]<-as.raw(0L)

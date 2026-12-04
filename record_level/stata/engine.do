@@ -5,7 +5,7 @@
 * FE: pooled intercept, runner, runner-cell, clock event or runner seasonal slopes, as specified by caller.
 * Controls/trends: passed unchanged from the registered model; no missing values are imputed.
 * Identification uses the retained within variation. CR1 uses rank of the within design, not absorbed FE counts.
-* Two-way covariance is clipped in column-scaled full-design coordinates, as in the approved engine.
+* Two-way covariance is clipped in column-scaled full-design coordinates.
 version 15
 capture mata: mata drop hr_*()
 mata:

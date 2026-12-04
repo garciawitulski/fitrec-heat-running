@@ -13,5 +13,3 @@ Counts of runs, runner-days and runners are released as lower bounds rounded dow
 - The start-hour component is the difference between the temperature-bin coefficients of the gap models without and with local start-hour indicators. The approximate temperature increases of 12.9 and 12.2 °C use the descriptive difference in mean daily maxima between the top and reference bins, subtracting the estimated widening of the gap. The roughly 6% offset uses the increase with start-hour indicators as its denominator.
 - The joint lead test includes all seven non-reference temperature bins in all three lead days (21 coefficients). The reported sum of the three lead coefficients concerns the top temperature bin.
 - Lee-type bounds trim outcomes adjusted for runner and calendar-year effects, seasonal terms, weekday indicators and precipitation, retaining the temperature-bin effects. The [aggregate-data guide](../data/aggregate/README.md) describes these inputs.
-
-These definitions accompany the manuscript corrections of 4 December 2026. The model specifications, aggregate moments and numerical results are unchanged.
