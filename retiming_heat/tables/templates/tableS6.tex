@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Weather of the adjacent days}\label{tab:s_adjacent}
+\begin{threeparttable}
+\begin{tabular}{p{4.6cm}cccc}
+\toprule
+ & \parbox[t]{1.9cm}{\centering Heat avoided (°C)} & \parbox[t]{1.9cm}{\centering Start before 09:00 (pp)} & \parbox[t]{1.9cm}{\centering Start at or after 19:00 (pp)} & \parbox[t]{1.9cm}{\centering Gap (°C)} \\
+\midrule
+Day of the run only, 30\,°C or more & <<adjacent/same_day_only/avoided_main/top_same_day|e2>> & <<adjacent/same_day_only/start_before_09/top_same_day|e1>> & <<adjacent/same_day_only/start_after_19/top_same_day|e1>> & <<adjacent/same_day_only/gap_c/top_same_day|e2>> \\
+ & <<adjacent/same_day_only/avoided_main/top_same_day|s2>> & <<adjacent/same_day_only/start_before_09/top_same_day|s1>> & <<adjacent/same_day_only/start_after_19/top_same_day|s1>> & <<adjacent/same_day_only/gap_c/top_same_day|s2>> \\[2pt]
+Day of the run & <<adjacent/adjacent/avoided_main/D30plus|e2>> & <<adjacent/adjacent/start_before_09/D30plus|e1>> & <<adjacent/adjacent/start_after_19/D30plus|e1>> & <<adjacent/adjacent/gap_c/D30plus|e2>> \\
+ & <<adjacent/adjacent/avoided_main/D30plus|s2>> & <<adjacent/adjacent/start_before_09/D30plus|s1>> & <<adjacent/adjacent/start_after_19/D30plus|s1>> & <<adjacent/adjacent/gap_c/D30plus|s2>> \\[2pt]
+Previous day, 30\,°C or more & <<adjacent/adjacent/avoided_main/hot_prev|e2>> & <<adjacent/adjacent/start_before_09/hot_prev|e1>> & <<adjacent/adjacent/start_after_19/hot_prev|e1>> & <<adjacent/adjacent/gap_c/hot_prev|e2>> \\
+ & <<adjacent/adjacent/avoided_main/hot_prev|s2>> & <<adjacent/adjacent/start_before_09/hot_prev|s1>> & <<adjacent/adjacent/start_after_19/hot_prev|s1>> & <<adjacent/adjacent/gap_c/hot_prev|s2>> \\[2pt]
+Previous day, 25 to 30\,°C & <<adjacent/adjacent/avoided_main/warm_prev|e2>> & <<adjacent/adjacent/start_before_09/warm_prev|e1>> & <<adjacent/adjacent/start_after_19/warm_prev|e1>> & <<adjacent/adjacent/gap_c/warm_prev|e2>> \\
+ & <<adjacent/adjacent/avoided_main/warm_prev|s2>> & <<adjacent/adjacent/start_before_09/warm_prev|s1>> & <<adjacent/adjacent/start_after_19/warm_prev|s1>> & <<adjacent/adjacent/gap_c/warm_prev|s2>> \\[2pt]
+Following day, 30\,°C or more & <<adjacent/adjacent/avoided_main/hot_next|e2>> & <<adjacent/adjacent/start_before_09/hot_next|e1>> & <<adjacent/adjacent/start_after_19/hot_next|e1>> & <<adjacent/adjacent/gap_c/hot_next|e2>> \\
+ & <<adjacent/adjacent/avoided_main/hot_next|s2>> & <<adjacent/adjacent/start_before_09/hot_next|s1>> & <<adjacent/adjacent/start_after_19/hot_next|s1>> & <<adjacent/adjacent/gap_c/hot_next|s2>> \\[2pt]
+Following day, 25 to 30\,°C & <<adjacent/adjacent/avoided_main/warm_next|e2>> & <<adjacent/adjacent/start_before_09/warm_next|e1>> & <<adjacent/adjacent/start_after_19/warm_next|e1>> & <<adjacent/adjacent/gap_c/warm_next|e2>> \\
+ & <<adjacent/adjacent/avoided_main/warm_next|s2>> & <<adjacent/adjacent/start_before_09/warm_next|s1>> & <<adjacent/adjacent/start_after_19/warm_next|s1>> & <<adjacent/adjacent/gap_c/warm_next|s2>> \\[2pt]
+Following day, errors also clustered by country-week & <<adjacent/adjacent_twoway_countryweek/avoided_main/hot_next|e2>> & <<adjacent/adjacent_twoway_countryweek/start_before_09/hot_next|e1>> & <<adjacent/adjacent_twoway_countryweek/start_after_19/hot_next|e1>> & <<adjacent/adjacent_twoway_countryweek/gap_c/hot_next|e2>> \\
+ & <<adjacent/adjacent_twoway_countryweek/avoided_main/hot_next|s2>> & <<adjacent/adjacent_twoway_countryweek/start_before_09/hot_next|s1>> & <<adjacent/adjacent_twoway_countryweek/start_after_19/hot_next|s1>> & <<adjacent/adjacent_twoway_countryweek/gap_c/hot_next|s2>> \\[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Runs at the runner's usual location; the first row omits the adjacent-day terms. Routine of the previous 365 days with runner effects and calendar-year indicators, standard errors in parentheses. Standard errors are clustered by runner unless the note says otherwise; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

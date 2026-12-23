@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Balance of the seasonal routine between hot and mild days}\label{tab:s_balance}
+\begin{threeparttable}
+\begin{tabular}{p{5.6cm}ccc}
+\toprule
+ & & \multicolumn{2}{c}{Day of 30\,°C or more} \\
+\cmidrule(lr){3-4}
+Characteristic of the seasonal reference set & Mean (SD) & Runner $\times$ year-month & Runner, year \\
+\midrule
+Reference runs (number) & <<balance/raw/b_nref/mean_sd|v1>> <<balance/raw/b_nref/mean_sd|s1>> & <<balance/runner_ym/b_nref/D30plus|e1>> <<balance/runner_ym/b_nref/D30plus|c1>> & <<balance/c4/b_nref/D30plus|e1>> <<balance/c4/b_nref/D30plus|c1>> \\
+Median routine start (minutes after midnight) & <<balance/raw/b_med/mean_sd|v1>> <<balance/raw/b_med/mean_sd|s1>> & <<balance/runner_ym/b_med/D30plus|e1>> <<balance/runner_ym/b_med/D30plus|c1>> & <<balance/c4/b_med/D30plus|e1>> <<balance/c4/b_med/D30plus|c1>> \\
+Range between the 10th and 90th percentile of routine starts (minutes) & <<balance/raw/b_spread/mean_sd|v1>> <<balance/raw/b_spread/mean_sd|s1>> & <<balance/runner_ym/b_spread/D30plus|e1>> <<balance/runner_ym/b_spread/D30plus|c1>> & <<balance/c4/b_spread/D30plus|e1>> <<balance/c4/b_spread/D30plus|c1>> \\
+Share of routine starts before 09:00 & <<balance/raw/b_early/mean_sd|v3>> <<balance/raw/b_early/mean_sd|s3>> & <<balance/runner_ym/b_early/D30plus|e3>> <<balance/runner_ym/b_early/D30plus|c3>> & <<balance/c4/b_early/D30plus|e3>> <<balance/c4/b_early/D30plus|c3>> \\
+Share of routine starts at or after 19:00 & <<balance/raw/b_late/mean_sd|v3>> <<balance/raw/b_late/mean_sd|s3>> & <<balance/runner_ym/b_late/D30plus|e3>> <<balance/runner_ym/b_late/D30plus|c3>> & <<balance/c4/b_late/D30plus|e3>> <<balance/c4/b_late/D30plus|c3>> \\
+Routine duration (minutes) & <<balance/raw/b_dur/mean_sd|v1>> <<balance/raw/b_dur/mean_sd|s1>> & <<balance/runner_ym/b_dur/D30plus|e1>> <<balance/runner_ym/b_dur/D30plus|c1>> & <<balance/c4/b_dur/D30plus|e1>> <<balance/c4/b_dur/D30plus|c1>> \\
+Temperature during the reference runs (°C) & <<balance/raw/b_tobs/mean_sd|v2>> <<balance/raw/b_tobs/mean_sd|s2>> & <<balance/runner_ym/b_tobs/D30plus|e2>> <<balance/runner_ym/b_tobs/D30plus|c2>> & <<balance/c4/b_tobs/D30plus|e2>> <<balance/c4/b_tobs/D30plus|c2>> \\
+Daily maximum on the reference days (°C) & <<balance/raw/b_daymax/mean_sd|v2>> <<balance/raw/b_daymax/mean_sd|s2>> & <<balance/runner_ym/b_daymax/D30plus|e2>> <<balance/runner_ym/b_daymax/D30plus|c2>> & <<balance/c4/b_daymax/D30plus|e2>> <<balance/c4/b_daymax/D30plus|c2>> \\
+Mean age of the reference runs (days) & <<balance/raw/b_age/mean_sd|v1>> <<balance/raw/b_age/mean_sd|s1>> & <<balance/runner_ym/b_age/D30plus|e1>> <<balance/runner_ym/b_age/D30plus|c1>> & <<balance/c4/b_age/D30plus|e1>> <<balance/c4/b_age/D30plus|c1>> \\
+\midrule
+Runs & \multicolumn{3}{c}{<<balance/runner_ym/b_nref/D30plus|N>>} \\
+Runners & \multicolumn{3}{c}{<<balance/runner_ym/b_nref/D30plus|G>>} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Each row regresses a characteristic of the seasonal reference set of a run, all fixed before the day of the run, on the bins of the daily maximum with the controls of the central specification, and reports the coefficient of a day of 30\,°C or more relative to a day of 10 to 25\,°C with its 95\% confidence interval in brackets. The third column uses runner $\times$ year-month effects (the central specification); the fourth, runner effects with calendar-year indicators and the seasonal terms (column (4) of the ladder). Standard errors clustered by runner. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

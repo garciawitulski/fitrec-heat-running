@@ -1,0 +1,37 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{What the chosen start times reveal}\label{tab:preference}
+\begin{threeparttable}
+\begin{tabular}{p{6.6cm}ccc}
+\toprule
+ & \multicolumn{3}{c}{Daily maximum} \\
+\cmidrule(lr){2-4}
+ & 30\,°C or more & 25 to 30\,°C & 10 to 25\,°C \\
+\midrule
+\multicolumn{4}{l}{\textit{A. Runs within 30 minutes of a routine start}} \\
+Share of all runs in the group (\%) & <<preference/hot_30plus/share_on_slot|v1*100>> <<preference/hot_30plus/share_on_slot|c1*100>> & <<preference/warm_25_30/share_on_slot|v1*100>> <<preference/warm_25_30/share_on_slot|c1*100>> & <<preference/mild_10_25/share_on_slot|v1*100>> <<preference/mild_10_25/share_on_slot|c1*100>> \\
+Relief forgone, mean (°C) & <<preference/hot_30plus/fixed_lb_mean_on_slot|v1>> <<preference/hot_30plus/fixed_lb_mean_on_slot|c1>> & <<preference/warm_25_30/fixed_lb_mean_on_slot|v1>> <<preference/warm_25_30/fixed_lb_mean_on_slot|c1>> & <<preference/mild_10_25/fixed_lb_mean_on_slot|v1>> <<preference/mild_10_25/fixed_lb_mean_on_slot|c1>> \\
+Relief forgone, median (°C) & <<preference/hot_30plus/fixed_lb_median_on_slot|v1>> <<preference/hot_30plus/fixed_lb_median_on_slot|c1>> & <<preference/warm_25_30/fixed_lb_median_on_slot|v1>> <<preference/warm_25_30/fixed_lb_median_on_slot|c1>> & <<preference/mild_10_25/fixed_lb_median_on_slot|v1>> <<preference/mild_10_25/fixed_lb_median_on_slot|c1>> \\
+\quad 25th and 75th percentiles (°C) & <<preference/hot_30plus/fixed_lb_p25_on_slot|v1>> and <<preference/hot_30plus/fixed_lb_p75_on_slot|v1>> & <<preference/warm_25_30/fixed_lb_p25_on_slot|v1>> and <<preference/warm_25_30/fixed_lb_p75_on_slot|v1>> & <<preference/mild_10_25/fixed_lb_p25_on_slot|v1>> and <<preference/mild_10_25/fixed_lb_p75_on_slot|v1>> \\
+\quad Share forgoing 5\,°C or more (\%) & <<preference/hot_30plus/share_on_slot_forgoing_5_or_more|v0*100>> <<preference/hot_30plus/share_on_slot_forgoing_5_or_more|c0*100>> & <<preference/warm_25_30/share_on_slot_forgoing_5_or_more|v0*100>> <<preference/warm_25_30/share_on_slot_forgoing_5_or_more|c0*100>> & <<preference/mild_10_25/share_on_slot_forgoing_5_or_more|v0*100>> <<preference/mild_10_25/share_on_slot_forgoing_5_or_more|c0*100>> \\
+Share at the coolest routine start (\%) & <<preference/hot_30plus/share_on_slot_at_coolest_routine|v0*100>> <<preference/hot_30plus/share_on_slot_at_coolest_routine|c0*100>> & <<preference/warm_25_30/share_on_slot_at_coolest_routine|v0*100>> <<preference/warm_25_30/share_on_slot_at_coolest_routine|c0*100>> & <<preference/mild_10_25/share_on_slot_at_coolest_routine|v0*100>> <<preference/mild_10_25/share_on_slot_at_coolest_routine|c0*100>> \\
+Further displacement to the coolest start, mean (hours) & <<preference/hot_30plus/hours_to_coolest_mean_on_slot|v1>> <<preference/hot_30plus/hours_to_coolest_mean_on_slot|c1>> & <<preference/warm_25_30/hours_to_coolest_mean_on_slot|v1>> <<preference/warm_25_30/hours_to_coolest_mean_on_slot|c1>> & <<preference/mild_10_25/hours_to_coolest_mean_on_slot|v1>> <<preference/mild_10_25/hours_to_coolest_mean_on_slot|c1>> \\
+Implicit price of displacement, lower bound, median (°C per hour) & <<preference/hot_30plus/kappa_lb_tomin_median_on_slot|v1>> <<preference/hot_30plus/kappa_lb_tomin_median_on_slot|c1>> & <<preference/warm_25_30/kappa_lb_tomin_median_on_slot|v1>> <<preference/warm_25_30/kappa_lb_tomin_median_on_slot|c1>> & <<preference/mild_10_25/kappa_lb_tomin_median_on_slot|v1>> <<preference/mild_10_25/kappa_lb_tomin_median_on_slot|c1>> \\[2pt]
+\multicolumn{4}{l}{\textit{B. Runs more than 30 minutes from every routine start}} \\
+Cooler than the coolest routine start (\%) & <<preference/hot_30plus/share_off_slot_cooler_than_coolest_routine|v0*100>> <<preference/hot_30plus/share_off_slot_cooler_than_coolest_routine|c0*100>> & <<preference/warm_25_30/share_off_slot_cooler_than_coolest_routine|v0*100>> <<preference/warm_25_30/share_off_slot_cooler_than_coolest_routine|c0*100>> & <<preference/mild_10_25/share_off_slot_cooler_than_coolest_routine|v0*100>> <<preference/mild_10_25/share_off_slot_cooler_than_coolest_routine|c0*100>> \\
+Warmer than a start closer to the routine (\%) & <<preference/hot_30plus/share_off_slot_ub_negative|v0*100>> <<preference/hot_30plus/share_off_slot_ub_negative|c0*100>> & <<preference/warm_25_30/share_off_slot_ub_negative|v0*100>> <<preference/warm_25_30/share_off_slot_ub_negative|c0*100>> & <<preference/mild_10_25/share_off_slot_ub_negative|v0*100>> <<preference/mild_10_25/share_off_slot_ub_negative|c0*100>> \\[2pt]
+\multicolumn{4}{l}{\textit{C. All runs}} \\
+No single price per hour rationalises the choice (\%) & <<preference/hot_30plus/share_not_rationalised_by_any_kappa|v0*100>> <<preference/hot_30plus/share_not_rationalised_by_any_kappa|c0*100>> & <<preference/warm_25_30/share_not_rationalised_by_any_kappa|v0*100>> <<preference/warm_25_30/share_not_rationalised_by_any_kappa|c0*100>> & <<preference/mild_10_25/share_not_rationalised_by_any_kappa|v0*100>> <<preference/mild_10_25/share_not_rationalised_by_any_kappa|c0*100>> \\
+\midrule
+Runs & <<preference/hot_30plus/share_on_slot|N>> & <<preference/warm_25_30/share_on_slot|N>> & <<preference/mild_10_25/share_on_slot|N>> \\
+Runners & <<preference/hot_30plus/share_on_slot|G>> & <<preference/warm_25_30/share_on_slot|G>> & <<preference/mild_10_25/share_on_slot|G>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Runs with a seasonal routine and the temperature of every start of the window (34 starts every 30 minutes from 05:00 to 21:30), evaluated on the hourly temperature of the day of the run over its observed duration. A run is at a routine start when it starts within 30 minutes of one of the runner's seasonal routine starts. Relief forgone: temperature during the run minus the lowest temperature that the same run would have had at any start of the window (zero when none is cooler). At the coolest routine start: within 0.1\,°C of the temperature at the coolest of the runner's routine starts. Further displacement: distance from the coolest start of the window to the nearest routine start minus that of the start chosen. Implicit price, lower bound: relief forgone relative to the coolest start divided by the further displacement, for runs whose coolest start lies at least one hour farther from the routine (Section~\ref{sec:preference}); it bounds the degrees that the runner accepts rather than move the run by one hour only if the coolest start was open to the runner on that day. Panel B, warmer than a start closer to the routine: a start of the window at least 30 minutes closer to the runner's routine, or the runner's coolest routine start, was cooler than the start chosen. Panel C: the lower bound on the price implied by cooler starts at least one hour farther from the routine exceeds the upper bound implied by starts at least 30 minutes closer to the routine. Means, medians and shares weight runs equally; 95\% intervals in brackets are percentiles of 999 bootstrap draws of runners.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

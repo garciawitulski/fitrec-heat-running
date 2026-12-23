@@ -1,0 +1,51 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The time-of-day approach under other choices and the daily probability of a run by part of the day}\label{tab:s_method1}
+\begin{threeparttable}
+\begin{tabular}{p{5.3cm}cccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+\midrule
+\multicolumn{5}{l}{\textit{A. Degrees avoided on days of 30\,°C or more (°C)}} \\
+Time-of-day approach, & <<timeofday/season/runner_ym/degrees_parts/D30plus|e2>> & <<timeofday/season/c4/degrees_parts/D30plus|e2>> & <<timeofday/all/runner_ym/degrees_parts/D30plus|e2>> & <<timeofday/all/c4/degrees_parts/D30plus|e2>> \\
+\hspace{0.8em}five parts of the day & <<timeofday/season/runner_ym/degrees_parts/D30plus|s2>> & <<timeofday/season/c4/degrees_parts/D30plus|s2>> & <<timeofday/all/runner_ym/degrees_parts/D30plus|s2>> & <<timeofday/all/c4/degrees_parts/D30plus|s2>> \\[2pt]
+Time-of-day approach, & <<timeofday/season/runner_ym/degrees_hours/D30plus|e2>> & <<timeofday/season/c4/degrees_hours/D30plus|e2>> & <<timeofday/all/runner_ym/degrees_hours/D30plus|e2>> & <<timeofday/all/c4/degrees_hours/D30plus|e2>> \\
+\hspace{0.8em}clock hours & <<timeofday/season/runner_ym/degrees_hours/D30plus|s2>> & <<timeofday/season/c4/degrees_hours/D30plus|s2>> & <<timeofday/all/runner_ym/degrees_hours/D30plus|s2>> & <<timeofday/all/c4/degrees_hours/D30plus|s2>> \\[2pt]
+Routine counterfactual, & <<timeofday/season/runner_ym/avoided_season/D30plus|e2>> & <<timeofday/season/c4/avoided_season/D30plus|e2>> &  &  \\
+\hspace{0.8em}heat avoided & <<timeofday/season/runner_ym/avoided_season/D30plus|s2>> & <<timeofday/season/c4/avoided_season/D30plus|s2>> &  &  \\[2pt]
+\multicolumn{5}{l}{\textit{B. Degrees avoided on days of 25 to 30\,°C (°C)}} \\
+Time-of-day approach, & <<timeofday/season/runner_ym/degrees_parts/D25_30|e2>> & <<timeofday/season/c4/degrees_parts/D25_30|e2>> & <<timeofday/all/runner_ym/degrees_parts/D25_30|e2>> & <<timeofday/all/c4/degrees_parts/D25_30|e2>> \\
+\hspace{0.8em}five parts of the day & <<timeofday/season/runner_ym/degrees_parts/D25_30|s2>> & <<timeofday/season/c4/degrees_parts/D25_30|s2>> & <<timeofday/all/runner_ym/degrees_parts/D25_30|s2>> & <<timeofday/all/c4/degrees_parts/D25_30|s2>> \\[2pt]
+Time-of-day approach, & <<timeofday/season/runner_ym/degrees_hours/D25_30|e2>> & <<timeofday/season/c4/degrees_hours/D25_30|e2>> & <<timeofday/all/runner_ym/degrees_hours/D25_30|e2>> & <<timeofday/all/c4/degrees_hours/D25_30|e2>> \\
+\hspace{0.8em}clock hours & <<timeofday/season/runner_ym/degrees_hours/D25_30|s2>> & <<timeofday/season/c4/degrees_hours/D25_30|s2>> & <<timeofday/all/runner_ym/degrees_hours/D25_30|s2>> & <<timeofday/all/c4/degrees_hours/D25_30|s2>> \\[2pt]
+\midrule
+Runner effects and calendar-year indicators & No & Yes & No & Yes \\
+Runner $\times$ year-month effects & Yes & No & Yes & No \\
+Runs with a seasonal routine only & Yes & Yes & No & No \\
+Runs & <<timeofday/season/raw/runs/count|n>> & <<timeofday/season/raw/runs/count|n>> & <<timeofday/all/raw/runs/count|n>> & <<timeofday/all/raw/runs/count|n>> \\
+\midrule
+\multicolumn{5}{l}{\textit{C. Runner-days: probability of a run that starts in each part of the day}} \\
+ & Mild days (\%) & Hot days (\%) & \multicolumn{2}{c}{Change on a day of 30\,°C or more (pp)} \\
+Any time & <<timeofday/runner_days/raw/p_run/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_run/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_run/D30plus|e2>> & <<timeofday/runner_days/c4/p_run/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_run/D30plus|s2>> & <<timeofday/runner_days/c4/p_run/D30plus|s2>> \\[2pt]
+Night, 22:00 to 05:59 & <<timeofday/runner_days/raw/p_night/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_night/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_night/D30plus|e2>> & <<timeofday/runner_days/c4/p_night/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_night/D30plus|s2>> & <<timeofday/runner_days/c4/p_night/D30plus|s2>> \\[2pt]
+Morning, 06:00 to 09:59 & <<timeofday/runner_days/raw/p_morning/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_morning/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_morning/D30plus|e2>> & <<timeofday/runner_days/c4/p_morning/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_morning/D30plus|s2>> & <<timeofday/runner_days/c4/p_morning/D30plus|s2>> \\[2pt]
+Midday, 10:00 to 13:59 & <<timeofday/runner_days/raw/p_midday/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_midday/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_midday/D30plus|e2>> & <<timeofday/runner_days/c4/p_midday/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_midday/D30plus|s2>> & <<timeofday/runner_days/c4/p_midday/D30plus|s2>> \\[2pt]
+Afternoon, 14:00 to 17:59 & <<timeofday/runner_days/raw/p_afternoon/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_afternoon/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_afternoon/D30plus|e2>> & <<timeofday/runner_days/c4/p_afternoon/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_afternoon/D30plus|s2>> & <<timeofday/runner_days/c4/p_afternoon/D30plus|s2>> \\[2pt]
+Evening, 18:00 to 21:59 & <<timeofday/runner_days/raw/p_evening/rate_ref_pct|v2>> & <<timeofday/runner_days/raw/p_evening/rate_hot_pct|v2>> & <<timeofday/runner_days/runner_ym/p_evening/D30plus|e2>> & <<timeofday/runner_days/c4/p_evening/D30plus|e2>> \\
+ & & & <<timeofday/runner_days/runner_ym/p_evening/D30plus|s2>> & <<timeofday/runner_days/c4/p_evening/D30plus|s2>> \\[2pt]
+Runner-days; runners & \multicolumn{4}{r}{<<timeofday/runner_days/raw/runner_days/count|n>>; <<timeofday/runner_days/raw/runner_days/count|G>>} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Panels A and B repeat the time-of-day approach of Table~\ref{tab:method1} of the main text with the 24 clock hours of the start in place of the five parts of the day (the hours with fewer than 30 runs on days of 30\,°C or more form one group), with runner effects and calendar-year indicators in place of runner $\times$ year-month effects, on the runs with a seasonal routine and on all runs. Each entry is the coefficient of the bin in a regression of the degrees below the daily maximum that correspond to the part of the day or the clock hour in which the run starts; those degrees are the means over the runs of days of 30\,°C or more, also in panel B. Panel C gives, for the runner-days of the participation panel, the share of days with a run that starts in each part of the day on days of 10 to 25\,°C and of 30\,°C or more and the coefficient of the bin of 30\,°C or more, in percentage points, with runner $\times$ year-month effects (column 3) and with runner effects and calendar-year indicators (column 4). All models include the bins of the daily maximum (days of 10 to 25\,°C omitted), two pairs of seasonal sine and cosine terms, weekday indicators and precipitation; standard errors clustered by runner in parentheses. $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

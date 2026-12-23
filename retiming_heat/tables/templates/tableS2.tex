@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Run temperatures, routine timing and available relief by bin of the daily maximum}\label{tab:s_bins}
+\begin{threeparttable}
+\begin{tabular}{p{2.0cm}rcccccccc}
+\toprule
+Daily maximum (°C) & Runs & \parbox[t]{1.3cm}{\centering Run temperature} & \parbox[t]{1.3cm}{\centering Routine timing} & \parbox[t]{1.3cm}{\centering Coolest start} & \parbox[t]{1.3cm}{\centering Heat avoided} & \parbox[t]{1.3cm}{\centering Relief available} & \parbox[t]{1.3cm}{\centering Share of relief taken} & \parbox[t]{1.3cm}{\centering Avoided 1\,°C or more} & \parbox[t]{1.3cm}{\centering 1\,°C or more warmer} \\
+\midrule
+Below 0 & <<bins/lt0/mean_avoided_season|N>> & <<bins/lt0/mean_t_obs|v1>> & <<bins/lt0/mean_t_hab_season|v1>> & <<bins/lt0/mean_t_min_grid|v1>> & <<bins/lt0/mean_avoided_season|v2>> & <<bins/lt0/mean_relief_season|v2>> & <<bins/lt0/share_of_feasible_relief_taken|v2>> & <<bins/lt0/share_runs_avoided_ge_1C|v2>> & <<bins/lt0/share_runs_avoided_le_minus1C|v2>> \\
+0 to 5 & <<bins/0_5/mean_avoided_season|N>> & <<bins/0_5/mean_t_obs|v1>> & <<bins/0_5/mean_t_hab_season|v1>> & <<bins/0_5/mean_t_min_grid|v1>> & <<bins/0_5/mean_avoided_season|v2>> & <<bins/0_5/mean_relief_season|v2>> & <<bins/0_5/share_of_feasible_relief_taken|v2>> & <<bins/0_5/share_runs_avoided_ge_1C|v2>> & <<bins/0_5/share_runs_avoided_le_minus1C|v2>> \\
+5 to 10 & <<bins/5_10/mean_avoided_season|N>> & <<bins/5_10/mean_t_obs|v1>> & <<bins/5_10/mean_t_hab_season|v1>> & <<bins/5_10/mean_t_min_grid|v1>> & <<bins/5_10/mean_avoided_season|v2>> & <<bins/5_10/mean_relief_season|v2>> & <<bins/5_10/share_of_feasible_relief_taken|v2>> & <<bins/5_10/share_runs_avoided_ge_1C|v2>> & <<bins/5_10/share_runs_avoided_le_minus1C|v2>> \\
+10 to 15 & <<bins/10_15/mean_avoided_season|N>> & <<bins/10_15/mean_t_obs|v1>> & <<bins/10_15/mean_t_hab_season|v1>> & <<bins/10_15/mean_t_min_grid|v1>> & <<bins/10_15/mean_avoided_season|v2>> & <<bins/10_15/mean_relief_season|v2>> & <<bins/10_15/share_of_feasible_relief_taken|v2>> & <<bins/10_15/share_runs_avoided_ge_1C|v2>> & <<bins/10_15/share_runs_avoided_le_minus1C|v2>> \\
+15 to 20 & <<bins/15_20/mean_avoided_season|N>> & <<bins/15_20/mean_t_obs|v1>> & <<bins/15_20/mean_t_hab_season|v1>> & <<bins/15_20/mean_t_min_grid|v1>> & <<bins/15_20/mean_avoided_season|v2>> & <<bins/15_20/mean_relief_season|v2>> & <<bins/15_20/share_of_feasible_relief_taken|v2>> & <<bins/15_20/share_runs_avoided_ge_1C|v2>> & <<bins/15_20/share_runs_avoided_le_minus1C|v2>> \\
+20 to 25 & <<bins/20_25/mean_avoided_season|N>> & <<bins/20_25/mean_t_obs|v1>> & <<bins/20_25/mean_t_hab_season|v1>> & <<bins/20_25/mean_t_min_grid|v1>> & <<bins/20_25/mean_avoided_season|v2>> & <<bins/20_25/mean_relief_season|v2>> & <<bins/20_25/share_of_feasible_relief_taken|v2>> & <<bins/20_25/share_runs_avoided_ge_1C|v2>> & <<bins/20_25/share_runs_avoided_le_minus1C|v2>> \\
+25 to 30 & <<bins/25_30/mean_avoided_season|N>> & <<bins/25_30/mean_t_obs|v1>> & <<bins/25_30/mean_t_hab_season|v1>> & <<bins/25_30/mean_t_min_grid|v1>> & <<bins/25_30/mean_avoided_season|v2>> & <<bins/25_30/mean_relief_season|v2>> & <<bins/25_30/share_of_feasible_relief_taken|v2>> & <<bins/25_30/share_runs_avoided_ge_1C|v2>> & <<bins/25_30/share_runs_avoided_le_minus1C|v2>> \\
+30 or more & <<bins/30plus/mean_avoided_season|N>> & <<bins/30plus/mean_t_obs|v1>> & <<bins/30plus/mean_t_hab_season|v1>> & <<bins/30plus/mean_t_min_grid|v1>> & <<bins/30plus/mean_avoided_season|v2>> & <<bins/30plus/mean_relief_season|v2>> & <<bins/30plus/share_of_feasible_relief_taken|v2>> & <<bins/30plus/share_runs_avoided_ge_1C|v2>> & <<bins/30plus/share_runs_avoided_le_minus1C|v2>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Raw means over runs with a seasonal routine, by bin of the daily maximum (temperatures in °C). Routine timing is the temperature the same run would have met at the runner's seasonal routine start times; coolest start is the lowest such temperature over starts from 05:00 to 21:30. The share of relief taken is the ratio of the mean heat avoided to the mean relief available. The last two columns give the shares of runs at least 1\,°C cooler and at least 1\,°C warmer than at routine timing.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

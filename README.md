@@ -1,3 +1,10 @@
+This repository holds the replication files of two papers:
+
+| Paper | Location |
+|---|---|
+| *Adapting exercise to heat: timing, participation and activity choice among recreational runners* | Root of the repository, described on this page |
+| *How much heat does retiming exercise avoid? Evidence from recreational runners* (García-Witulski and Rabassa) | [`retiming_heat/`](retiming_heat/README.md) |
+
 # Adapting exercise to heat: timing, participation and activity choice among recreational runners
 
 Christian García-Witulski

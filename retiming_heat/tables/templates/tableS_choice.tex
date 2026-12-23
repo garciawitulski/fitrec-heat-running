@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{The choice of start time on days of 25 to 30\,°C and of 10 to 25\,°C}\label{tab:s_choice}
+\begin{threeparttable}
+\begin{tabular}{p{3.7cm}cccccccc}
+\toprule
+ & \multicolumn{4}{c}{Days of 25 to 30\,°C} & \multicolumn{4}{c}{Days of 10 to 25\,°C} \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Start 1\,°C cooler & <<logit/warm_25_30/1/cool|e3>> & <<logit/warm_25_30/2/cool|e3>> & <<logit/warm_25_30/3/cool|e3>> & <<logit/warm_25_30/4/cool|e3>> & <<logit/mild_10_25/1/cool|e3>> & <<logit/mild_10_25/2/cool|e3>> & <<logit/mild_10_25/3/cool|e3>> & <<logit/mild_10_25/4/cool|e3>> \\
+ & <<logit/warm_25_30/1/cool|s3>> & <<logit/warm_25_30/2/cool|s3>> & <<logit/warm_25_30/3/cool|s3>> & <<logit/warm_25_30/4/cool|s3>> & <<logit/mild_10_25/1/cool|s3>> & <<logit/mild_10_25/2/cool|s3>> & <<logit/mild_10_25/3/cool|s3>> & <<logit/mild_10_25/4/cool|s3>> \\[2pt]
+One hour closer to a routine start &  & <<logit/warm_25_30/2/near|e3>> & <<logit/warm_25_30/3/near|e3>> & <<logit/warm_25_30/4/near|e3>> &  & <<logit/mild_10_25/2/near|e3>> & <<logit/mild_10_25/3/near|e3>> & <<logit/mild_10_25/4/near|e3>> \\
+ &  & <<logit/warm_25_30/2/near|s3>> & <<logit/warm_25_30/3/near|s3>> & <<logit/warm_25_30/4/near|s3>> &  & <<logit/mild_10_25/2/near|s3>> & <<logit/mild_10_25/3/near|s3>> & <<logit/mild_10_25/4/near|s3>> \\[2pt]
+Log routine frequency &  &  & <<logit/warm_25_30/3/logfreq|e3>> & <<logit/warm_25_30/4/logfreq|e3>> &  &  & <<logit/mild_10_25/3/logfreq|e3>> & <<logit/mild_10_25/4/logfreq|e3>> \\
+ &  &  & <<logit/warm_25_30/3/logfreq|s3>> & <<logit/warm_25_30/4/logfreq|s3>> &  &  & <<logit/mild_10_25/3/logfreq|s3>> & <<logit/mild_10_25/4/logfreq|s3>> \\[2pt]
+\midrule
+Clock-hour indicators & No & No & No & Yes & No & No & No & Yes \\
+Runs & <<logit/warm_25_30/1/pseudo_r2|N>> & <<logit/warm_25_30/2/pseudo_r2|N>> & <<logit/warm_25_30/3/pseudo_r2|N>> & <<logit/warm_25_30/4/pseudo_r2|N>> & <<logit/mild_10_25/1/pseudo_r2|N>> & <<logit/mild_10_25/2/pseudo_r2|N>> & <<logit/mild_10_25/3/pseudo_r2|N>> & <<logit/mild_10_25/4/pseudo_r2|N>> \\
+Runners & <<logit/warm_25_30/1/pseudo_r2|G>> & <<logit/warm_25_30/2/pseudo_r2|G>> & <<logit/warm_25_30/3/pseudo_r2|G>> & <<logit/warm_25_30/4/pseudo_r2|G>> & <<logit/mild_10_25/1/pseudo_r2|G>> & <<logit/mild_10_25/2/pseudo_r2|G>> & <<logit/mild_10_25/3/pseudo_r2|G>> & <<logit/mild_10_25/4/pseudo_r2|G>> \\
+Pseudo $R^2$ & <<logit/warm_25_30/1/pseudo_r2|v3>> & <<logit/warm_25_30/2/pseudo_r2|v3>> & <<logit/warm_25_30/3/pseudo_r2|v3>> & <<logit/warm_25_30/4/pseudo_r2|v3>> & <<logit/mild_10_25/1/pseudo_r2|v3>> & <<logit/mild_10_25/2/pseudo_r2|v3>> & <<logit/mild_10_25/3/pseudo_r2|v3>> & <<logit/mild_10_25/4/pseudo_r2|v3>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Conditional logit of the start of each run among the 34 starts every 30 minutes from 05:00 to 21:30, estimated on the runs of each group of days alone; coefficients in log odds, standard errors clustered by runner in parentheses. Variables as in Table~\ref{tab:choice} of the main text, whose columns (1) to (4) give the same models for days of 30\,°C or more; the routine start is the nearest of the runner's seasonal routine starts. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

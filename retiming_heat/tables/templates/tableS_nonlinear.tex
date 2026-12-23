@@ -1,0 +1,60 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The choice of start time with a non-linear function of temperature}\label{tab:s_nonlinear}
+\begin{threeparttable}
+\begin{tabular}{p{6.6cm}ccc}
+\toprule
+ & Log odds per °C & °C equal to one halving of & Chosen starts \\
+Temperature of the start & cooler & the routine frequency & in the segment \\
+\midrule
+\multicolumn{4}{l}{\textit{A. Piecewise-linear function of the temperature of the start}} \\
+Below 10\,°C & <<logit/spline_pooled/cool_T_lt10|e3>> &  & <<logit/spline_pooled/chosen_lt10|n>> \\
+ & <<logit/spline_pooled/cool_T_lt10|s3>> & & \\[2pt]
+10 to 15\,°C & <<logit/spline_pooled/cool_T_10_15|e3>> &  & <<logit/spline_pooled/chosen_10_15|n>> \\
+ & <<logit/spline_pooled/cool_T_10_15|s3>> & & \\[2pt]
+15 to 20\,°C & <<logit/spline_pooled/cool_T_15_20|e3>> &  & <<logit/spline_pooled/chosen_15_20|n>> \\
+ & <<logit/spline_pooled/cool_T_15_20|s3>> & & \\[2pt]
+20 to 25\,°C & <<logit/spline_pooled/cool_T_20_25|e3>> & <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_20_25|v1>> <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_20_25|c1>> & <<logit/spline_pooled/chosen_20_25|n>> \\
+ & <<logit/spline_pooled/cool_T_20_25|s3>> & & \\[2pt]
+25 to 30\,°C & <<logit/spline_pooled/cool_T_25_30|e3>> & <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_25_30|v1>> <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_25_30|c1>> & <<logit/spline_pooled/chosen_25_30|n>> \\
+ & <<logit/spline_pooled/cool_T_25_30|s3>> & & \\[2pt]
+30\,°C or more & <<logit/spline_pooled/cool_T_30plus|e3>> & <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_30plus|v1>> <<logit/spline_pooled/degrees_equal_to_halving_the_routine_frequency_30plus|c1>> & <<logit/spline_pooled/chosen_30plus|n>> \\
+ & <<logit/spline_pooled/cool_T_30plus|s3>> & & \\[2pt]
+Log of the routine frequency of the start & <<logit/spline_pooled/logfreq|e3>> & & \\
+ & <<logit/spline_pooled/logfreq|s3>> & & \\[2pt]
+Hours to the nearest routine start & <<logit/spline_pooled/near|e3>> & & \\
+ & <<logit/spline_pooled/near|s3>> & & \\[2pt]
+Equal slopes in the six segments: $F(5,577)$ & <<logit/spline_pooled/wald_equal_slopes_all_segments|v2>> & <<logit/spline_pooled/p_equal_slopes_all_segments|p>> & \\
+Equal slopes from 20\,°C: $F(2,577)$ & <<logit/spline_pooled/wald_equal_slopes_from_20|v2>> & <<logit/spline_pooled/p_equal_slopes_from_20|p>> & \\
+Equal slopes at 25 to 30\,°C and at 30\,°C or more: $F(1,577)$ & <<logit/spline_pooled/wald_equal_slopes_25_30_and_30plus|v2>> & <<logit/spline_pooled/p_equal_slopes_25_30_and_30plus|p>> & \\
+Log likelihood; terms & <<logit/spline_pooled/loglik|v1>> & <<logit/spline_pooled/terms|n>> & \\
+\midrule
+\multicolumn{4}{l}{\textit{B. Quadratic function of the temperature of the start}} \\
+Taste for a cooler start at 20\,°C & <<logit/quadratic_pooled/linear_at_20|e3>> & & \\
+ & <<logit/quadratic_pooled/linear_at_20|s3>> & & \\[2pt]
+Change in that taste per °C & <<logit/quadratic_pooled/quadratic|e4>> & & \\
+ & <<logit/quadratic_pooled/quadratic|s4>> & & \\[2pt]
+Taste for a cooler start at 10\,°C & <<logit/quadratic_pooled/taste_for_cooler_at_10|e3>> & & \\
+ & <<logit/quadratic_pooled/taste_for_cooler_at_10|s3>> & & \\[2pt]
+Taste for a cooler start at 15\,°C & <<logit/quadratic_pooled/taste_for_cooler_at_15|e3>> & & \\
+ & <<logit/quadratic_pooled/taste_for_cooler_at_15|s3>> & & \\[2pt]
+Taste for a cooler start at 25\,°C & <<logit/quadratic_pooled/taste_for_cooler_at_25|e3>> & & \\
+ & <<logit/quadratic_pooled/taste_for_cooler_at_25|s3>> & & \\[2pt]
+Taste for a cooler start at 30\,°C & <<logit/quadratic_pooled/taste_for_cooler_at_30|e3>> & & \\
+ & <<logit/quadratic_pooled/taste_for_cooler_at_30|s3>> & & \\[2pt]
+Taste for a cooler start at 35\,°C & <<logit/quadratic_pooled/taste_for_cooler_at_35|e3>> & & \\
+ & <<logit/quadratic_pooled/taste_for_cooler_at_35|s3>> & & \\[2pt]
+Preferred temperature (°C) & <<logit/quadratic_pooled/preferred_temperature|v1>> & <<logit/quadratic_pooled/preferred_temperature|c1>> & \\
+Log likelihood; terms & <<logit/quadratic_pooled/loglik|v1>> & <<logit/quadratic_pooled/terms|n>> & \\
+\midrule
+Runs; runners & <<logit/quadratic_pooled/runs|n>> & <<logit/quadratic_pooled/runners|n>> & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Conditional logits of the start chosen among the 34 starts every 30 minutes from 05:00 to 21:30, on the runs of the central specification on days of every temperature. Both models keep the terms of column (5) of Table~\ref{tab:choice} of the main text other than temperature: the log of the routine frequency of the start, the time to the nearest routine start and indicators of the clock hour. In panel A the temperature that the run would meet at each start enters through a continuous piecewise-linear function with knots at 10, 15, 20, 25 and 30\,°C; each coefficient is the gain in log odds when the start is 1\,°C cooler within the segment, so a negative value means that warmer starts are preferred. The second column divides $\log 2$ times the coefficient of the routine frequency by the slope, with the interval of \citet{FIELLER1954}, for the segments whose slope is positive with an interval that excludes zero. In panel B the temperature enters with a linear and a squared term, and the preferred temperature is the one at which the taste for a cooler start is zero, with a Fieller interval. Standard errors clustered by runner in parentheses. $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

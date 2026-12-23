@@ -1,0 +1,17 @@
+# Individual records (licensed; never distributed), private work files and local paths
+data/private/
+data/work/
+paths.do
+*.dta
+*.npz
+*.parquet
+
+# Results of a run
+output/
+
+# Session files
+*.log
+*.smcl
+.Rhistory
+.RData
+.Rproj.user/

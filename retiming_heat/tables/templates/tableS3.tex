@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Clock changes and the timing of runs}\label{tab:s_clock}
+\begin{threeparttable}
+\begin{tabular}{p{5.4cm}cccccr}
+\toprule
+ & \parbox[t]{1.6cm}{\centering Forward change} & \parbox[t]{1.6cm}{\centering Backward change} & \parbox[t]{1.4cm}{\centering Share followed} & \parbox[t]{1.4cm}{\centering Standard error} & Runs & Runners \\
+\midrule
+Window of 14 days & <<clock/window_14/jump_forward|v1>> & <<clock/window_14/jump_back|v1>> & <<clock/window_14/share_followed|v2>> & <<clock/window_14/share_followed|s2>> & <<clock/window_14/share_followed|N>> & <<clock/window_14/share_followed|G>> \\
+Window of 21 days (main) & <<clock/window_21/jump_forward|v1>> & <<clock/window_21/jump_back|v1>> & <<clock/window_21/share_followed|v2>> & <<clock/window_21/share_followed|s2>> & <<clock/window_21/share_followed|N>> & <<clock/window_21/share_followed|G>> \\
+Window of 28 days & <<clock/window_28/jump_forward|v1>> & <<clock/window_28/jump_back|v1>> & <<clock/window_28/share_followed|v2>> & <<clock/window_28/share_followed|s2>> & <<clock/window_28/share_followed|N>> & <<clock/window_28/share_followed|G>> \\
+Runners seen before and after each change & <<clock/balanced_21/jump_forward|v1>> & <<clock/balanced_21/jump_back|v1>> & <<clock/balanced_21/share_followed|v2>> & <<clock/balanced_21/share_followed|s2>> & <<clock/balanced_21/share_followed|N>> & <<clock/balanced_21/share_followed|G>> \\
+Without the three days on each side & <<clock/donut_21/jump_forward|v1>> & <<clock/donut_21/jump_back|v1>> & <<clock/donut_21/share_followed|v2>> & <<clock/donut_21/share_followed|s2>> & <<clock/donut_21/share_followed|N>> & <<clock/donut_21/share_followed|G>> \\
+Placebo, 56 days before each change & <<clock/placebo_minus56/jump_forward|v1>> & <<clock/placebo_minus56/jump_back|v1>> & <<clock/placebo_minus56/share_followed|v2>> & <<clock/placebo_minus56/share_followed|s2>> & <<clock/placebo_minus56/share_followed|N>> & <<clock/placebo_minus56/share_followed|G>> \\
+Placebo, 56 days after each change & <<clock/placebo_plus56/jump_forward|v1>> & <<clock/placebo_plus56/jump_back|v1>> & <<clock/placebo_plus56/share_followed|v2>> & <<clock/placebo_plus56/share_followed|s2>> & <<clock/placebo_plus56/share_followed|N>> & <<clock/placebo_plus56/share_followed|G>> \\
+Placebo, 56 days after, without 20 December to 6 January & <<clock/placebo_plus56_noholiday/jump_forward|v1>> & <<clock/placebo_plus56_noholiday/jump_back|v1>> & <<clock/placebo_plus56_noholiday/share_followed|v2>> & <<clock/placebo_plus56_noholiday/share_followed|s2>> & <<clock/placebo_plus56_noholiday/share_followed|N>> & <<clock/placebo_plus56_noholiday/share_followed|G>> \\
+Placebo, zones without clock changes & <<clock/placebo_nodst_zones/jump_forward|v1>> & <<clock/placebo_nodst_zones/jump_back|v1>> & <<clock/placebo_nodst_zones/share_followed|v2>> & <<clock/placebo_nodst_zones/share_followed|s2>> & <<clock/placebo_nodst_zones/share_followed|N>> & <<clock/placebo_nodst_zones/share_followed|G>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Jumps in the local start time (minutes) after changes to and from daylight saving time, and the share of the one-hour shift followed, (forward jump minus backward jump)/120. Runs within the window around each change in the time zone of the run; runner $\times$ zone $\times$ change effects, separate linear trends before and after each type of change, bins of the daily maximum, precipitation and weekday indicators; errors clustered by runner. A window of 7 days is not identified because changes fall on Sundays. Placebo changes are 56 days before or after each real change, or the change dates of Denver (time zones in the Americas) and Berlin (other time zones) assigned to zones that never change their clocks.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

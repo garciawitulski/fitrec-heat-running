@@ -1,0 +1,45 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Main estimates with days of 15 to 20\,°C as the comparison days}\label{tab:s_reference}
+\begin{threeparttable}
+\begin{tabular}{p{8.2cm}cc}
+\toprule
+ & Days of 10 to 25\,°C & Days of 15 to 20\,°C \\
+Comparison days & (central) & \\
+ & (1) & (2) \\
+\midrule
+\multicolumn{3}{l}{\textit{A. Runs with a seasonal routine (°C)}} \\
+Heat avoided (routine counterfactual) & <<central/season/runner_ym/avoided_season/D30plus|v2>> <<central/season/runner_ym/avoided_season/D30plus|c2>> & <<ref1520/central/season/runner_ym/avoided_season/D30plus|v2>> <<ref1520/central/season/runner_ym/avoided_season/D30plus|c2>> \\
+Daily maximum minus the temperature during the run & <<central/season/runner_ym/gap_c/D30plus|v2>> <<central/season/runner_ym/gap_c/D30plus|c2>> & <<ref1520/central/season/runner_ym/gap_c/D30plus|v2>> <<ref1520/central/season/runner_ym/gap_c/D30plus|c2>> \\
+Daily maximum minus the temperature at routine timing & <<central/season/runner_ym/gap_hab_season/D30plus|v2>> <<central/season/runner_ym/gap_hab_season/D30plus|c2>> & <<ref1520/central/season/runner_ym/gap_hab_season/D30plus|v2>> <<ref1520/central/season/runner_ym/gap_hab_season/D30plus|c2>> \\
+Relief available & <<central/season/runner_ym/relief_season/D30plus|v2>> <<central/season/runner_ym/relief_season/D30plus|c2>> & <<ref1520/central/season/runner_ym/relief_season/D30plus|v2>> <<ref1520/central/season/runner_ym/relief_season/D30plus|c2>> \\
+Heat avoided on days of 25 to 30\,°C & <<central/season/runner_ym/avoided_season/D25_30|v2>> <<central/season/runner_ym/avoided_season/D25_30|c2>> & <<ref1520/central/season/runner_ym/avoided_season/D25_30|v2>> <<ref1520/central/season/runner_ym/avoided_season/D25_30|c2>> \\
+Heat avoided, first run of the runner-day & <<samples/first/runner_ym/avoided_season|v2>> <<samples/first/runner_ym/avoided_season|c2>> & <<ref1520/samples/first/runner_ym/avoided_season|v2>> <<ref1520/samples/first/runner_ym/avoided_season|c2>> \\
+Start-hour decomposition, common hour effects & <<central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|v2>> <<central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|z2>> & <<ref1520/central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|v2>> <<ref1520/central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|z2>> \\
+Start-hour decomposition, hot-day hour effects & <<central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_bootstrap|v2>> <<central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_bootstrap|c2>> & <<ref1520/central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_bootstrap|v2>> <<ref1520/central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_bootstrap|c2>> \\
+Heat avoided, wet-bulb globe temperature in the open & <<wbgt/common/runner_ym/av_wbgt/D30plus|v2>> <<wbgt/common/runner_ym/av_wbgt/D30plus|c2>> & <<ref1520/wbgt/common/runner_ym/av_wbgt/D30plus|v2>> <<ref1520/wbgt/common/runner_ym/av_wbgt/D30plus|c2>> \\
+\multicolumn{3}{l}{\textit{B. All runs (percentage points)}} \\
+Start before 09:00 & <<runs/runner_ym/start_before_09/D30plus|v1>> <<runs/runner_ym/start_before_09/D30plus|c1>> & <<ref1520/runs/runner_ym/start_before_09/D30plus|v1>> <<ref1520/runs/runner_ym/start_before_09/D30plus|c1>> \\
+Start at or after 19:00 & <<runs/runner_ym/start_after_19/D30plus|v1>> <<runs/runner_ym/start_after_19/D30plus|c1>> & <<ref1520/runs/runner_ym/start_after_19/D30plus|v1>> <<ref1520/runs/runner_ym/start_after_19/D30plus|c1>> \\
+\multicolumn{3}{l}{\textit{C. Runner-days (percentage points)}} \\
+Run that starts before 09:00 & <<days/runner_ym/w_before_09/D30plus|v2>> <<days/runner_ym/w_before_09/D30plus|c2>> & <<ref1520/days/runner_ym/w_before_09/D30plus|v2>> <<ref1520/days/runner_ym/w_before_09/D30plus|c2>> \\
+Fall in runs that start from 09:00 to 19:00 & <<days/runner_ym/w_09_19/D30plus|v2*-1>> <<days/runner_ym/w_09_19/D30plus|c2*-1>> & <<ref1520/days/runner_ym/w_09_19/D30plus|v2*-1>> <<ref1520/days/runner_ym/w_09_19/D30plus|c2*-1>> \\
+Fall in runs with a heart-rate sensor & <<days/runner_ym/same_day_run/D30plus|v2*-1>> <<days/runner_ym/same_day_run/D30plus|c2*-1>> & <<ref1520/days/runner_ym/same_day_run/D30plus|v2*-1>> <<ref1520/days/runner_ym/same_day_run/D30plus|c2*-1>> \\
+Fall in any recorded run & <<days/runner_ym/any_recorded_run/D30plus|v2*-1>> <<days/runner_ym/any_recorded_run/D30plus|c2*-1>> & <<ref1520/days/runner_ym/any_recorded_run/D30plus|v2*-1>> <<ref1520/days/runner_ym/any_recorded_run/D30plus|c2*-1>> \\
+\multicolumn{3}{l}{\textit{D. Runner-weeks (minutes)}} \\
+Fall in weekly minutes of running per hot day & <<sports/runner_ym/minutes_run/D30plus|v2*-1>> <<sports/runner_ym/minutes_run/D30plus|c2*-1>> & <<ref1520/sports/runner_ym/minutes_run/D30plus|v2*-1>> <<ref1520/sports/runner_ym/minutes_run/D30plus|c2*-1>> \\
+\multicolumn{3}{l}{\textit{E. Time-of-day approach: degrees avoided (°C)}} \\
+Five parts of the day, runs with a seasonal routine & <<timeofday/season/runner_ym/degrees_parts/D30plus|v2>> <<timeofday/season/runner_ym/degrees_parts/D30plus|c2>> & <<ref1520/timeofday/season/runner_ym/degrees_parts/D30plus|v2>> <<ref1520/timeofday/season/runner_ym/degrees_parts/D30plus|c2>> \\
+Clock hours, runs with a seasonal routine & <<timeofday/season/runner_ym/degrees_hours/D30plus|v2>> <<timeofday/season/runner_ym/degrees_hours/D30plus|c2>> & <<ref1520/timeofday/season/runner_ym/degrees_hours/D30plus|v2>> <<ref1520/timeofday/season/runner_ym/degrees_hours/D30plus|c2>> \\
+Five parts of the day, all runs & <<timeofday/all/runner_ym/degrees_parts/D30plus|v2>> <<timeofday/all/runner_ym/degrees_parts/D30plus|c2>> & <<ref1520/timeofday/all/runner_ym/degrees_parts/D30plus|v2>> <<ref1520/timeofday/all/runner_ym/degrees_parts/D30plus|c2>> \\
+Clock hours, all runs & <<timeofday/all/runner_ym/degrees_hours/D30plus|v2>> <<timeofday/all/runner_ym/degrees_hours/D30plus|c2>> & <<ref1520/timeofday/all/runner_ym/degrees_hours/D30plus|v2>> <<ref1520/timeofday/all/runner_ym/degrees_hours/D30plus|c2>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Each entry is the difference between a day with a maximum of 30\,°C or more (of 25 to 30\,°C where the row says so) and the comparison days of the column, with 95\% confidence intervals in square brackets. Column (1) leaves the three bins from 10 to 25\,°C out of the regressors, so the comparison days are the days on which the routine is observed; column (2) leaves out only the bin of 15 to 20\,°C and adds indicators for the bins of 10 to 15 and of 20 to 25\,°C. The routine start times are the same in the two columns. All models use the central specification (runner $\times$ year-month effects). The falls of panels C and D are given with a positive sign.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

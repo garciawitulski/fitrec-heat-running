@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Use this citation when referring to the replication code."
+type: software
+title: "Replication code for How much heat does retiming exercise avoid? Evidence from recreational runners"
+authors:
+  - family-names: García-Witulski
+    given-names: Christian
+  - family-names: Rabassa
+    given-names: Mariano
+repository-code: "https://github.com/garciawitulski/fitrec-heat-running"

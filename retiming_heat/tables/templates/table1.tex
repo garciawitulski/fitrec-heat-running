@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Samples and raw means}\label{tab:samples}
+\begin{threeparttable}
+\begin{tabular}{p{6.2cm}rrp{4.2cm}}
+\toprule
+Sample & Observations & Runners & With a daily maximum of 30\,°C or more \\
+\midrule
+Runs with daily precipitation (model sample) & <<desc/runs_model|n>> & <<desc/runners_model|n>> & <<desc/runs_hot|n>> runs by <<desc/runners_hot|n>> runners \\
+Runs with a routine start-time reference (previous 365 days) & <<desc/runs_habit|n>> & <<desc/runners_habit|n>> & <<desc/runs_habit_hot|n>> runs by <<desc/runners_habit_hot|n>> runners \\
+Runs with a seasonal routine (central sample) & <<central/season/runner_ym/avoided_season/D30plus|N>> & <<central/season/runner_ym/avoided_season/D30plus|G>> & <<central/season/runner_ym/avoided_season/D30plus|H>> runs by <<central/season_hot/raw/avoided_season/mean|G>> runners \\
+Runner-days & <<desc/runner_days_model|n>> & <<desc/runners_days_model|n>> & <<desc/runner_days_hot|n>> days of <<desc/runners_days_hot|n>> runners \\
+Runner-weeks & <<desc/runner_weeks_model|n>> & <<desc/runners_weeks_model|n>> & <<desc/weeks_with_hot_day_pct|v1>>\% of weeks \\
+Runner-weeks with minutes in every sport & <<desc/runner_weeks_allsport|n>> & <<desc/runners_weeks_allsport|n>> &  \\
+Runs within 21 days of a clock change & <<clock/window_21/share_followed|N>> & <<clock/window_21/share_followed|G>> &  \\
+\midrule
+\multicolumn{4}{l}{\textit{Runs, raw means}} \\
+ & \multicolumn{2}{c}{10--25\,°C} & 30\,°C or more \\
+Start before 09:00 (\%) & \multicolumn{2}{c}{<<desc/start_before_09_pct_mild|v1>>} & <<desc/start_before_09_pct_hot|v1>> \\
+Start 09:00--19:00 (\%) & \multicolumn{2}{c}{<<desc/start_09_19_pct_mild|v1>>} & <<desc/start_09_19_pct_hot|v1>> \\
+Start at or after 19:00 (\%) & \multicolumn{2}{c}{<<desc/start_after_19_pct_mild|v1>>} & <<desc/start_after_19_pct_hot|v1>> \\
+Daily maximum (°C) & \multicolumn{2}{c}{<<desc/day_max_mean_mild|v1>>} & <<desc/day_max_mean_hot|v1>> \\
+Daily maximum minus temperature during the run (°C) & \multicolumn{2}{c}{<<desc/gap_mean_mild|v2>>} & <<desc/gap_mean_hot|v2>> \\
+Median duration (minutes) & \multicolumn{2}{c}{<<desc/duration_median_mild|v1>>} & <<desc/duration_median_hot|v1>> \\
+Mean speed (\ms) & \multicolumn{2}{c}{<<desc/speed_mean_mild|v2>>} & <<desc/speed_mean_hot|v2>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Runs are outdoor runs recorded with GPS and a heart-rate sensor (2006 to 2016) with daily precipitation available. The routine of a run consists of at least five of the runner's own runs in the previous 365 days on days of 10 to 25\,°C and of the same day type (weekday or weekend); the seasonal reference of the central sample keeps such runs within 45 days of the same date, in earlier years or earlier in the same year. Runner-days and runner-weeks cover each runner's recording period at the usual location; weeks are complete Monday-to-Sunday weeks. Minutes in every sport leave out weeks with a workout whose recorded duration is outside 1 to 600 minutes. The clock-change sample covers 60 time zones and 339 changes. Of the 820 runners, 87.3\% are classified as men by the data provider.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Choice between the morning and the evening routine window}\label{tab:s_windows}
+\begin{threeparttable}
+\begin{tabular}{p{5.2cm}ccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & \parbox[t]{2.4cm}{\centering Runner effects} & \parbox[t]{2.4cm}{\centering Runner and country $\times$ week effects} & \parbox[t]{2.4cm}{\centering Runner $\times$ year-month effects} \\
+\midrule
+All days & <<window/c4/morning/slope_dT|e2>> & <<window/country_week/morning/slope_dT|e2>> & <<window/runner_ym/morning/slope_dT|e2>> \\
+ & <<window/c4/morning/slope_dT|s2>> & <<window/country_week/morning/slope_dT|s2>> & <<window/runner_ym/morning/slope_dT|s2>> \\[2pt]
+Days below 25\,°C & <<window/c4/morning/slope_dT_below25|e2>> & <<window/country_week/morning/slope_dT_below25|e2>> & <<window/runner_ym/morning/slope_dT_below25|e2>> \\
+ & <<window/c4/morning/slope_dT_below25|s2>> & <<window/country_week/morning/slope_dT_below25|s2>> & <<window/runner_ym/morning/slope_dT_below25|s2>> \\[2pt]
+Days of 25\,°C or more & <<window/c4/morning/slope_dT_25plus|e2>> & <<window/country_week/morning/slope_dT_25plus|e2>> & <<window/runner_ym/morning/slope_dT_25plus|e2>> \\
+ & <<window/c4/morning/slope_dT_25plus|s2>> & <<window/country_week/morning/slope_dT_25plus|s2>> & <<window/runner_ym/morning/slope_dT_25plus|s2>> \\[2pt]
+All days, morning-window temperature held fixed & <<window/c4/morning/slope_dT_tmorn_fixed|e2>> & <<window/country_week/morning/slope_dT_tmorn_fixed|e2>> & <<window/runner_ym/morning/slope_dT_tmorn_fixed|e2>> \\
+ & <<window/c4/morning/slope_dT_tmorn_fixed|s2>> & <<window/country_week/morning/slope_dT_tmorn_fixed|s2>> & <<window/runner_ym/morning/slope_dT_tmorn_fixed|s2>> \\[2pt]
+\midrule
+Hot runs in cells with variation & <<window/c4/morning/slope_dT|V>> & <<window/country_week/morning/slope_dT|V>> & <<window/runner_ym/morning/slope_dT|V>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Change in the probability (percentage points) that a run starts in the morning window rather than the evening window for one degree more of temperature difference between the two windows (evening minus morning). The windows are defined only from the runner's earlier runs: the reference runs of the previous 365 days (days of 10 to 25\,°C, same day type) that started before 12:00 form the morning window and those that started at or after 16:00 the evening window, each with at least two runs. The temperature of a window is the mean, over its routine starts, of the temperature that a run of the runner's routine duration would meet on the day and at the grid cell of the run. The sample holds the 44,745 runs by 469 runners with both windows that started before 12:00 or at or after 16:00 (1,745 on days of 30\,°C or more); 43.7\% started in the morning. The difference averages 1.84\,°C, with a within-runner standard deviation of 2.20\,°C (4.52 and 2.61\,°C on days of 30\,°C or more). All models include the bins of the daily maximum, the seasonal terms, weekday indicators, daily precipitation, calendar-year indicators and the share of the runner's reference runs in the morning window. Standard errors are clustered by runner unless the note says otherwise; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

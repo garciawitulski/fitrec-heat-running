@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Temperature during runs and heat avoided relative to routine timing}\label{tab:avoided}
+\begin{threeparttable}
+\begin{tabular}{p{3.9cm}cccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & \parbox[t]{1.6cm}{\centering Gap} & \parbox[t]{1.6cm}{\centering Gap at routine timing} & \parbox[t]{1.6cm}{\centering Heat avoided} & \parbox[t]{1.6cm}{\centering Relief available} & \parbox[t]{1.6cm}{\centering Relief at own routine times} & \parbox[t]{1.6cm}{\centering Relief left unused} \\
+\midrule
+25 to 30\,°C & <<central/season/runner_ym/gap_c/D25_30|e2>> & <<central/season/runner_ym/gap_hab_season/D25_30|e2>> & <<central/season/runner_ym/avoided_season/D25_30|e2>> & <<central/season/runner_ym/relief_season/D25_30|e2>> & <<central/season/runner_ym/relief_own_season/D25_30|e2>> & <<central/season/runner_ym/obs_minus_min/D25_30|e2>> \\
+ & <<central/season/runner_ym/gap_c/D25_30|s2>> & <<central/season/runner_ym/gap_hab_season/D25_30|s2>> & <<central/season/runner_ym/avoided_season/D25_30|s2>> & <<central/season/runner_ym/relief_season/D25_30|s2>> & <<central/season/runner_ym/relief_own_season/D25_30|s2>> & <<central/season/runner_ym/obs_minus_min/D25_30|s2>> \\[2pt]
+30\,°C or more & <<central/season/runner_ym/gap_c/D30plus|e2>> & <<central/season/runner_ym/gap_hab_season/D30plus|e2>> & <<central/season/runner_ym/avoided_season/D30plus|e2>> & <<central/season/runner_ym/relief_season/D30plus|e2>> & <<central/season/runner_ym/relief_own_season/D30plus|e2>> & <<central/season/runner_ym/obs_minus_min/D30plus|e2>> \\
+ & <<central/season/runner_ym/gap_c/D30plus|s2>> & <<central/season/runner_ym/gap_hab_season/D30plus|s2>> & <<central/season/runner_ym/avoided_season/D30plus|s2>> & <<central/season/runner_ym/relief_season/D30plus|s2>> & <<central/season/runner_ym/relief_own_season/D30plus|s2>> & <<central/season/runner_ym/obs_minus_min/D30plus|s2>> \\[2pt]
+\midrule
+Start hours, common effects & & & <<central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|e2>> & & & \\
+ & & & <<central/season/runner_ym/gap_due_to_start_hour/common_hour_effects_valued|s2>> & & & \\[2pt]
+Start hours, hot-day effects & & & <<central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_valued|e2>> & & & \\
+ & & & <<central/season/runner_ym/gap_due_to_start_hour/hot_day_hour_effects_valued|s2>> & & & \\[2pt]
+\midrule
+Mean on days of 10 to 25\,°C & <<central/season/raw/gap_c/mean_ref|v2>> & <<central/season/raw/gap_hab_season/mean_ref|v2>> & <<central/season/raw/avoided_season/mean_ref|v2>> & <<central/season/raw/relief_season/mean_ref|v2>> & <<central/season/raw/relief_own_season/mean_ref|v2>> & <<central/season/raw/obs_minus_min/mean_ref|v2>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Within-runner differences from days of 10 to 25\,°C in °C under the central specification: seasonal routine (the runner's runs on days of 10 to 25\,°C of the same day type, before the run and within 45 days of the same date) and runner $\times$ year-month effects, with weekday indicators and daily precipitation; standard errors in parentheses. <<central/season/runner_ym/avoided_season/D30plus|N>> runs by <<central/season/runner_ym/avoided_season/D30plus|G>> runners, <<central/season_hot/raw/avoided_season/mean|N>> of them by <<central/season_hot/raw/avoided_season/mean|G>> runners on days of 30\,°C or more. Every temperature is the mean of the whole hours that bracket the run, computed with the same rule for the observed, routine and alternative starts. The gap is the daily maximum minus the temperature during the run; the gap at routine timing replaces the run's temperature by the temperature the same run (same day, grid cell and duration) would have met at the runner's routine start times, so that (1) = (2) + (3). Relief available (4) is the routine-timing temperature minus the coolest temperature over starts from 05:00 to 21:30; (5) uses the coolest of the runner's own routine start times instead; relief left unused (6) is the observed temperature minus the coolest start of the day. The two rows below give the part of the rise in the gap that a decomposition with start-hour indicators assigns to start times, with hour effects common to all days (standard error from the stacked scores of the two models) and with hour effects of days of 30\,°C or more (start-hour indicators interacted with the top bin; standard error from 199 runner bootstrap draws); they are shown in column (3) for comparison with the heat avoided. The last row gives raw means. Standard errors are clustered by runner unless the note says otherwise; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

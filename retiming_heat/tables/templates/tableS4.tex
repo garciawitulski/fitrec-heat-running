@@ -1,0 +1,40 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Weekly minutes by sport}\label{tab:s_sports}
+\begin{threeparttable}
+\begin{tabular}{p{3.3cm}ccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Runs with a heart-rate sensor & <<weeks/c4/weekly_minutes/D30plus|e2>> & <<weeks/runner_month/weekly_minutes/D30plus|e2>> & <<weeks/country_ym/weekly_minutes/D30plus|e2>> & <<weeks/country_week/weekly_minutes/D30plus|e2>> & <<weeks/runner_ym/weekly_minutes/D30plus|e2>> \\
+ & <<weeks/c4/weekly_minutes/D30plus|s2>> & <<weeks/runner_month/weekly_minutes/D30plus|s2>> & <<weeks/country_ym/weekly_minutes/D30plus|s2>> & <<weeks/country_week/weekly_minutes/D30plus|s2>> & <<weeks/runner_ym/weekly_minutes/D30plus|s2>> \\[2pt]
+All recorded runs & <<sports/c4/minutes_run/D30plus|e2>> & <<sports/runner_month/minutes_run/D30plus|e2>> & <<sports/country_ym/minutes_run/D30plus|e2>> & <<sports/country_week/minutes_run/D30plus|e2>> & <<sports/runner_ym/minutes_run/D30plus|e2>> \\
+ & <<sports/c4/minutes_run/D30plus|s2>> & <<sports/runner_month/minutes_run/D30plus|s2>> & <<sports/country_ym/minutes_run/D30plus|s2>> & <<sports/country_week/minutes_run/D30plus|s2>> & <<sports/runner_ym/minutes_run/D30plus|s2>> \\[2pt]
+Outdoor cycling & <<sports/c4/minutes_cycle/D30plus|e2>> & <<sports/runner_month/minutes_cycle/D30plus|e2>> & <<sports/country_ym/minutes_cycle/D30plus|e2>> & <<sports/country_week/minutes_cycle/D30plus|e2>> & <<sports/runner_ym/minutes_cycle/D30plus|e2>> \\
+ & <<sports/c4/minutes_cycle/D30plus|s2>> & <<sports/runner_month/minutes_cycle/D30plus|s2>> & <<sports/country_ym/minutes_cycle/D30plus|s2>> & <<sports/country_week/minutes_cycle/D30plus|s2>> & <<sports/runner_ym/minutes_cycle/D30plus|s2>> \\[2pt]
+Walking and hiking & <<sports/c4/minutes_walk/D30plus|e2>> & <<sports/runner_month/minutes_walk/D30plus|e2>> & <<sports/country_ym/minutes_walk/D30plus|e2>> & <<sports/country_week/minutes_walk/D30plus|e2>> & <<sports/runner_ym/minutes_walk/D30plus|e2>> \\
+ & <<sports/c4/minutes_walk/D30plus|s2>> & <<sports/runner_month/minutes_walk/D30plus|s2>> & <<sports/country_ym/minutes_walk/D30plus|s2>> & <<sports/country_week/minutes_walk/D30plus|s2>> & <<sports/runner_ym/minutes_walk/D30plus|s2>> \\[2pt]
+Indoor sports & <<sports/c4/minutes_indoor/D30plus|e2>> & <<sports/runner_month/minutes_indoor/D30plus|e2>> & <<sports/country_ym/minutes_indoor/D30plus|e2>> & <<sports/country_week/minutes_indoor/D30plus|e2>> & <<sports/runner_ym/minutes_indoor/D30plus|e2>> \\
+ & <<sports/c4/minutes_indoor/D30plus|s2>> & <<sports/runner_month/minutes_indoor/D30plus|s2>> & <<sports/country_ym/minutes_indoor/D30plus|s2>> & <<sports/country_week/minutes_indoor/D30plus|s2>> & <<sports/runner_ym/minutes_indoor/D30plus|s2>> \\[2pt]
+Remaining sports & <<sports/c4/minutes_other/D30plus|e2>> & <<sports/runner_month/minutes_other/D30plus|e2>> & <<sports/country_ym/minutes_other/D30plus|e2>> & <<sports/country_week/minutes_other/D30plus|e2>> & <<sports/runner_ym/minutes_other/D30plus|e2>> \\
+ & <<sports/c4/minutes_other/D30plus|s2>> & <<sports/runner_month/minutes_other/D30plus|s2>> & <<sports/country_ym/minutes_other/D30plus|s2>> & <<sports/country_week/minutes_other/D30plus|s2>> & <<sports/runner_ym/minutes_other/D30plus|s2>> \\[2pt]
+All sports & <<sports/c4/minutes_all/D30plus|e2>> & <<sports/runner_month/minutes_all/D30plus|e2>> & <<sports/country_ym/minutes_all/D30plus|e2>> & <<sports/country_week/minutes_all/D30plus|e2>> & <<sports/runner_ym/minutes_all/D30plus|e2>> \\
+ & <<sports/c4/minutes_all/D30plus|s2>> & <<sports/runner_month/minutes_all/D30plus|s2>> & <<sports/country_ym/minutes_all/D30plus|s2>> & <<sports/country_week/minutes_all/D30plus|s2>> & <<sports/runner_ym/minutes_all/D30plus|s2>> \\[2pt]
+Workouts (number) & <<sports/c4/n_all/D30plus|e2>> & <<sports/runner_month/n_all/D30plus|e2>> & <<sports/country_ym/n_all/D30plus|e2>> & <<sports/country_week/n_all/D30plus|e2>> & <<sports/runner_ym/n_all/D30plus|e2>> \\
+ & <<sports/c4/n_all/D30plus|s2>> & <<sports/runner_month/n_all/D30plus|s2>> & <<sports/country_ym/n_all/D30plus|s2>> & <<sports/country_week/n_all/D30plus|s2>> & <<sports/runner_ym/n_all/D30plus|s2>> \\[2pt]
+\midrule
+Runner effects & Yes & Yes & Yes & Yes & Yes \\
+Runner $\times$ calendar-month effects & No & Yes & No & No & No \\
+Country $\times$ year-month effects & No & No & Yes & No & No \\
+Country $\times$ week effects & No & No & No & Yes & No \\
+Runner $\times$ year-month effects & No & No & No & No & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Change in weekly minutes (or workouts) when one day of 10 to 25\,°C is replaced by a day of 30\,°C or more, standard errors in parentheses. Remaining sports are the sports not listed in the other rows; together with cycling, walking and hiking and indoor sports they make up the sports other than running of Table~\ref{tab:volume} in the main text. Weekly means: runs with a heart-rate sensor 80.8; all recorded runs 150.2; outdoor cycling 118.0; walking and hiking 22.6; indoor sports 13.7; remaining sports 15.6; all sports 320.1; workouts (number) 5.2. Specification as in Table~\ref{tab:volume} of the main text. Standard errors are clustered by runner unless the note says otherwise; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

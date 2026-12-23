@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Heat avoided on days of 30\,°C or more measured with the wet-bulb globe temperature}\label{tab:s_wbgt}
+\begin{threeparttable}
+\begin{tabular}{p{6.3cm}ccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Air temperature & <<wbgt/common/c1/av_ta/D30plus|e2>> & <<wbgt/common/c2/av_ta/D30plus|e2>> & <<wbgt/common/c3/av_ta/D30plus|e2>> & <<wbgt/common/c4/av_ta/D30plus|e2>> & <<wbgt/common/runner_ym/av_ta/D30plus|e2>> \\
+ & <<wbgt/common/c1/av_ta/D30plus|s2>> & <<wbgt/common/c2/av_ta/D30plus|s2>> & <<wbgt/common/c3/av_ta/D30plus|s2>> & <<wbgt/common/c4/av_ta/D30plus|s2>> & <<wbgt/common/runner_ym/av_ta/D30plus|s2>> \\[2pt]
+Wet-bulb globe temperature in the shade & <<wbgt/common/c1/av_wbgt_shade/D30plus|e2>> & <<wbgt/common/c2/av_wbgt_shade/D30plus|e2>> & <<wbgt/common/c3/av_wbgt_shade/D30plus|e2>> & <<wbgt/common/c4/av_wbgt_shade/D30plus|e2>> & <<wbgt/common/runner_ym/av_wbgt_shade/D30plus|e2>> \\
+ & <<wbgt/common/c1/av_wbgt_shade/D30plus|s2>> & <<wbgt/common/c2/av_wbgt_shade/D30plus|s2>> & <<wbgt/common/c3/av_wbgt_shade/D30plus|s2>> & <<wbgt/common/c4/av_wbgt_shade/D30plus|s2>> & <<wbgt/common/runner_ym/av_wbgt_shade/D30plus|s2>> \\[2pt]
+Wet-bulb globe temperature in the open & <<wbgt/common/c1/av_wbgt/D30plus|e2>> & <<wbgt/common/c2/av_wbgt/D30plus|e2>> & <<wbgt/common/c3/av_wbgt/D30plus|e2>> & <<wbgt/common/c4/av_wbgt/D30plus|e2>> & <<wbgt/common/runner_ym/av_wbgt/D30plus|e2>> \\
+ & <<wbgt/common/c1/av_wbgt/D30plus|s2>> & <<wbgt/common/c2/av_wbgt/D30plus|s2>> & <<wbgt/common/c3/av_wbgt/D30plus|s2>> & <<wbgt/common/c4/av_wbgt/D30plus|s2>> & <<wbgt/common/runner_ym/av_wbgt/D30plus|s2>> \\[2pt]
+\midrule
+Runner effects & No & No & Yes & Yes & Yes \\
+Calendar-year indicators & No & No & No & Yes & Yes \\
+Runner $\times$ year-month effects & No & No & No & No & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Heat avoided relative to seasonal routine timing on days of 30\,°C or more relative to days of 10 to 25\,°C, in °C of each index; 61,187 runs by 579 runners, <<central/season_hot/raw/avoided_season/mean|N>> of them by <<central/season_hot/raw/avoided_season/mean|G>> runners on days of 30\,°C or more. The days are classified by the daily maximum of air temperature in every row, so only the outcome changes. The wet-bulb globe temperature follows the model of \citet{LILJEGREN2008} with the hourly air and dew-point temperatures, surface pressure, wind speed and surface solar radiation of the ERA5-Land cell of the run (Section~\ref{sec:s_wbgt}); the row in the shade sets solar radiation to zero. Column (1) has the bins of the daily maximum only and column (2) adds the seasonal terms, weekday indicators and daily precipitation. Column (5) is the central specification; the seasonal terms and calendar-year indicators it keeps are absorbed by the runner $\times$ year-month effects. Standard errors clustered by runner in parentheses; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{The choice of start time}\label{tab:choice}
+\begin{threeparttable}
+\begin{tabular}{p{5.8cm}ccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+\multicolumn{6}{l}{\textit{Start 1\,°C cooler, by daily maximum}} \\
+30\,°C or more & <<logit/hot_30plus/1/cool|e3>> & <<logit/hot_30plus/2/cool|e3>> & <<logit/hot_30plus/3/cool|e3>> & <<logit/hot_30plus/4/cool|e3>> & <<logit/pooled/5/cool_30plus|e3>> \\
+ & <<logit/hot_30plus/1/cool|s3>> & <<logit/hot_30plus/2/cool|s3>> & <<logit/hot_30plus/3/cool|s3>> & <<logit/hot_30plus/4/cool|s3>> & <<logit/pooled/5/cool_30plus|s3>> \\[2pt]
+25 to 30\,°C &  &  &  &  & <<logit/pooled/5/cool_25_30|e3>> \\
+ &  &  &  &  & <<logit/pooled/5/cool_25_30|s3>> \\[2pt]
+20 to 25\,°C &  &  &  &  & <<logit/pooled/5/cool_20_25|e3>> \\
+ &  &  &  &  & <<logit/pooled/5/cool_20_25|s3>> \\[2pt]
+15 to 20\,°C &  &  &  &  & <<logit/pooled/5/cool_15_20|e3>> \\
+ &  &  &  &  & <<logit/pooled/5/cool_15_20|s3>> \\[2pt]
+\multicolumn{6}{l}{\textit{Routine}} \\
+Start one hour closer to a routine start &  & <<logit/hot_30plus/2/near|e3>> & <<logit/hot_30plus/3/near|e3>> & <<logit/hot_30plus/4/near|e3>> & <<logit/pooled/5/near|e3>> \\
+ &  & <<logit/hot_30plus/2/near|s3>> & <<logit/hot_30plus/3/near|s3>> & <<logit/hot_30plus/4/near|s3>> & <<logit/pooled/5/near|s3>> \\[2pt]
+Log routine frequency of the start &  &  & <<logit/hot_30plus/3/logfreq|e3>> & <<logit/hot_30plus/4/logfreq|e3>> & <<logit/pooled/5/logfreq|e3>> \\
+ &  &  & <<logit/hot_30plus/3/logfreq|s3>> & <<logit/hot_30plus/4/logfreq|s3>> & <<logit/pooled/5/logfreq|s3>> \\[2pt]
+\midrule
+Clock-hour indicators & No & No & No & Yes & Yes \\
+Days & \multicolumn{4}{c}{30\,°C or more} & All \\
+Runs & <<logit/hot_30plus/1/pseudo_r2|N>> & <<logit/hot_30plus/2/pseudo_r2|N>> & <<logit/hot_30plus/3/pseudo_r2|N>> & <<logit/hot_30plus/4/pseudo_r2|N>> & <<logit/pooled/5/pseudo_r2|N>> \\
+Runners & <<logit/hot_30plus/1/pseudo_r2|G>> & <<logit/hot_30plus/2/pseudo_r2|G>> & <<logit/hot_30plus/3/pseudo_r2|G>> & <<logit/hot_30plus/4/pseudo_r2|G>> & <<logit/pooled/5/pseudo_r2|G>> \\
+Pseudo $R^2$ & <<logit/hot_30plus/1/pseudo_r2|v3>> & <<logit/hot_30plus/2/pseudo_r2|v3>> & <<logit/hot_30plus/3/pseudo_r2|v3>> & <<logit/hot_30plus/4/pseudo_r2|v3>> & <<logit/pooled/5/pseudo_r2|v3>> \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Conditional logit of the start of each run among the 34 starts every 30 minutes from 05:00 to 21:30; coefficients in log odds, standard errors clustered by runner in parentheses. The temperature of a start is the mean temperature (°C) that the run would meet there with its observed duration, and the first rows give minus its coefficient, the change in the log odds of a start that is 1\,°C cooler. The distance is that to the nearest of the runner's seasonal routine starts, in hours, and the routine frequency of a start is the share of the runner's seasonal routine starts that fall at it, smoothed with a Gaussian kernel of 30 minutes. Columns (1) to (4) use the runs on days of 30\,°C or more. Column (5), the main model, uses the runs of all days, with a coefficient of temperature for each bin of the daily maximum (the four bins below 15\,°C are in Section~\ref{S-sec:s_choice} of the Online Appendix) and indicators of the clock hour common to all days. The sample is that of the heat avoided without the runs that start more than 15 minutes outside the 34 starts or lack the temperature of one of them. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

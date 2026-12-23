@@ -1,0 +1,42 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Heat avoided and relief available by usual climate}\label{tab:s_climate}
+\begin{threeparttable}
+\begin{tabular}{p{5.2cm}ccc}
+\toprule
+\multicolumn{4}{l}{\textit{A. Support}} \\
+ & Cooler climate & Warmer climate & \\
+\midrule
+Runs (runners) & <<climate/climate/support/warm_0/runs|n>> (<<climate/climate/support/warm_0/runs|G>>) & <<climate/climate/support/warm_1/runs|n>> (<<climate/climate/support/warm_1/runs|G>>) & \\
+Runs on days of 30\,°C or more (runners) & <<climate/climate/support/warm_0/hot_runs|n>> (<<climate/climate/support/warm_0/hot_runs|G>>) & <<climate/climate/support/warm_1/hot_runs|n>> (<<climate/climate/support/warm_1/hot_runs|G>>) & \\
+\quad in runner $\times$ year-month cells with variation & <<climate/climate/support/warm_0/hot_runs_var|n>> (<<climate/climate/support/warm_0/hot_runs_var|G>>) & <<climate/climate/support/warm_1/hot_runs_var|n>> (<<climate/climate/support/warm_1/hot_runs_var|G>>) & \\
+Warmest month, mean of runners with hot runs (°C) & <<climate/climate/support/warm_0/wmm_mean_hot_runners|v1>> & <<climate/climate/support/warm_1/wmm_mean_hot_runners|v1>> & \\
+Days of 30\,°C or more, mean share for those runners (\%) & <<climate/climate/support/warm_0/hot_share_mean_hot_runners|v1*100>> & <<climate/climate/support/warm_1/hot_share_mean_hot_runners|v1*100>> & \\
+Daily maximum of the hot runs, mean (°C) & <<climate/climate/support/warm_0/day_max_mean_hot_runs|v1>> & <<climate/climate/support/warm_1/day_max_mean_hot_runs|v1>> & \\
+\midrule
+\multicolumn{4}{l}{\textit{B. Day of 30\,°C or more, by group}} \\
+ & Cooler climate & Warmer climate & Difference \\
+\midrule
+Heat avoided, runner $\times$ year-month & <<climate/climate_binary/runner_ym/avoided_season/hot_effect_cooler_climate|e2>> <<climate/climate_binary/runner_ym/avoided_season/hot_effect_cooler_climate|c2>> & <<climate/climate_binary/runner_ym/avoided_season/hot_effect_warmer_climate|e2>> <<climate/climate_binary/runner_ym/avoided_season/hot_effect_warmer_climate|c2>> & <<climate/climate_binary/runner_ym/avoided_season/difference_warmer_minus_cooler|e2>> <<climate/climate_binary/runner_ym/avoided_season/difference_warmer_minus_cooler|c2>> \\
+Heat avoided, runner, year & <<climate/climate_binary/c4/avoided_season/hot_effect_cooler_climate|e2>> <<climate/climate_binary/c4/avoided_season/hot_effect_cooler_climate|c2>> & <<climate/climate_binary/c4/avoided_season/hot_effect_warmer_climate|e2>> <<climate/climate_binary/c4/avoided_season/hot_effect_warmer_climate|c2>> & <<climate/climate_binary/c4/avoided_season/difference_warmer_minus_cooler|e2>> <<climate/climate_binary/c4/avoided_season/difference_warmer_minus_cooler|c2>> \\
+Relief available, runner $\times$ year-month & <<climate/climate_binary/runner_ym/relief_season/hot_effect_cooler_climate|e2>> <<climate/climate_binary/runner_ym/relief_season/hot_effect_cooler_climate|c2>> & <<climate/climate_binary/runner_ym/relief_season/hot_effect_warmer_climate|e2>> <<climate/climate_binary/runner_ym/relief_season/hot_effect_warmer_climate|c2>> & <<climate/climate_binary/runner_ym/relief_season/difference_warmer_minus_cooler|e2>> <<climate/climate_binary/runner_ym/relief_season/difference_warmer_minus_cooler|c2>> \\
+Relief available, runner, year & <<climate/climate_binary/c4/relief_season/hot_effect_cooler_climate|e2>> <<climate/climate_binary/c4/relief_season/hot_effect_cooler_climate|c2>> & <<climate/climate_binary/c4/relief_season/hot_effect_warmer_climate|e2>> <<climate/climate_binary/c4/relief_season/hot_effect_warmer_climate|c2>> & <<climate/climate_binary/c4/relief_season/difference_warmer_minus_cooler|e2>> <<climate/climate_binary/c4/relief_season/difference_warmer_minus_cooler|c2>> \\
+\midrule
+\multicolumn{4}{l}{\textit{C. Usual climate as a continuous variable, runner $\times$ year-month effects}} \\
+ & At the 25th percentile & At the 75th percentile & Slope per °C \\
+\midrule
+Heat avoided & <<climate/climate_continuous/runner_ym/avoided_season/hot_effect_at_wmm_p25|e2>> <<climate/climate_continuous/runner_ym/avoided_season/hot_effect_at_wmm_p25|c2>> & <<climate/climate_continuous/runner_ym/avoided_season/hot_effect_at_wmm_p75|e2>> <<climate/climate_continuous/runner_ym/avoided_season/hot_effect_at_wmm_p75|c2>> & <<climate/climate_continuous/runner_ym/avoided_season/slope_per_degree_wmm|e2>> <<climate/climate_continuous/runner_ym/avoided_season/slope_per_degree_wmm|c2>> \\
+Relief available & <<climate/climate_continuous/runner_ym/relief_season/hot_effect_at_wmm_p25|e2>> <<climate/climate_continuous/runner_ym/relief_season/hot_effect_at_wmm_p25|c2>> & <<climate/climate_continuous/runner_ym/relief_season/hot_effect_at_wmm_p75|e2>> <<climate/climate_continuous/runner_ym/relief_season/hot_effect_at_wmm_p75|c2>> & <<climate/climate_continuous/runner_ym/relief_season/slope_per_degree_wmm|e2>> <<climate/climate_continuous/runner_ym/relief_season/slope_per_degree_wmm|c2>> \\
+\midrule
+Runs & \multicolumn{3}{c}{<<climate/climate_binary/runner_ym/avoided_season/hot_effect_cooler_climate|N>>} \\
+Runners & \multicolumn{3}{c}{<<climate/climate_binary/runner_ym/avoided_season/hot_effect_cooler_climate|G>>} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item The usual climate of a runner is the mean daily maximum of the warmest calendar month at the runner's usual location, from the runner-day panel (months with at least 10 days, all years pooled). The groups split at the median among the runners with runs on days of 30\,°C or more (25.6\,°C): the warmer group is at or above it. The 85 runs of the 13 runners without a runner-day panel are left out; none of them is on a day of 30\,°C or more. Panels B and C interact the bins of 25 to 30\,°C and of 30\,°C or more with the climate group or with the climate centred at 30\,°C, with the controls of the central specification (seasonal routine) and the fixed effects of each row; panel C evaluates the effect at the 25th (24.1\,°C) and 75th (29.3\,°C) percentiles of the climate of the runners with hot runs. Countries with most hot runs in runner $\times$ year-month cells with variation: cooler climate, Poland (179), Slovakia (36) and France (35); warmer climate, Hungary (232), Spain (201) and South Africa (164). The groups also differ by country, so the contrast does not isolate climate. 95\% confidence intervals in brackets; standard errors clustered by runner. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

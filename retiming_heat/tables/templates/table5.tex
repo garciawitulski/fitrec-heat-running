@@ -1,0 +1,46 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{When runners avoid more heat}\label{tab:hetero}
+\begin{threeparttable}
+\begin{tabular}{p{4.4cm}cccc}
+\toprule
+ & \parbox[t]{2.0cm}{\centering Heat avoided (°C)} & \parbox[t]{2.0cm}{\centering Gap (°C)} & \parbox[t]{2.0cm}{\centering Start before 09:00 (pp)} & \parbox[t]{2.0cm}{\centering Start at or after 19:00 (pp)} \\
+\midrule
+\multicolumn{5}{l}{\textit{A. Day type}} \\
+Weekdays & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekday|e2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekday|e2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekday|e1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekday|e1*100>> \\
+ & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekday|s2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekday|s2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekday|s1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekday|s1*100>> \\[2pt]
+Weekends & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekend|e2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekend|e2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekend|e1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekend|e1*100>> \\
+ & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekend|s2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekend|s2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekend|s1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekend|s1*100>> \\[2pt]
+Difference & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekend_minus_weekday|e2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekend_minus_weekday|e2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekend_minus_weekday|e1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekend_minus_weekday|e1*100>> \\
+ & <<model365/habit/c4_weekend_interaction/avoided_main/top_weekend_minus_weekday|s2>> & <<model365/habit/c4_weekend_interaction/gap_c/top_weekend_minus_weekday|s2>> & <<model365/habit/c4_weekend_interaction/start_before_09/top_weekend_minus_weekday|s1*100>> & <<model365/habit/c4_weekend_interaction/start_after_19/top_weekend_minus_weekday|s1*100>> \\[2pt]
+\multicolumn{5}{l}{\textit{B. Routine}} \\
+Regular start times & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_rigid|e2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_rigid|e2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_rigid|e1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_rigid|e1*100>> \\
+ & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_rigid|s2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_rigid|s2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_rigid|s1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_rigid|s1*100>> \\[2pt]
+Variable start times & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_flexible|e2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_flexible|e2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_flexible|e1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_flexible|e1*100>> \\
+ & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_flexible|s2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_flexible|s2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_flexible|s1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_flexible|s1*100>> \\[2pt]
+Difference & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_flexible_minus_rigid|e2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_flexible_minus_rigid|e2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_flexible_minus_rigid|e1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_flexible_minus_rigid|e1*100>> \\
+ & <<model365/habit_flex/c4_flexibility_interaction/avoided_main/top_flexible_minus_rigid|s2>> & <<model365/habit_flex/c4_flexibility_interaction/gap_c/top_flexible_minus_rigid|s2>> & <<model365/habit_flex/c4_flexibility_interaction/start_before_09/top_flexible_minus_rigid|s1*100>> & <<model365/habit_flex/c4_flexibility_interaction/start_after_19/top_flexible_minus_rigid|s1*100>> \\[2pt]
+\multicolumn{5}{l}{\textit{C. Hot spells}} \\
+First day of 30\,°C or more & <<adjacent/spell/avoided_main/top_first_day|e2>> & <<adjacent/spell/gap_c/top_first_day|e2>> & <<adjacent/spell/start_before_09/top_first_day|e1>> & <<adjacent/spell/start_after_19/top_first_day|e1>> \\
+ & <<adjacent/spell/avoided_main/top_first_day|s2>> & <<adjacent/spell/gap_c/top_first_day|s2>> & <<adjacent/spell/start_before_09/top_first_day|s1>> & <<adjacent/spell/start_after_19/top_first_day|s1>> \\[2pt]
+Later days of a spell & <<adjacent/spell/avoided_main/top_later_day|e2>> & <<adjacent/spell/gap_c/top_later_day|e2>> & <<adjacent/spell/start_before_09/top_later_day|e1>> & <<adjacent/spell/start_after_19/top_later_day|e1>> \\
+ & <<adjacent/spell/avoided_main/top_later_day|s2>> & <<adjacent/spell/gap_c/top_later_day|s2>> & <<adjacent/spell/start_before_09/top_later_day|s1>> & <<adjacent/spell/start_after_19/top_later_day|s1>> \\[2pt]
+Difference & <<adjacent/spell/avoided_main/later_minus_first|e2>> & <<adjacent/spell/gap_c/later_minus_first|e2>> & <<adjacent/spell/start_before_09/later_minus_first|e1>> & <<adjacent/spell/start_after_19/later_minus_first|e1>> \\
+ & <<adjacent/spell/avoided_main/later_minus_first|s2>> & <<adjacent/spell/gap_c/later_minus_first|s2>> & <<adjacent/spell/start_before_09/later_minus_first|s1>> & <<adjacent/spell/start_after_19/later_minus_first|s1>> \\[2pt]
+\multicolumn{5}{l}{\textit{D. Adjacent days}} \\
+Day of the run, 30\,°C or more & <<adjacent/adjacent/avoided_main/D30plus|e2>> & <<adjacent/adjacent/gap_c/D30plus|e2>> & <<adjacent/adjacent/start_before_09/D30plus|e1>> & <<adjacent/adjacent/start_after_19/D30plus|e1>> \\
+ & <<adjacent/adjacent/avoided_main/D30plus|s2>> & <<adjacent/adjacent/gap_c/D30plus|s2>> & <<adjacent/adjacent/start_before_09/D30plus|s1>> & <<adjacent/adjacent/start_after_19/D30plus|s1>> \\[2pt]
+Previous day, 30\,°C or more & <<adjacent/adjacent/avoided_main/hot_prev|e2>> & <<adjacent/adjacent/gap_c/hot_prev|e2>> & <<adjacent/adjacent/start_before_09/hot_prev|e1>> & <<adjacent/adjacent/start_after_19/hot_prev|e1>> \\
+ & <<adjacent/adjacent/avoided_main/hot_prev|s2>> & <<adjacent/adjacent/gap_c/hot_prev|s2>> & <<adjacent/adjacent/start_before_09/hot_prev|s1>> & <<adjacent/adjacent/start_after_19/hot_prev|s1>> \\[2pt]
+Following day, 30\,°C or more & <<adjacent/adjacent/avoided_main/hot_next|e2>> & <<adjacent/adjacent/gap_c/hot_next|e2>> & <<adjacent/adjacent/start_before_09/hot_next|e1>> & <<adjacent/adjacent/start_after_19/hot_next|e1>> \\
+ & <<adjacent/adjacent/avoided_main/hot_next|s2>> & <<adjacent/adjacent/gap_c/hot_next|s2>> & <<adjacent/adjacent/start_before_09/hot_next|s1>> & <<adjacent/adjacent/start_after_19/hot_next|s1>> \\[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Exploratory comparisons. Differences from days of 10 to 25\,°C, runner effects and calendar-year indicators (routine of the previous 365 days), standard errors in parentheses; the gap is the daily maximum minus the temperature during the run. Panels A and B interact the temperature bins with an indicator for weekends or for variable routines and use the runs with a routine (<<desc/runs_habit|n>> runs by <<desc/runners_habit|n>> runners; 591 runners with at least ten runs on days of 10 to 25\,°C in panel B). A runner has variable start times when the standard deviation of the runner's start times on days of 10 to 25\,°C exceeds the median of the runners. Panels C and D use runs at the runner's usual location, linked to the daily maxima of the previous and following days there (71,897 runs by 719 runners; 58,923 runs with a routine for the heat avoided). Panel C splits days of 30\,°C or more by whether the previous day also reached 30\,°C; panel D adds indicators for 30\,°C or more and for 25 to 30\,°C on the previous and on the following day. Standard errors are clustered by runner unless the note says otherwise; $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

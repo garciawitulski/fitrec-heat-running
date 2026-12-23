@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The time-of-day approach: shares of runs by part of the day, converted to degrees}\label{tab:method1}
+\begin{threeparttable}
+\begin{tabular}{p{4.3cm}ccccc}
+\toprule
+ & \multicolumn{2}{c}{Share of runs (\%)} & Change on a day & °C below the & Contribution \\
+\cmidrule(lr){2-3}
+Part of the day in & Mild days & Hot days & of 30\,°C or more & daily maximum & (°C) \\
+which the run starts & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+\multicolumn{6}{l}{\textit{A. Runs with a seasonal routine (the sample of the routine counterfactual)}} \\
+Night, 22:00 to 05:59 & <<timeofday/season/raw/share_night/mean_ref|v1>> & <<timeofday/season/raw/share_night/mean_hot|v1>> & <<timeofday/season/runner_ym/share_night/D30plus|e1>> <<timeofday/season/runner_ym/share_night/D30plus|s1>> & <<timeofday/season/raw/tau_night/mean_gap_hot|v1>> & <<timeofday/season/runner_ym/contribution_night/D30plus|v2>> \\
+Morning, 06:00 to 09:59 & <<timeofday/season/raw/share_morning/mean_ref|v1>> & <<timeofday/season/raw/share_morning/mean_hot|v1>> & <<timeofday/season/runner_ym/share_morning/D30plus|e1>> <<timeofday/season/runner_ym/share_morning/D30plus|s1>> & <<timeofday/season/raw/tau_morning/mean_gap_hot|v1>> & <<timeofday/season/runner_ym/contribution_morning/D30plus|v2>> \\
+Midday, 10:00 to 13:59 & <<timeofday/season/raw/share_midday/mean_ref|v1>> & <<timeofday/season/raw/share_midday/mean_hot|v1>> & <<timeofday/season/runner_ym/share_midday/D30plus|e1>> <<timeofday/season/runner_ym/share_midday/D30plus|s1>> & <<timeofday/season/raw/tau_midday/mean_gap_hot|v1>> & <<timeofday/season/runner_ym/contribution_midday/D30plus|v2>> \\
+Afternoon, 14:00 to 17:59 & <<timeofday/season/raw/share_afternoon/mean_ref|v1>> & <<timeofday/season/raw/share_afternoon/mean_hot|v1>> & <<timeofday/season/runner_ym/share_afternoon/D30plus|e1>> <<timeofday/season/runner_ym/share_afternoon/D30plus|s1>> & <<timeofday/season/raw/tau_afternoon/mean_gap_hot|v1>> & <<timeofday/season/runner_ym/contribution_afternoon/D30plus|v2>> \\
+Evening, 18:00 to 21:59 & <<timeofday/season/raw/share_evening/mean_ref|v1>> & <<timeofday/season/raw/share_evening/mean_hot|v1>> & <<timeofday/season/runner_ym/share_evening/D30plus|e1>> <<timeofday/season/runner_ym/share_evening/D30plus|s1>> & <<timeofday/season/raw/tau_evening/mean_gap_hot|v1>> & <<timeofday/season/runner_ym/contribution_evening/D30plus|v2>> \\
+\addlinespace[2pt]
+\multicolumn{4}{l}{Time-of-day approach: degrees avoided, sum of column (5)} & & <<timeofday/season/runner_ym/degrees_parts/D30plus|e2>> \\
+ & & & & <<timeofday/season/runner_ym/degrees_parts/bootstrap_percentile|c2>> & <<timeofday/season/runner_ym/degrees_parts/D30plus|s2>> \\[2pt]
+\multicolumn{4}{l}{The same with clock hours in place of the parts of the day} & & <<timeofday/season/runner_ym/degrees_hours/D30plus|e2>> \\
+ & & & & <<timeofday/season/runner_ym/degrees_hours/bootstrap_percentile|c2>> & <<timeofday/season/runner_ym/degrees_hours/D30plus|s2>> \\[2pt]
+\multicolumn{4}{l}{Routine counterfactual: heat avoided relative to routine timing} & & <<timeofday/season/runner_ym/avoided_season/D30plus|e2>> \\
+ & & & & <<timeofday/season/runner_ym/avoided_season/bootstrap_percentile|c2>> & <<timeofday/season/runner_ym/avoided_season/D30plus|s2>> \\[2pt]
+\multicolumn{4}{l}{Routine counterfactual minus time-of-day approach} & <<timeofday/season/runner_ym/avoided_minus_degrees_parts/bootstrap_percentile|c2>> & <<timeofday/season/runner_ym/avoided_minus_degrees_parts/bootstrap_percentile|v2>> \\[2pt]
+\multicolumn{3}{l}{Runs; runners; runs on days of 30\,°C or more} & \multicolumn{3}{r}{<<timeofday/season/raw/runs/count|n>>; <<timeofday/season/raw/runs/count|G>>; <<timeofday/season/raw/hot_runs/count|n>>} \\
+\midrule
+\multicolumn{6}{l}{\textit{B. All runs}} \\
+Night, 22:00 to 05:59 & <<timeofday/all/raw/share_night/mean_ref|v1>> & <<timeofday/all/raw/share_night/mean_hot|v1>> & <<timeofday/all/runner_ym/share_night/D30plus|e1>> <<timeofday/all/runner_ym/share_night/D30plus|s1>> & <<timeofday/all/raw/tau_night/mean_gap_hot|v1>> & <<timeofday/all/runner_ym/contribution_night/D30plus|v2>> \\
+Morning, 06:00 to 09:59 & <<timeofday/all/raw/share_morning/mean_ref|v1>> & <<timeofday/all/raw/share_morning/mean_hot|v1>> & <<timeofday/all/runner_ym/share_morning/D30plus|e1>> <<timeofday/all/runner_ym/share_morning/D30plus|s1>> & <<timeofday/all/raw/tau_morning/mean_gap_hot|v1>> & <<timeofday/all/runner_ym/contribution_morning/D30plus|v2>> \\
+Midday, 10:00 to 13:59 & <<timeofday/all/raw/share_midday/mean_ref|v1>> & <<timeofday/all/raw/share_midday/mean_hot|v1>> & <<timeofday/all/runner_ym/share_midday/D30plus|e1>> <<timeofday/all/runner_ym/share_midday/D30plus|s1>> & <<timeofday/all/raw/tau_midday/mean_gap_hot|v1>> & <<timeofday/all/runner_ym/contribution_midday/D30plus|v2>> \\
+Afternoon, 14:00 to 17:59 & <<timeofday/all/raw/share_afternoon/mean_ref|v1>> & <<timeofday/all/raw/share_afternoon/mean_hot|v1>> & <<timeofday/all/runner_ym/share_afternoon/D30plus|e1>> <<timeofday/all/runner_ym/share_afternoon/D30plus|s1>> & <<timeofday/all/raw/tau_afternoon/mean_gap_hot|v1>> & <<timeofday/all/runner_ym/contribution_afternoon/D30plus|v2>> \\
+Evening, 18:00 to 21:59 & <<timeofday/all/raw/share_evening/mean_ref|v1>> & <<timeofday/all/raw/share_evening/mean_hot|v1>> & <<timeofday/all/runner_ym/share_evening/D30plus|e1>> <<timeofday/all/runner_ym/share_evening/D30plus|s1>> & <<timeofday/all/raw/tau_evening/mean_gap_hot|v1>> & <<timeofday/all/runner_ym/contribution_evening/D30plus|v2>> \\
+\addlinespace[2pt]
+\multicolumn{4}{l}{Time-of-day approach: degrees avoided, sum of column (5)} & & <<timeofday/all/runner_ym/degrees_parts/D30plus|e2>> \\
+ & & & & <<timeofday/all/runner_ym/degrees_parts/bootstrap_percentile|c2>> & <<timeofday/all/runner_ym/degrees_parts/D30plus|s2>> \\[2pt]
+\multicolumn{4}{l}{The same with clock hours in place of the parts of the day} & & <<timeofday/all/runner_ym/degrees_hours/D30plus|e2>> \\
+ & & & & <<timeofday/all/runner_ym/degrees_hours/bootstrap_percentile|c2>> & <<timeofday/all/runner_ym/degrees_hours/D30plus|s2>> \\[2pt]
+\multicolumn{3}{l}{Runs; runners; runs on days of 30\,°C or more} & \multicolumn{3}{r}{<<timeofday/all/raw/runs/count|n>>; <<timeofday/all/raw/runs/count|G>>; <<timeofday/all/raw/hot_runs/count|n>>} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Columns (1) and (2) give the share of runs that start in each part of the day on days with a maximum of 10 to 25\,°C (mild days) and of 30\,°C or more (hot days). Column (3) is the coefficient of the bin of 30\,°C or more in a linear probability model of starting in that part of the day, in percentage points, with the bins of the daily maximum (days of 10 to 25\,°C omitted), runner $\times$ year-month effects, calendar-year indicators, two pairs of seasonal sine and cosine terms, weekday indicators and precipitation; standard errors clustered by runner in parentheses, and the five coefficients add up to zero. Column (4) is the mean, over the runs of days of 30\,°C or more that start in that part of the day, of the daily maximum minus the temperature during the run. Column (5) is column (3) times column (4), divided by 100. The time-of-day approach is the sum of column (5): the coefficient of the bin of 30\,°C or more in a regression, with the same terms, of the value of column (4) that corresponds to the part of the day in which each run starts. The row with clock hours replaces the five parts by the 24 clock hours of the start, with the hours that hold fewer than 30 runs on days of 30\,°C or more in one group. The routine counterfactual is the heat avoided relative to routine timing of Table~\ref{tab:avoided}, on the same runs. Square brackets give the 2.5th and 97.5th percentiles of 199 bootstrap draws of runners, which re-estimate column (4) and, in panel A, both methods in every draw. $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

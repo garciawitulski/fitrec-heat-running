@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Bounds on the heat avoided for the runs that heat removes, central specification}\label{tab:s_bounds}
+\begin{threeparttable}
+\begin{tabular}{p{5.0cm}cccccc}
+\toprule
+ & \multicolumn{2}{c}{All runs} & \multicolumn{2}{c}{\parbox[t]{2.9cm}{\centering First run of the runner-day}} & \multicolumn{2}{c}{\parbox[t]{2.9cm}{\centering First run at the usual cell}} \\
+ & Lower & Upper & Lower & Upper & Lower & Upper \\
+\midrule
+Heat avoided & \multicolumn{2}{c}{<<bounds/all/beta|e2>>} & \multicolumn{2}{c}{<<bounds/first/beta|e2>>} & \multicolumn{2}{c}{<<bounds/first_usual/beta|e2>>} \\
+ & \multicolumn{2}{c}{<<bounds/all/beta|s2>>} & \multicolumn{2}{c}{<<bounds/first/beta|s2>>} & \multicolumn{2}{c}{<<bounds/first_usual/beta|s2>>} \\
+Share of runs that heat removes (\%) & \multicolumn{2}{c}{<<bounds/all/p|v1*100>>} & \multicolumn{2}{c}{<<bounds/first/p|v1*100>>} & \multicolumn{2}{c}{<<bounds/first_usual/p|v1*100>>} \\
+ & \multicolumn{2}{c}{<<bounds/all/p|s1*100>>} & \multicolumn{2}{c}{<<bounds/first/p|s1*100>>} & \multicolumn{2}{c}{<<bounds/first_usual/p|s1*100>>} \\[2pt]
+\multicolumn{7}{l}{\textit{A. The same share for every run}} \\
+Bounds & <<bounds/all/lo_unif|e2>> & <<bounds/all/hi_unif|e2>> & <<bounds/first/lo_unif|e2>> & <<bounds/first/hi_unif|e2>> & <<bounds/first_usual/lo_unif|e2>> & <<bounds/first_usual/hi_unif|e2>> \\
+ & <<bounds/all/lo_unif|s2>> & <<bounds/all/hi_unif|s2>> & <<bounds/first/lo_unif|s2>> & <<bounds/first/hi_unif|s2>> & <<bounds/first_usual/lo_unif|s2>> & <<bounds/first_usual/hi_unif|s2>> \\
+\quad 95\% confidence interval & \multicolumn{2}{c}{<<bounds/all/im_unif|t2>>} & \multicolumn{2}{c}{<<bounds/first/im_unif|t2>>} & \multicolumn{2}{c}{<<bounds/first_usual/im_unif|t2>>} \\[2pt]
+Share with a zero lower bound (\%) & \multicolumn{2}{c}{<<bounds/all/breakdown_share_point|v1*100>>} & \multicolumn{2}{c}{<<bounds/first/breakdown_share_point|v1*100>>} & \multicolumn{2}{c}{<<bounds/first_usual/breakdown_share_point|v1*100>>} \\[2pt]
+\multicolumn{7}{l}{\textit{B. Shares that differ across runners, least favourable allocation}} \\
+No limit on the share of a runner & <<bounds/all/lo_runner|e2>> & <<bounds/all/hi_runner|e2>> & <<bounds/first/lo_runner|e2>> & <<bounds/first/hi_runner|e2>> & <<bounds/first_usual/lo_runner|e2>> & <<bounds/first_usual/hi_runner|e2>> \\
+ & <<bounds/all/lo_runner|s2>> & <<bounds/all/hi_runner|s2>> & <<bounds/first/lo_runner|s2>> & <<bounds/first/hi_runner|s2>> & <<bounds/first_usual/lo_runner|s2>> & <<bounds/first_usual/hi_runner|s2>> \\
+\quad 95\% confidence interval & \multicolumn{2}{c}{<<bounds/all/im_runner|t2>>} & \multicolumn{2}{c}{<<bounds/first/im_runner|t2>>} & \multicolumn{2}{c}{<<bounds/first_usual/im_runner|t2>>} \\[2pt]
+At most half of a runner's runs & <<bounds/all/lo_runner_q50|e2>> & <<bounds/all/hi_runner_q50|e2>> & <<bounds/first/lo_runner_q50|e2>> & <<bounds/first/hi_runner_q50|e2>> & <<bounds/first_usual/lo_runner_q50|e2>> & <<bounds/first_usual/hi_runner_q50|e2>> \\
+ & <<bounds/all/lo_runner_q50|s2>> & <<bounds/all/hi_runner_q50|s2>> & <<bounds/first/lo_runner_q50|s2>> & <<bounds/first/hi_runner_q50|s2>> & <<bounds/first_usual/lo_runner_q50|s2>> & <<bounds/first_usual/hi_runner_q50|s2>> \\
+\quad 95\% confidence interval & \multicolumn{2}{c}{<<bounds/all/im_runner_q50|t2>>} & \multicolumn{2}{c}{<<bounds/first/im_runner_q50|t2>>} & \multicolumn{2}{c}{<<bounds/first_usual/im_runner_q50|t2>>} \\[2pt]
+At most a quarter of a runner's runs & <<bounds/all/lo_runner_q25|e2>> & <<bounds/all/hi_runner_q25|e2>> & <<bounds/first/lo_runner_q25|e2>> & <<bounds/first/hi_runner_q25|e2>> & <<bounds/first_usual/lo_runner_q25|e2>> & <<bounds/first_usual/hi_runner_q25|e2>> \\
+ & <<bounds/all/lo_runner_q25|s2>> & <<bounds/all/hi_runner_q25|s2>> & <<bounds/first/lo_runner_q25|s2>> & <<bounds/first/hi_runner_q25|s2>> & <<bounds/first_usual/lo_runner_q25|s2>> & <<bounds/first_usual/hi_runner_q25|s2>> \\
+\quad 95\% confidence interval & \multicolumn{2}{c}{<<bounds/all/im_runner_q25|t2>>} & \multicolumn{2}{c}{<<bounds/first/im_runner_q25|t2>>} & \multicolumn{2}{c}{<<bounds/first_usual/im_runner_q25|t2>>} \\[2pt]
+\multicolumn{7}{l}{\textit{C. Shares that differ across runs, least favourable allocation}} \\
+Bounds, point estimates & <<bounds/all/lo_run|v2>> & <<bounds/all/hi_run|v2>> & <<bounds/first/lo_run|v2>> & <<bounds/first/hi_run|v2>> & <<bounds/first_usual/lo_run|v2>> & <<bounds/first_usual/hi_run|v2>> \\[2pt]
+\midrule
+Runs & \multicolumn{2}{c}{<<samples/all/runner_ym/avoided_season|N>>} & \multicolumn{2}{c}{<<samples/first/runner_ym/avoided_season|N>>} & \multicolumn{2}{c}{<<samples/first_usual/runner_ym/avoided_season|N>>} \\
+Runners & \multicolumn{2}{c}{<<samples/all/runner_ym/avoided_season|G>>} & \multicolumn{2}{c}{<<samples/first/runner_ym/avoided_season|G>>} & \multicolumn{2}{c}{<<samples/first_usual/runner_ym/avoided_season|G>>} \\
+Runs on days of 30\,°C or more & \multicolumn{2}{c}{<<samples/all/runner_ym/avoided_season|H>>} & \multicolumn{2}{c}{<<samples/first/runner_ym/avoided_season|H>>} & \multicolumn{2}{c}{<<samples/first_usual/runner_ym/avoided_season|H>>} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Heat avoided relative to seasonal routine timing on days of 30\,°C or more relative to days of 10 to 25\,°C (°C), central specification. The bounds assume that heat only removes runs and that every removed run would have started at one of the runner's seasonal routine times; they take the share of runs that heat removes out of the warmest (lower bound) or the coolest (upper bound) of the routine start times of every run on a day of 30\,°C or more. The share is the fall in the daily probability of a run on a day of 30\,°C or more over its rate on days of 10 to 25\,°C, with runner $\times$ year-month effects, on the 193,355 runner-days with a seasonal reference (any run for the first two samples, a run at the usual cell for the third). Panel A removes the same share from every run. Panel B lets the share differ across runners and panel C across runs, with the total number of runs removed held fixed and the removals placed where they move the estimate most (Section~\ref{sec:s_bounds}). Standard errors in parentheses, from 999 bootstrap draws of runners that re-estimate the heat avoided and the share; the confidence intervals are those of \citet{IMBENS2004} for the heat avoided. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
