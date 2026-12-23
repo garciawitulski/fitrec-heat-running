@@ -61,7 +61,7 @@ In the templates each number of a table is an identifier of the estimate and a f
 
 The published numbers were computed in R and Python. This code is a separate implementation in Stata, so the comparison that `18_compare.do` makes, estimate by estimate, checks both. The run of 23 December 2026 (Stata/MP 15, Windows) gives:
 
-- **Estimates and analytical standard errors**: equal to the published ones in every step that was run (largest difference: 0.000005 and 0.00006 standard errors). The central estimate is 0.87 °C (standard error 0.21; 61,227 runs of 579 runners, 1,657 of them on days of 30 °C or more).
+- **Estimates and analytical standard errors**: equal to the published ones in every step (largest difference: 0.000005 and 0.00006 standard errors). The central estimate is 0.87 °C (standard error 0.21; 61,227 runs of 579 runners, 1,657 of them on days of 30 °C or more).
 - **Hot runs in cells with variation, models with country × week effects** (Tables 4 and S11): the published counts are 4 to 7 runs too high, because a numerical residue of the original regressions passed for variation in cells that have none. The estimates do not change.
 
   | Sample and fixed effects | Published | This code |
@@ -72,7 +72,7 @@ The published numbers were computed in R and Python. This code is a separate imp
   | First runs of the day, runner × year-month and country × week | 1,099 | 1,093 |
 
 - **Bootstrap intervals and standard errors** (Table 4, panel D; `table_method1`, `table_preference`, S_bounds, S_reference): the random numbers of Stata are not those of the original run, so they agree only approximately. With 199 draws the limits of the intervals of the heat avoided move by up to 0.1 °C, and none of them changes side with respect to zero.
-- **Not yet run in full**: `14_wbgt.do` (S_wbgt and one row of S_reference); its functions reproduce the original code to 0.0000001 °C in 5,000 test hours. The number of hot runs of S12 was added to the code after that run.
+- **WBGT** (`14_wbgt.do`; S_wbgt and one row of S_reference): the heat avoided of every run, computed again from the hourly series, is equal to the original to 0.0000000001 °C, and the 16 published estimates are the same.
 
 ## Citation
 
